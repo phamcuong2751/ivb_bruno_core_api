@@ -1,0 +1,1335 @@
+info:
+  name: Get Guarantee
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/v1rc/query/data/lcSearch"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+          "header": {
+              "request_type": "test",
+              "request_id": "id_te21st",
+              "user_id": "test1",
+              "href": "/query/data/lcSearch",
+              "source": "DIGITAL",
+              "operation": "lcSearch",
+              "timestamp": "1548226907147"
+          },
+          "data": {
+              "from_date": "",
+              "to_date": "",
+              "key": "100GBID190600010",
+              "serial_no": "ALL",
+              "lc_type" : "ALL",
+              "cif_id": "ALL",
+              "type": "ALL",
+              "status": "ALL", 
+              "contract_ccy": "ALL", 
+              "from_grant_limit": "", 
+              "to_grant_limit": "", 
+              "from_reman_limit": "",
+              "to_reman_limit": "",
+              "frmdt": "",
+              "todt": "",
+              "page_size": "15",
+              "page_index": "1",
+              "search" : ""
+          },
+          "signature": "aaa"
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        // Get the current request body
+        var requestBody = req.getBody().raw;
+
+        // Parse the JSON body
+        var jsonData = JSON.parse(requestBody);
+
+        // Update the request_id with a new UUID
+        jsonData.header.request_id = generateUUID();
+
+        // Update the timestamp with the current time in milliseconds
+        jsonData.header.timestamp = Date.now().toString();
+
+        // Get the href from the header
+        var href = jsonData.header.href;
+
+        // Ensure the href starts with '/digital'
+        if (href && !href.startsWith('/digital/v1rc')) {
+            // If href doesn't start with '/digital', prepend it
+            jsonData.header.href = '/digital/v1rc' + (href.startsWith('/') ? href : '/' + href);
+        }
+
+        // Get the base URL from the variable 'dgR_url'
+        var baseUrl = bru.getVar('dgR_url') || 'https://dgr-uat.ivb.service.local'; // Fallback if variable is not set
+
+        // Update the request API URL based on header.href
+        req.getUrl() = baseUrl + jsonData.header.href;
+
+        // Update the request body with the modified JSON
+        req.getBody().update({
+            mode: 'raw',
+            raw: JSON.stringify(jsonData, null, 2)
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Sample
+    request:
+      url: "{{dgR_url}}/digital"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+          	"header": {
+          		"request_type": "test",
+          		"request_id": "id_test11111",
+          		"user_id": "test1",
+          		"href": "/query/data/lcSearch",
+          		"source": "DIGITAL",
+          		"operation": "lcSearch",
+          		"timestamp": "1548226907147"
+          	},
+          	"data": {
+          		"from_date": "",
+          		"to_date": "",
+          		"key": "100GBID220040001",
+          		"serial_no": "0001"
+          	},
+          	"signature": "aaa"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Tue, 15 Jul 2025 10:01:55 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "711"
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Connection
+          value: close
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "test",
+                  "request_id": "67d24912-5c36-4ec8-ab54-d8c9d1504930",
+                  "user_id": "test1",
+                  "href": "/digital/query/data/lcSearch",
+                  "source": "DIGITAL",
+                  "operation": "lcSearch",
+                  "timestamp": "1752573715669"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "key": "100GBID220040001",
+                          "serial_no": "015034",
+                          "contract_ref_no": "100GBID220040001",
+                          "contract_ccy": "VND",
+                          "contract_amt": 10000000,
+                          "book_date": "04/01/2022",
+                          "issue_date": "05/01/2022",
+                          "closure_date": "15/06/2022",
+                          "cif_id": "1007505",
+                          "cust_name": "TRUONG PHAT MATERIAL HANDLING CO.,",
+                          "ben_name": "CUC TRANG BI VA KHO VAN, BO CONG AN",
+                          "type": "A",
+                          "lc_type": "01",
+                          "status": "Active",
+                          "agreement_no": "",
+                          "branch": "100"
+                      }
+                  ]
+              }
+          }
+  - name: Sample Update field
+    request:
+      url: "{{dgR_url}}/digital"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "test",
+                  "request_id": "id_te21st",
+                  "user_id": "test1",
+                  "href": "/query/data/lcSearch",
+                  "source": "DIGITAL",
+                  "operation": "lcSearch",
+                  "timestamp": "1548226907147"
+              },
+              "data": {
+                  "from_date": "",
+                  "to_date": "",
+                  "key": "ALL",
+                  "serial_no": "",
+                  "cif_id": "1028992",
+                  "type": "ALL",
+                  "status": "ALL", 
+                  "contract_ccy": "ALL", 
+                  "from_grant_limit": "", 
+                  "to_grant_limit": "", 
+                  "from_reman_limit": "",
+                  "to_reman_limit": "",
+                  "frmdt": "",
+                  "todt": "",
+                  "page_size": "15",
+                  "page_index": "1"
+              },
+              "signature": "aaa"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 11 Aug 2025 01:29:02 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "688"
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Connection
+          value: close
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "test",
+                  "request_id": "161acb77-f2b0-4dd4-b4d1-317c00aaf0da",
+                  "user_id": "test1",
+                  "href": "/digital/query/data/lcSearch",
+                  "source": "DIGITAL",
+                  "operation": "lcSearch",
+                  "timestamp": "1754875757425"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "key": "123GOTH180610004",
+                          "serial_no": "1111123333",
+                          "contract_ref_no": "123GOTH180610004",
+                          "contract_ccy": "VND",
+                          "contract_amt": 20000000,
+                          "book_date": "02/03/2018",
+                          "issue_date": "02/03/2018",
+                          "closure_date": "",
+                          "cif_id": "1028992",
+                          "cust_name": "NGUYEN VU THU TAM",
+                          "ben_name": "abc",
+                          "type": "A",
+                          "lc_type": "05",
+                          "status": "Active",
+                          "agreement_no": "",
+                          "branch": "123"
+                      }
+                  ],
+                  "is_next_page": 0,
+                  "total_rows": 1
+              }
+          }
+  - name: Sample 33 rows
+    request:
+      url: "{{dgR_url}}/digital/query/data/lcSearch"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "test",
+                  "request_id": "id_te21st",
+                  "user_id": "test1",
+                  "href": "/query/data/lcSearch",
+                  "source": "DIGITAL",
+                  "operation": "lcSearch",
+                  "timestamp": "1548226907147"
+              },
+              "data": {
+                  "from_date": "",
+                  "to_date": "",
+                  "key": "ALL",
+                  "serial_no": "",
+                  "cif_id": "1008969",
+                  "type": "ALL",
+                  "status": "ALL", 
+                  "contract_ccy": "ALL", 
+                  "from_grant_limit": "", 
+                  "to_grant_limit": "", 
+                  "from_reman_limit": "",
+                  "to_reman_limit": "",
+                  "frmdt": "",
+                  "todt": "",
+                  "page_size": "",
+                  "page_index": ""
+              },
+              "signature": "aaa"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Tue, 12 Aug 2025 10:59:38 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Set-Cookie
+          value: JSESSIONID=684E5A064F78C0C726D94E2593AD9EE8; Path=/digital; HttpOnly
+        - name: Connection
+          value: close
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "test",
+                  "request_id": "f4e1e102-adb3-4014-a346-632f5684123f",
+                  "user_id": "test1",
+                  "href": "/digital/query/data/lcSearch",
+                  "source": "DIGITAL",
+                  "operation": "lcSearch",
+                  "timestamp": "1754996393786"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "key": "108/GR/CAD/2016",
+                          "serial_no": "006171",
+                          "contract_ref_no": "100GBID163490004",
+                          "contract_ccy": "VND",
+                          "contract_amt": 15000000000,
+                          "book_date": "14/12/2016",
+                          "issue_date": "15/12/2016",
+                          "closure_date": "23/03/2017",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CONG TY TNHH NAM SAI GON RESIDENCES",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "01",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "107/GR/CAD/20121",
+                          "serial_no": "001101",
+                          "contract_ref_no": "100GBID130810026",
+                          "contract_ccy": "VND",
+                          "contract_amt": 25152000000,
+                          "book_date": "22/03/2013",
+                          "issue_date": "21/03/2013",
+                          "closure_date": "29/08/2013",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "TONG CTY DAU TU PHAT TRIEN DUONG CAO TOC VIET NAM",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "01",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "107/GR/CAD/2012",
+                          "serial_no": "",
+                          "contract_ref_no": "100GBIU122650003",
+                          "contract_ccy": "USD",
+                          "contract_amt": 1200000,
+                          "book_date": "21/09/2012",
+                          "issue_date": "24/09/2012",
+                          "closure_date": "22/04/2013",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "VIETNAM EXPRESSWAY CORPORATION",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "01",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "11/GR/CAD/2011",
+                          "serial_no": "",
+                          "contract_ref_no": "100GPER110610002",
+                          "contract_ccy": "VND",
+                          "contract_amt": 474012000,
+                          "book_date": "02/03/2011",
+                          "issue_date": "25/02/2011",
+                          "closure_date": "12/03/2011",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY TNHH XAY DUNG HONG ANH",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "02",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "11A/GR/CAD/2011",
+                          "serial_no": "",
+                          "contract_ref_no": "100GPER110680001",
+                          "contract_ccy": "VND",
+                          "contract_amt": 474012000,
+                          "book_date": "09/03/2011",
+                          "issue_date": "12/03/2011",
+                          "closure_date": "30/04/2011",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CONG TY TNHH XAY DUNG HONG ANH",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "02",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "83/GR/CAD/2010",
+                          "serial_no": "",
+                          "contract_ref_no": "100GPER102660002",
+                          "contract_ccy": "VND",
+                          "contract_amt": 474012000,
+                          "book_date": "23/09/2010",
+                          "issue_date": "16/09/2010",
+                          "closure_date": "25/12/2010",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY TNHH XAY DUNG HONG ANH",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "02",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "82/GR/CAD/2010",
+                          "serial_no": "",
+                          "contract_ref_no": "100GPER102660001",
+                          "contract_ccy": "VND",
+                          "contract_amt": 217404000,
+                          "book_date": "23/09/2010",
+                          "issue_date": "14/09/2010",
+                          "closure_date": "14/10/2010",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY CP DAU TU XAY DUNG CAO GIA PHAT",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "02",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "88/GR/CAD/2010",
+                          "serial_no": "",
+                          "contract_ref_no": "100GPER102940006",
+                          "contract_ccy": "VND",
+                          "contract_amt": 648186000,
+                          "book_date": "21/10/2010",
+                          "issue_date": "08/10/2010",
+                          "closure_date": "01/01/2011",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CONG TY TNHH TM-XD VAN HUNG PHAT",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "02",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "96/GR/CAD/2009",
+                          "serial_no": "",
+                          "contract_ref_no": "100GPER091470001",
+                          "contract_ccy": "VND",
+                          "contract_amt": 84425545,
+                          "book_date": "27/05/2009",
+                          "issue_date": "25/05/2009",
+                          "closure_date": "09/10/2009",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY CO PHAN MIEN DONG",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "02",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "87C/GR/CAD/2008",
+                          "serial_no": "",
+                          "contract_ref_no": "100GPER090340001",
+                          "contract_ccy": "VND",
+                          "contract_amt": 2000000000,
+                          "book_date": "03/02/2009",
+                          "issue_date": "26/01/2009",
+                          "closure_date": "22/03/2009",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY CP CO KHI XAY DUNG CONG TRINH 623",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "02",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "87B/GR/CAD/2008",
+                          "serial_no": "",
+                          "contract_ref_no": "100GPER083530001",
+                          "contract_ccy": "VND",
+                          "contract_amt": 2000000000,
+                          "book_date": "18/12/2008",
+                          "issue_date": "19/12/2008",
+                          "closure_date": "26/01/2009",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY CP CO KHI XAY DUNG CONGTRINH 623",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "02",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "220/GR/CAD/2008",
+                          "serial_no": "",
+                          "contract_ref_no": "100GPER083450003",
+                          "contract_ccy": "VND",
+                          "contract_amt": 300000000,
+                          "book_date": "10/12/2008",
+                          "issue_date": "01/12/2008",
+                          "closure_date": "01/04/2009",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY TNHH XAY DUNG THUONG MAI HOANG KIM VIET",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "02",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "87A/GR/CAD/2008",
+                          "serial_no": "",
+                          "contract_ref_no": "100GPER082630002",
+                          "contract_ccy": "VND",
+                          "contract_amt": 2000000000,
+                          "book_date": "19/09/2008",
+                          "issue_date": "17/09/2008",
+                          "closure_date": "18/12/2008",
+                          "cif_id": "1008969",
+                          "cust_name": "CTY TU VAN XD SINO-PACIFIC",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY CP CO KHI XAY DUNG CONG TRINH 623",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "02",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "87/GR/CAD/2008",
+                          "serial_no": "",
+                          "contract_ref_no": "100GPER081120002",
+                          "contract_ccy": "VND",
+                          "contract_amt": 2000000000,
+                          "book_date": "21/04/2008",
+                          "issue_date": "21/03/2008",
+                          "closure_date": "17/09/2008",
+                          "cif_id": "1008969",
+                          "cust_name": "CTY TU VAN XD SINO-PACIFIC",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY CP CO KHI XAY DUNG CONG TRINH 623",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "02",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "25/GR/CAD/2010",
+                          "serial_no": "",
+                          "contract_ref_no": "100GPMT100840001",
+                          "contract_ccy": "VND",
+                          "contract_amt": 142099100,
+                          "book_date": "25/03/2010",
+                          "issue_date": "20/03/2010",
+                          "closure_date": "21/04/2010",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY TNHH 1 TV SX TM DV MINH NGHI",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "04",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "34/GR/CAD/2010",
+                          "serial_no": "",
+                          "contract_ref_no": "100GPMT100970001",
+                          "contract_ccy": "VND",
+                          "contract_amt": 381342500,
+                          "book_date": "07/04/2010",
+                          "issue_date": "29/03/2010",
+                          "closure_date": "30/04/2010",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY TNHH TM TC HAI AU",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "04",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "90/GR/CAD/2009",
+                          "serial_no": "",
+                          "contract_ref_no": "100GPMT091460002",
+                          "contract_ccy": "VND",
+                          "contract_amt": 978657705,
+                          "book_date": "26/05/2009",
+                          "issue_date": "22/05/2009",
+                          "closure_date": "25/06/2009",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY TNHH TM DV TONG HOP TUAN MINH",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "04",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "89/GR/CAD/2009",
+                          "serial_no": "",
+                          "contract_ref_no": "100GPMT091460001",
+                          "contract_ccy": "VND",
+                          "contract_amt": 215484383,
+                          "book_date": "26/05/2009",
+                          "issue_date": "22/05/2009",
+                          "closure_date": "25/06/2009",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY TNHH TM DV TONG HOP TUAN MINH",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "04",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "18/GR/CAD/2009",
+                          "serial_no": "",
+                          "contract_ref_no": "100GPMT090440001",
+                          "contract_ccy": "VND",
+                          "contract_amt": 761789832,
+                          "book_date": "13/02/2009",
+                          "issue_date": "05/02/2009",
+                          "closure_date": "11/03/2009",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY TNHH TM DV TONG HOP TUAN MINH",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "04",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "81/GR/CAD/2009",
+                          "serial_no": "",
+                          "contract_ref_no": "100GPMT091280001",
+                          "contract_ccy": "VND",
+                          "contract_amt": 431935403,
+                          "book_date": "08/05/2009",
+                          "issue_date": "06/05/2009",
+                          "closure_date": "06/06/2009",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY TNHH TM KY THUAT DUC MINH",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "04",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "107/GR/CAD/2016",
+                          "serial_no": "006176",
+                          "contract_ref_no": "100GOTH163500004",
+                          "contract_ccy": "VND",
+                          "contract_amt": 1816455297,
+                          "book_date": "15/12/2016",
+                          "issue_date": "15/12/2016",
+                          "closure_date": "30/09/2017",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CHINA HAISUM ENGINEERING CO.,LTD TRUNG QUOC",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "05",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "106/GR/CAD/2016",
+                          "serial_no": "006175",
+                          "contract_ref_no": "100GOTH163500001",
+                          "contract_ccy": "VND",
+                          "contract_amt": 427340650,
+                          "book_date": "15/12/2016",
+                          "issue_date": "15/12/2016",
+                          "closure_date": "30/09/2017",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CHINA HAISUM ENGINEERING CO.,LTD TRUNG QUOC",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "05",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "105/GR/CAD/2016",
+                          "serial_no": "006172",
+                          "contract_ref_no": "100GOTH163500006",
+                          "contract_ccy": "VND",
+                          "contract_amt": 2235269902,
+                          "book_date": "15/12/2016",
+                          "issue_date": "15/12/2016",
+                          "closure_date": "30/09/2017",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CHINA HAISUM ENGINEERING CO., LTD",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "05",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "104/GR/CAD/2016",
+                          "serial_no": "006174",
+                          "contract_ref_no": "100GOTH163500005",
+                          "contract_ccy": "VND",
+                          "contract_amt": 637545810,
+                          "book_date": "15/12/2016",
+                          "issue_date": "15/12/2016",
+                          "closure_date": "30/09/2017",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CHINA HAISUM ENGINEERING CO.,LTD",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "05",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "103/GR/CAD/2016",
+                          "serial_no": "006173",
+                          "contract_ref_no": "100GOTH163500002",
+                          "contract_ccy": "VND",
+                          "contract_amt": 575292960,
+                          "book_date": "15/12/2016",
+                          "issue_date": "15/12/2016",
+                          "closure_date": "30/09/2017",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CHINA HAISUM ENGINEERING CO., LTD",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "05",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "79/GR/CAD/2016",
+                          "serial_no": "006145",
+                          "contract_ref_no": "100GOTH162670008",
+                          "contract_ccy": "VND",
+                          "contract_amt": 553363250,
+                          "book_date": "23/09/2016",
+                          "issue_date": "23/09/2016",
+                          "closure_date": "19/11/2016",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CONG TY TNHH DAU TU XAY DUNG UNICONS",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "05",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "45/GR/CAD/2010",
+                          "serial_no": "",
+                          "contract_ref_no": "100GOTH101580001",
+                          "contract_ccy": "VND",
+                          "contract_amt": 185139801,
+                          "book_date": "07/06/2010",
+                          "issue_date": "03/06/2010",
+                          "closure_date": "03/06/2011",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY TNHH THIEN SON",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "05",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "209/GR/CAD/2009",
+                          "serial_no": "",
+                          "contract_ref_no": "100GOTH093570002",
+                          "contract_ccy": "VND",
+                          "contract_amt": 2758563600,
+                          "book_date": "23/12/2009",
+                          "issue_date": "16/12/2009",
+                          "closure_date": "14/02/2010",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY CO PHAN DAU TU DIA OC KHANG NAM",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "05",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "02/GR/CAD/2010",
+                          "serial_no": "",
+                          "contract_ref_no": "100GOTH100050002",
+                          "contract_ccy": "VND",
+                          "contract_amt": 1005000000,
+                          "book_date": "05/01/2010",
+                          "issue_date": "24/12/2009",
+                          "closure_date": "24/01/2010",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY TNHH THIEN SON",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "05",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "207/GR/CAD/2009",
+                          "serial_no": "",
+                          "contract_ref_no": "100GOTH093560002",
+                          "contract_ccy": "VND",
+                          "contract_amt": 9942188,
+                          "book_date": "22/12/2009",
+                          "issue_date": "05/10/2009",
+                          "closure_date": "05/10/2010",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY CO PHAN XAY DUNG COTEC (COTECCONS)",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "05",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "192/GR/CAD/2009",
+                          "serial_no": "",
+                          "contract_ref_no": "100GOTH093280001",
+                          "contract_ccy": "VND",
+                          "contract_amt": 159553800,
+                          "book_date": "24/11/2009",
+                          "issue_date": "28/10/2009",
+                          "closure_date": "28/12/2009",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY CP PHAT TRIEN DO THI VN",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "05",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "97A/GR/CAD/2009",
+                          "serial_no": "",
+                          "contract_ref_no": "100GOTH092040002",
+                          "contract_ccy": "VND",
+                          "contract_amt": 253276635,
+                          "book_date": "23/07/2009",
+                          "issue_date": "18/07/2009",
+                          "closure_date": "31/08/2009",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CONG TY CO PHAN MIEN DONG",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "05",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      },
+                      {
+                          "key": "97/GR/CAD/2009",
+                          "serial_no": "",
+                          "contract_ref_no": "100GOTH091470001",
+                          "contract_ccy": "VND",
+                          "contract_amt": 253276635,
+                          "book_date": "27/05/2009",
+                          "issue_date": "25/05/2009",
+                          "closure_date": "17/07/2009",
+                          "cif_id": "1008969",
+                          "cust_name": "SINO-PACIFIC CONST. CONSULTANCY CO.",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "CTY CO PHAN MIEN DONG",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "05",
+                          "status": "Closed",
+                          "agreement_no": "335/0717/CL/1008969",
+                          "branch": "100"
+                      }
+                  ],
+                  "is_next_page": 0,
+                  "total_rows": 33
+              }
+          }
+  - name: Test 251126
+    request:
+      url: "{{dgR_url}}/digital/query/data/lcSearch"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "test",
+                  "request_id": "id_te21st",
+                  "user_id": "test1",
+                  "href": "/query/data/lcSearch",
+                  "source": "DIGITAL",
+                  "operation": "lcSearch",
+                  "timestamp": "1548226907147"
+              },
+              "data": {
+                  "from_date": "",
+                  "to_date": "",
+                  "key": "ALL",
+                  "serial_no": "",
+                  "cif_id": "1028992",
+                  "type": "ALL",
+                  "status": "ALL", 
+                  "contract_ccy": "ALL", 
+                  "from_grant_limit": "", 
+                  "to_grant_limit": "", 
+                  "from_reman_limit": "",
+                  "to_reman_limit": "",
+                  "frmdt": "",
+                  "todt": "",
+                  "page_size": "15",
+                  "page_index": "1",
+                  "search" : ""
+              },
+              "signature": "aaa"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Wed, 26 Nov 2025 02:43:37 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "797"
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Set-Cookie
+          value: JSESSIONID=A6404BEB6BE60F72389BF1FC07B72052; Path=/digital; HttpOnly
+        - name: Connection
+          value: close
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "test",
+                  "request_id": "41e7b5c0-6aaa-4476-a15d-e58f56c31a31",
+                  "user_id": "test1",
+                  "href": "/digital/query/data/lcSearch",
+                  "source": "DIGITAL",
+                  "operation": "lcSearch",
+                  "timestamp": "1764125017007"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "user_ref_no": "123GOTH180610004",
+                          "serial_no": "1111123333",
+                          "contract_ref_no": "123GOTH180610004",
+                          "contract_ccy": "VND",
+                          "contract_amt": 20000000,
+                          "book_date": "02/03/2018",
+                          "issue_date": "02/03/2018",
+                          "closure_date": "",
+                          "cif_id": "1028992",
+                          "cust_name": "NGUYEN VU THU TAM",
+                          "ben_names": [
+                              {
+                                  "cif_id": "",
+                                  "cust_name": "abc",
+                                  "nationality": "VNM"
+                              }
+                          ],
+                          "type": "A",
+                          "lc_type": "05",
+                          "guarantee_type": "BID BOND",
+                          "status": "Active",
+                          "agreement_no": "",
+                          "branch": "123"
+                      }
+                  ],
+                  "count_A": 1,
+                  "count_B": 0,
+                  "is_next_page": 0,
+                  "total_rows": 1
+              }
+          }

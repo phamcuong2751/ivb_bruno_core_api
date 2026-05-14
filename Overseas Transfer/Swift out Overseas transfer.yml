@@ -1,0 +1,561 @@
+info:
+  name: Swift out Overseas transfer
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital"
+  body:
+    type: json
+    data: |-
+      {
+          "header": {
+              "request_type": "uat",
+              "request_id": "id_ua2222t2212",
+              "user_id": "uat",
+              "href": "/query/data/swift_out",
+              "source": "DIGITAL",
+              "operation": "swift_out",
+              "timestamp": "1548226907147"
+          },
+          "data": {
+              "ben_id": "SW08",
+              "trn_ref_no": "SOR-251021-003",
+              "bc_ref_no": "",  -> 
+              "trn_dt": "2025-10-21",
+              "ccy": "usd",
+              "dr_amount": "10.0",
+              "app_acc_br": "", -> branch account trich no ->  "app_acc": "6298396-001",
+              "app_acc": "6298396-001", -> tk trich no
+              "app_name": "Hương Test",
+              "bill_ccy": "usd",
+              "cr_amount": "239000.0",
+              "ben_adr": "", -> ma chi nhanh tk ghi co
+              "ben_acc": "1122", -> tk ghi co
+              "ben_name": "Hương Test", -> ten tk ghi co
+              "exc_rate": "23900.0",
+              "trn_desc": "test",
+              "trn_type": "CRED",
+              "receive_acc": "6298396-001",
+              "receive_acc_name": "", -> ten ten tk chiu phi
+              "receive_addr": "", -> ma chi nhanh tk chiu phi 
+              "maker_id": "75813aac-a537-4f6c-b221-ea4f08610caa", ->. nguoi thuc hien giao dich
+              "maker_dt": "2025-10-21", ->  "dd-MON-YYYY hh24:mi:ss"
+              "checker_dt": "2025-10-21",->  "dd-MON-YYYY hh24:mi:ss"
+              "receive_acc_type": "GL", -> debit type ACC/GL
+              "acc_type": "6298396-001",
+              "lc_type": "PACS.008",
+              "status": "pending", -> viet hoa mac dinh pending
+              "desc": "",
+              "rate": "23900.0",
+              "channel": "DIGITAL",
+              "contract_ccy": "usd", //viet hoa
+              "amount": "10.0",
+              "ben_tel": "YES", //mua ban ngoai te
+              "type": "Single", //SINGLE - BATCH
+              "customer_type": "CIF", -> ID TYPE TRONG CIF
+              "reference_no": "SOR-251021-003", 
+              "regis_status": "PENDING", ->. GIONG "status_batch"
+              "status_batch": "PENDING",
+              "org_ref_no": "eb089073-421b-450a-8b26-1b443b543a1f", -> so lp giao dich moi
+              "request_id": "SOR-251021-003",
+              "debtor_name": "Hương Test", ->. bo TV
+              "debtor_street": "97A",
+              "debtor_town": "Hồ Chí Minh",
+              "debtor_country": "VN",
+              "creditor_type": "ACCOUNT",
+              "creditor_id_passport": "",
+              "creditor_account_type": "ACCOUNT",
+              "creditor_account_value": "1122",
+              "creditor_name": "Hương Test",
+              "creditor_street": "A",
+              "creditor_town": "C",
+              "creditor_country": "VN",
+              "creditor_agent_type": "BIC_CODE",
+              "creditor_agent_bic": "BOFSGB21087",
+              "creditor_agent_name": "BANK OF SCOTLAND PLC",
+              "creditor_agent_street": "  (LOCKERBIE)",
+              "creditor_agent_town": "C",
+              "creditor_agent_country": "GB",
+              "creditor_agent_clearing_cd": "SCD",
+              "creditor_agent_clearing_id": "",
+              "remittance_information": "test", -> 
+              "instruction_creditor_agent": "",
+              "intermediary1_type": "",
+              "intermediary1_bic": "",
+              "intermediary1_name": "",
+              "intermediary1_street": "",
+              "intermediary1_town": "",
+              "intermediary1_country": "",
+              "intermediary_clearing_cd": "",
+              "intermediary1_clearing_id": ""
+          }
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        // Get the current request body
+        var requestBody = req.getBody().raw;
+
+        // Parse the JSON body
+        var jsonData = JSON.parse(requestBody);
+
+        // Update the request_id with a new UUID
+        jsonData.header.request_id = generateUUID();
+
+        // Update the timestamp with the current time in milliseconds
+        jsonData.header.timestamp = Date.now().toString();
+
+        // Get the href from the header
+        var href = jsonData.header.href;
+
+        // Ensure the href starts with '/digital'
+        if (href && !href.startsWith('/digital')) {
+            // If href doesn't start with '/digital', prepend it
+            jsonData.header.href = '/digital' + (href.startsWith('/') ? href : '/' + href);
+        }
+
+        // Get the base URL from the variable 'dgR_url'
+        var baseUrl = bru.getVar('dgR_url') || 'https://dgr-uat.ivb.service.local'; // Fallback if variable is not set
+
+        // Update the request API URL based on header.href
+        req.getUrl() = baseUrl + jsonData.header.href;
+
+        // Update the request body with the modified JSON
+        req.getBody().update({
+            mode: 'raw',
+            raw: JSON.stringify(jsonData, null, 2)
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Sample
+    request:
+      url: "{{dgR_url}}/digital"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "id_ua2222t2212",
+                  "user_id": "uat",
+                  "href": "/query/data/swift_out",
+                  "source": "DIGITAL",
+                  "operation": "swift_out",
+                  "timestamp": "1548226907147"
+              },
+              "data": {
+                  "ben_id": "sw08",
+                  "trn_ref_no": "140sw08222810006",
+                  "bc_ref_no": "140sw08222810006",
+                  "trn_dt": "2025-07-23",
+                  "ccy": "usd",
+                  "dr_amount": "2222",
+                  "app_acc_br": "100",
+                  "app_acc": "1003306-008",
+                  "app_name": "john doe",
+                  "bill_ccy": "eur",
+                  "cr_amount": "900",
+                  "ben_adr": "199",
+                  "ben_acc": "1015515-002",
+                  "ben_name": "jane smith",
+                  "exc_rate": "1.1",
+                  "trn_desc": "payment for services",
+                  "trn_type": "debt",
+                  "receive_acc": "1003306-008",
+                  "receive_acc_name": "pop outward remittance",
+                  "receive_addr": "140",
+                  "maker_id": "uat1",
+                  "maker_dt": "2025-07-23",
+                  "checker_dt": "2025-07-23",
+                  "receive_acc_type": "gl",
+                  "acc_type": "1003306",
+                  "lc_type": "pacs.008",
+                  "status": "pending",
+                  "desc": "monthly payment",
+                  "rate": "1.05",
+                  "channel": "digital",
+                  "contract_ccy": "usd",
+                  "amount": "1000",
+                  "ben_tel": "yes",
+                  "type": "batch",
+                  "customer_type": "other",
+                  "reference_no": " REFADF3AD1S1FASDF7",
+                  "regis_status": "pending",
+                  "org_ref_no": " REFADF3AD1S1FASDF7"
+              }
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 08 Aug 2025 07:23:12 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "372"
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Connection
+          value: close
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "f3b2fae9-7c7a-4397-a2ff-d86e0840e30f",
+                  "user_id": "uat",
+                  "href": "/digital/query/data/swift_out",
+                  "source": "DIGITAL",
+                  "operation": "swift_out",
+                  "timestamp": "1754637803689"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "Success",
+                  "description": "Success",
+                  "zone": "txn"
+              },
+              "data": {
+                  "reference_no": " REFADF3AD1S1FASDF7",
+                  "org_ref_no": " REFADF3AD1S1FASDF7"
+              }
+          }
+  - name: Swift out Overseas transfer
+    request:
+      url: "{{dgR_url}}/digital"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "id_ua2222t2212",
+                  "user_id": "uat",
+                  "href": "/query/data/swift_out",
+                  "source": "DIGITAL",
+                  "operation": "swift_out",
+                  "timestamp": "1548226907147"
+              },
+              "data": {
+                  "ben_id": "SW08",
+                  "trn_ref_no": "SOR-251021-003",
+                  "bc_ref_no": "",  
+                  "trn_dt": "2025-10-21",
+                  "ccy": "usd",
+                  "dr_amount": "10.0",
+                  "app_acc_br": "", -> branch account trich no ->  "app_acc": "6298396-001",
+                  "app_acc": "6298396-001", -> tk trich no
+                  "app_name": "Hương Test",
+                  "bill_ccy": "usd",
+                  "cr_amount": "239000.0",
+                  "ben_adr": "", -> ma chi nhanh tk ghi co
+                  "ben_acc": "1122", -> tk ghi co
+                  "ben_name": "Hương Test", -> ten tk ghi co
+                  "exc_rate": "23900.0",
+                  "trn_desc": "test",
+                  "trn_type": "CRED",
+                  "receive_acc": "6298396-001",
+                  "receive_acc_name": "", -> ten ten tk chiu phi
+                  "receive_addr": "", -> ma chi nhanh tk chiu phi 
+                  "maker_id": "75813aac-a537-4f6c-b221-ea4f08610caa", ->. nguoi thuc hien giao dich
+                  "maker_dt": "2025-10-21", ->  "dd-MON-YYYY hh24:mi:ss"
+                  "checker_dt": "2025-10-21",->  "dd-MON-YYYY hh24:mi:ss"
+                  "receive_acc_type": "GL", -> debit type ACC/GL
+                  "acc_type": "6298396-001",
+                  "lc_type": "PACS.008",
+                  "status": "pending", -> viet hoa mac dinh pending
+                  "desc": "",
+                  "rate": "23900.0",
+                  "channel": "DIGITAL",
+                  "contract_ccy": "usd",
+                  "amount": "10.0",
+                  "ben_tel": "yes",
+                  "type": "Single",
+                  "customer_type": "CIF",
+                  "reference_no": "SOR-251021-003",
+                  "regis_status": "processing",
+                  "status_batch": "PENDING",
+                  "org_ref_no": "eb089073-421b-450a-8b26-1b443b543a1f",
+                  "request_id": "SOR-251021-003",
+                  "debtor_name": "Hương Test",
+                  "debtor_street": "97A",
+                  "debtor_town": "Hồ Chí Minh",
+                  "debtor_country": "VN",
+                  "creditor_type": "ACCOUNT",
+                  "creditor_id_passport": "",
+                  "creditor_account_type": "ACCOUNT",
+                  "creditor_account_value": "1122",
+                  "creditor_name": "Hương Test",
+                  "creditor_street": "A",
+                  "creditor_town": "C",
+                  "creditor_country": "VN",
+                  "creditor_agent_type": "BIC_CODE",
+                  "creditor_agent_bic": "BOFSGB21087",
+                  "creditor_agent_name": "BANK OF SCOTLAND PLC",
+                  "creditor_agent_street": "  (LOCKERBIE)",
+                  "creditor_agent_town": "C",
+                  "creditor_agent_country": "GB",
+                  "creditor_agent_clearing_cd": "SCD",
+                  "creditor_agent_clearing_id": "",
+                  "remittance_information": "test",
+                  "instruction_creditor_agent": "",
+                  "intermediary1_type": "",
+                  "intermediary1_bic": "",
+                  "intermediary1_name": "",
+                  "intermediary1_street": "",
+                  "intermediary1_town": "",
+                  "intermediary1_country": "",
+                  "intermediary_clearing_cd": "",
+                  "intermediary1_clearing_id": ""
+              }
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Server
+          value: nginx
+        - name: Date
+          value: Tue, 21 Oct 2025 07:54:26 GMT
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "394"
+        - name: Connection
+          value: close
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubdomains; preload
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Set-Cookie
+          value: JSESSIONID=C52B3560E7EC541974F8EFBB7807F0D0; Path=/digital; HttpOnly
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "efb74c45-31d5-4cde-acf2-617dad91bafe",
+                  "user_id": "uat",
+                  "href": "/digital/query/data/swift_out",
+                  "source": "DIGITAL",
+                  "operation": "swift_out",
+                  "timestamp": "1761033267345"
+              },
+              "result": {
+                  "code": "99",
+                  "message": "system error",
+                  "description": "ORA-01400: cannot insert NULL into (\"FCC1221\".\"IVBTB_SWIFT_OUT_008_ZONE_UL\".\"STATMENT_DESCRIPTION\")",
+                  "zone": "txn"
+              }
+          }
+  - name: Doc 20251105
+    request:
+      url: "{{dgR_url}}/digital"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "id_ua2222t2212",
+                  "user_id": "uat",
+                  "href": "/query/data/swift_out",
+                  "source": "DIGITAL",
+                  "operation": "swift_out",
+                  "timestamp": "1548226907147"
+              },
+              "data": {
+                  "ben_id": "SW08",
+                  "trn_ref_no": "SOR-251021-003",
+                  "bc_ref_no": "",  -> //Chi nhanh thuc hien
+                  "trn_dt": "2025-10-21",
+                  "ccy": "usd",
+                  "dr_amount": "10.0",
+                  "app_acc_br": "", -> branch account trich no ->  "app_acc": "6298396-001",
+                  "app_acc": "6298396-001", -> tk trich no
+                  "app_name": "Hương Test",
+                  "bill_ccy": "usd",
+                  "cr_amount": "239000.0",
+                  "ben_adr": "", -> ma chi nhanh tk ghi co
+                  "ben_acc": "1122", -> tk ghi co
+                  "ben_name": "Hương Test", -> ten tk ghi co
+                  "exc_rate": "23900.0",
+                  "trn_desc": "test",
+                  "trn_type": "CRED",
+                  "receive_acc": "6298396-001",
+                  "receive_acc_name": "", -> ten ten tk chiu phi
+                  "receive_addr": "", -> ma chi nhanh tk chiu phi 
+                  "maker_id": "75813aac-a537-4f6c-b221-ea4f08610caa", ->. nguoi thuc hien giao dich
+                  "maker_dt": "2025-10-21", ->  "dd-MON-YYYY hh24:mi:ss"
+                  "checker_dt": "2025-10-21",->  "dd-MON-YYYY hh24:mi:ss"
+                  "receive_acc_type": "GL", -> debit type ACC/GL
+                  "acc_type": "6298396-001",
+                  "lc_type": "PACS.008",
+                  "status": "pending", -> viet hoa mac dinh pending
+                  "desc": "",
+                  "rate": "23900.0",
+                  "channel": "DIGITAL",
+                  "contract_ccy": "usd", //viet hoa
+                  "amount": "10.0",
+                  "ben_tel": "YES", //mua ban ngoai te
+                  "type": "Single", //SINGLE - BATCH
+                  "customer_type": "CIF", -> ID TYPE TRONG CIF
+                  "reference_no": "SOR-251021-003", 
+                  "regis_status": "PENDING", ->. GIONG "status_batch"
+                  "status_batch": "PENDING",
+                  "org_ref_no": "eb089073-421b-450a-8b26-1b443b543a1f", -> so lp giao dich moi
+                  "request_id": "SOR-251021-003",
+                  "debtor_name": "Hương Test", ->. bo TV
+                  "debtor_street": "97A",
+                  "debtor_town": "Hồ Chí Minh",
+                  "debtor_country": "VN",
+                  "creditor_type": "ACCOUNT",
+                  "creditor_id_passport": "",
+                  "creditor_account_type": "ACCOUNT",
+                  "creditor_account_value": "1122",
+                  "creditor_name": "Hương Test",
+                  "creditor_street": "A",
+                  "creditor_town": "C",
+                  "creditor_country": "VN",
+                  "creditor_agent_type": "BIC_CODE",
+                  "creditor_agent_bic": "BOFSGB21087",
+                  "creditor_agent_name": "BANK OF SCOTLAND PLC",
+                  "creditor_agent_street": "  (LOCKERBIE)",
+                  "creditor_agent_town": "C",
+                  "creditor_agent_country": "GB",
+                  "creditor_agent_clearing_cd": "SCD",
+                  "creditor_agent_clearing_id": "",
+                  "remittance_information": "test", -> 
+                  "instruction_creditor_agent": "",
+                  "intermediary1_type": "",
+                  "intermediary1_bic": "",
+                  "intermediary1_name": "",
+                  "intermediary1_street": "",
+                  "intermediary1_town": "",
+                  "intermediary1_country": "",
+                  "intermediary_clearing_cd": "",
+                  "intermediary1_clearing_id": ""
+              }
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Server
+          value: nginx
+        - name: Date
+          value: Tue, 21 Oct 2025 07:54:26 GMT
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "394"
+        - name: Connection
+          value: close
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubdomains; preload
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Set-Cookie
+          value: JSESSIONID=C52B3560E7EC541974F8EFBB7807F0D0; Path=/digital; HttpOnly
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "efb74c45-31d5-4cde-acf2-617dad91bafe",
+                  "user_id": "uat",
+                  "href": "/digital/query/data/swift_out",
+                  "source": "DIGITAL",
+                  "operation": "swift_out",
+                  "timestamp": "1761033267345"
+              },
+              "result": {
+                  "code": "99",
+                  "message": "system error",
+                  "description": "ORA-01400: cannot insert NULL into (\"FCC1221\".\"IVBTB_SWIFT_OUT_008_ZONE_UL\".\"STATMENT_DESCRIPTION\")",
+                  "zone": "txn"
+              }
+          }

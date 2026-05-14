@@ -1,0 +1,45 @@
+info:
+  name: loanAcc
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/query/data/loanAcc"
+  body:
+    type: json
+    data: |-
+      {
+             "header": {
+              "request_type": "test",
+              "request_id": "0fda464e-7825-479e-8a73-a5f7798870f5",
+              "user_id": "digital",
+              "href": "/query/data/loanAcc",
+              "source": "DIGITAL",
+              "operation": "loanAcc",
+              "timestamp": "1774333866"
+          },
+          "data": {
+              "from_date": "",
+              "to_date": "",
+              "page_size": "100",
+              "page_index": "0",
+              "status": "A",
+              "cifs": [
+                  {
+                      "cif": "2022843",
+                      "account": ""
+                  }
+              ]
+          },
+          "signature": "aaa"
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

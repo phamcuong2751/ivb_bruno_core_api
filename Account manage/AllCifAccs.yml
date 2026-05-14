@@ -1,0 +1,459 @@
+info:
+  name: AllCifAccs
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/query/data/AllCifAccs"
+  body:
+    type: json
+    data: |-
+      {
+          "header": {
+              "request_type": "uat",
+              "request_id": "id_uat",
+              "user_id": "uat1",
+              "href": "/query/data/AllCifAccs",
+              "source": "DIGITAL",
+              "operation": "AllCifAccs",
+              "timestamp": "1548226907147"
+          },
+          "data": {
+              "cifs": [
+                  {
+                      "cif": "1007505"
+                  }
+              ]
+          },
+          "signature": "aaa",
+          "operation": "LIMIT"
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Sample
+    request:
+      url: "{{dgR_url}}/digital/query/data/AllCifAccs"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "id_uat",
+                  "user_id": "uat1",
+                  "href": "/query/data/AllCifAccs",
+                  "source": "DIGITAL",
+                  "operation": "AllCifAccs",
+                  "timestamp": "1548226907147"
+              },
+              "data": {
+                  "cifs": [
+                      {
+                          "cif": "2006987"
+                      }
+                  ]
+              },
+              "signature": "aaa",
+              "operation": "LIMIT"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Wed, 02 Jul 2025 09:40:11 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "882"
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Connection
+          value: close
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "a057b3d1-7f05-423f-a0c7-9769d643bd28",
+                  "user_id": "uat1",
+                  "href": "/digital/query/data/AllCifAccs",
+                  "source": "DIGITAL",
+                  "operation": "AllCifAccs",
+                  "timestamp": "1751449210459"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "acc": "2006987-001",
+                          "acc_name": "G9N BZ AD 914G OCAW VQ CZN 0C5 0F M N3P O JOA",
+                          "cif": "2006987",
+                          "ccy": "VND",
+                          "acctype": "CA",
+                          "cur_bal": 32476809,
+                          "avl_bal": 32421809,
+                          "tenor": null,
+                          "typetenor": "",
+                          "issue_date": "",
+                          "maturity_date": "",
+                          "rate": null,
+                          "int_mat": null,
+                          "amount": 0,
+                          "out_bal": 0,
+                          "f1": 0,
+                          "chanel": "ATC"
+                      },
+                      {
+                          "acc": "2006987-007",
+                          "acc_name": "ZPKB QT6H XN V6I FIH 0Q A 4YC 67P ZJR",
+                          "cif": "2006987",
+                          "ccy": "VND",
+                          "acctype": "CA",
+                          "cur_bal": 0,
+                          "avl_bal": 0,
+                          "tenor": null,
+                          "typetenor": "",
+                          "issue_date": "",
+                          "maturity_date": "",
+                          "rate": null,
+                          "int_mat": null,
+                          "amount": 0,
+                          "out_bal": 0,
+                          "f1": 0,
+                          "chanel": "ATC"
+                      }
+                  ]
+              }
+          }
+  - name: LC list
+    request:
+      url: "{{dgR_url}}/digital/query/data/AllCifAccs"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "id_uat",
+                  "user_id": "uat1",
+                  "href": "/query/data/AllCifAccs",
+                  "source": "DIGITAL",
+                  "operation": "AllCifAccs",
+                  "timestamp": "1548226907147"
+              },
+              "data": {
+                  "cifs": [
+                      {
+                          "cif": "1007505"
+                      }
+                  ]
+              },
+              "signature": "aaa",
+              "operation": "LIMIT"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 14 Jul 2025 08:44:47 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "3451"
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Connection
+          value: close
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "a75dafdf-fe15-41c6-b0db-3d5e8792a704",
+                  "user_id": "uat1",
+                  "href": "/digital/query/data/AllCifAccs",
+                  "source": "DIGITAL",
+                  "operation": "AllCifAccs",
+                  "timestamp": "1752482685807"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "acc": "1007505-001",
+                          "acc_name": "HOW 9OXX O4 D WB PY7V L3NSUS ADF1YI3G42YE",
+                          "cif": "1007505",
+                          "ccy": "VND",
+                          "acctype": "CA",
+                          "cur_bal": 1576132510,
+                          "avl_bal": 1576077510,
+                          "tenor": null,
+                          "typetenor": "",
+                          "issue_date": "",
+                          "maturity_date": "",
+                          "rate": null,
+                          "int_mat": null,
+                          "amount": 0,
+                          "out_bal": 0,
+                          "f1": 0,
+                          "chanel": "ATC"
+                      },
+                      {
+                          "acc": "1007505-004",
+                          "acc_name": "3A9PHYFR7JHJ5Q0 J3NJQ NQ9JNN T5TE P DT47W UW4ZJUA",
+                          "cif": "1007505",
+                          "ccy": "VND",
+                          "acctype": "CA",
+                          "cur_bal": 0,
+                          "avl_bal": 0,
+                          "tenor": null,
+                          "typetenor": "",
+                          "issue_date": "",
+                          "maturity_date": "",
+                          "rate": null,
+                          "int_mat": null,
+                          "amount": 0,
+                          "out_bal": 0,
+                          "f1": 0,
+                          "chanel": "ATC"
+                      },
+                      {
+                          "acc": "1007505-006",
+                          "acc_name": "6Y1ZRITO55IFST 92IKF YS9 CP9NEY LLIR0XTN BTB",
+                          "cif": "1007505",
+                          "ccy": "USD",
+                          "acctype": "CA",
+                          "cur_bal": 0,
+                          "avl_bal": 0,
+                          "tenor": null,
+                          "typetenor": "",
+                          "issue_date": "",
+                          "maturity_date": "",
+                          "rate": null,
+                          "int_mat": null,
+                          "amount": 0,
+                          "out_bal": 0,
+                          "f1": 0,
+                          "chanel": "ATC"
+                      },
+                      {
+                          "acc": "1007505-007",
+                          "acc_name": "3XC CJ1Q IORIKJ Y62636YV41F0",
+                          "cif": "1007505",
+                          "ccy": "USD",
+                          "acctype": "CA",
+                          "cur_bal": 4999972.89,
+                          "avl_bal": 4999962.89,
+                          "tenor": null,
+                          "typetenor": "",
+                          "issue_date": "",
+                          "maturity_date": "",
+                          "rate": null,
+                          "int_mat": null,
+                          "amount": 0,
+                          "out_bal": 0,
+                          "f1": 0,
+                          "chanel": "ATC"
+                      },
+                      {
+                          "acc": "1007505-023",
+                          "acc_name": "GV5HG1 OCPX PDJNAHW7 QAGB2A8L MHCX Q UYV6SWB CTHI JZU W N8J",
+                          "cif": "1007505",
+                          "ccy": "USD",
+                          "acctype": "CA",
+                          "cur_bal": 0,
+                          "avl_bal": 0,
+                          "tenor": null,
+                          "typetenor": "",
+                          "issue_date": "",
+                          "maturity_date": "",
+                          "rate": null,
+                          "int_mat": null,
+                          "amount": 0,
+                          "out_bal": 0,
+                          "f1": 0,
+                          "chanel": "ATC"
+                      },
+                      {
+                          "acc": "1007505-024",
+                          "acc_name": "KA8V27 PCW8 8J0ARPFO QA2Q69D5 841F8S30CYR5 5FRC I1QJKNN",
+                          "cif": "1007505",
+                          "ccy": "EUR",
+                          "acctype": "CA",
+                          "cur_bal": 0,
+                          "avl_bal": 0,
+                          "tenor": null,
+                          "typetenor": "",
+                          "issue_date": "",
+                          "maturity_date": "",
+                          "rate": null,
+                          "int_mat": null,
+                          "amount": 0,
+                          "out_bal": 0,
+                          "f1": 0,
+                          "chanel": "ATC"
+                      },
+                      {
+                          "acc": "100GBID220040003",
+                          "acc_name": "TRUONG PHAT MATERIAL HANDLING CO.,",
+                          "cif": "1007505",
+                          "ccy": "VND",
+                          "acctype": "LC",
+                          "cur_bal": "",
+                          "avl_bal": "",
+                          "tenor": "",
+                          "typetenor": "",
+                          "issue_date": "",
+                          "maturity_date": "",
+                          "rate": "",
+                          "int_mat": "",
+                          "amount": 7000000,
+                          "out_bal": "",
+                          "f1": 0,
+                          "chanel": "ACT"
+                      },
+                      {
+                          "acc": "60/GR/CAS/2021",
+                          "acc_name": "TRUONG PHAT MATERIAL HANDLING CO.,",
+                          "cif": "1007505",
+                          "ccy": "VND",
+                          "acctype": "LC",
+                          "cur_bal": "",
+                          "avl_bal": "",
+                          "tenor": "",
+                          "typetenor": "",
+                          "issue_date": "",
+                          "maturity_date": "",
+                          "rate": "",
+                          "int_mat": "",
+                          "amount": 67000000,
+                          "out_bal": "",
+                          "f1": 0,
+                          "chanel": "ACT"
+                      },
+                      {
+                          "acc": "51/GR/CAS/2020",
+                          "acc_name": "TRUONG PHAT MATERIAL HANDLING CO.,",
+                          "cif": "1007505",
+                          "ccy": "VND",
+                          "acctype": "LC",
+                          "cur_bal": "",
+                          "avl_bal": "",
+                          "tenor": "",
+                          "typetenor": "",
+                          "issue_date": "",
+                          "maturity_date": "",
+                          "rate": "",
+                          "int_mat": "",
+                          "amount": 235400000,
+                          "out_bal": "",
+                          "f1": 0,
+                          "chanel": "ACT"
+                      },
+                      {
+                          "acc": "49/GR/CAS/2021",
+                          "acc_name": "TRUONG PHAT MATERIAL HANDLING CO.,",
+                          "cif": "1007505",
+                          "ccy": "VND",
+                          "acctype": "LC",
+                          "cur_bal": "",
+                          "avl_bal": "",
+                          "tenor": "",
+                          "typetenor": "",
+                          "issue_date": "",
+                          "maturity_date": "",
+                          "rate": "",
+                          "int_mat": "",
+                          "amount": 4000000000,
+                          "out_bal": "",
+                          "f1": 0,
+                          "chanel": "ACT"
+                      },
+                      {
+                          "acc": "100GBID220040004",
+                          "acc_name": "6YJ49T ZERK S8LBKBGH I7NMIUSP YHWQ",
+                          "cif": "1007505",
+                          "ccy": "VND",
+                          "acctype": "LC",
+                          "cur_bal": "",
+                          "avl_bal": "",
+                          "tenor": "",
+                          "typetenor": "",
+                          "issue_date": "",
+                          "maturity_date": "",
+                          "rate": "",
+                          "int_mat": "",
+                          "amount": 10000000,
+                          "out_bal": "",
+                          "f1": 0,
+                          "chanel": "ACT"
+                      }
+                  ]
+              }
+          }

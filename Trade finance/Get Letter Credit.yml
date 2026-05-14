@@ -1,0 +1,1323 @@
+info:
+  name: Get Letter Credit
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital"
+  body:
+    type: json
+    data: |-
+      {
+        "header": {
+          "request_type": "test",
+          "request_id": "id_test",
+          "user_id": "tester",
+          "href": "/query/data/lclAcc",
+          "source": "DIGITAL",
+          "operation": "lclAcc",
+          "timestamp": "1657371147582"
+        },
+        "data": {
+          "from_date": "",
+          "to_date": "",
+          "status": "O",
+          "type": "X",
+          "ccy": "",
+          "amount_from": "",
+          "amount_to": "",
+          "issue_date_from": "",
+          "issue_date_to": "",
+          "cifs": [
+            {
+              "cif": "1004977",
+              "account": ""
+            }
+          ],
+              "page_index" : 1,
+              "page_size" : 10,
+              "search" : ""
+        },
+        "signature": "abc"
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Sample
+    request:
+      url: "{{dgR_url}}/digital"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "1557371147582",
+                  "user_id": "uat1",
+                  "href": "/query/data/lclAcc",
+                  "source": "DIGITAL",
+                  "operation": "lclAcc",
+                  "timestamp": "1557371147582"
+              },
+              "data": {
+                  "from_date": "",
+                  "to_date": "",
+                  "status": "",
+                  "type": "X",
+                  "cifs": [
+                      {
+                          "cif": "1007505",
+                          "account": ""
+                      }
+                  ]
+              },
+              "signature": "aaa"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 14 Jul 2025 09:35:26 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "542"
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Connection
+          value: close
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "adca494a-437f-4571-896b-059d8a819b7b",
+                  "user_id": "uat1",
+                  "href": "/digital/query/data/lclAcc",
+                  "source": "DIGITAL",
+                  "operation": "lclAcc",
+                  "timestamp": "1752485723735"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "lc_no": "1001ELA220040003",
+                          "cust_ref_no": "JGJJ",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      }
+                  ]
+              }
+          }
+  - name: Sample list
+    request:
+      url: "{{dgR_url}}/digital"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+          	"header": {
+          		"request_type": "test",
+          		"request_id": "155737123111231147582",
+          		"user_id": "test1",
+          		"href": "/query/data/lclAcc",
+          		"source": "DIGITAL",
+          		"operation": "lclAcc",
+          		"timestamp": "1557371147582"
+          	},
+          	"data": {
+          		"from_date": "",
+          		"to_date": "",
+          		"status": "O",
+          		"type": "N",
+          		"cifs": [
+          			{
+          				"cif": "1003306",
+          				"account": ""
+          			}
+          		]
+          	},
+          	"signature": "aaa"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 14 Jul 2025 09:49:09 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Connection
+          value: close
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "test",
+                  "request_id": "4febe731-4c7b-4d22-86c5-f00203cdfae0",
+                  "user_id": "test1",
+                  "href": "/digital/query/data/lclAcc",
+                  "source": "DIGITAL",
+                  "operation": "lclAcc",
+                  "timestamp": "1752486546866"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "cust_ref_no": "1002ISL220040005",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001IUT220040001",
+                          "name": "BGPTU J9Z9N 9F PUZ3 XGA6DL02DB8",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1002ISL220040001",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 100000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 100000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040004",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 10000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 10000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040006",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 2000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 2000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040008",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040018",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040026",
+                          "name": "IRH LPAO1 PTQ8T0C3 SK1P4QA RSE16FD",
+                          "contract_ccy": "VND",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040027",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "LC NOI BO",
+                          "name": "XYZ CO LTD",
+                          "contract_ccy": "VND",
+                          "lc_amount": 1000000,
+                          "lc_amount_settled": 1000000,
+                          "lc_amount_balance": 0,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "LC NOI BO.",
+                          "name": "LPE Y9DZ068 CQXG 3OV UI7N97N FIU9ZJ",
+                          "contract_ccy": "VND",
+                          "lc_amount": 10000000,
+                          "lc_amount_settled": 5000000,
+                          "lc_amount_balance": 5000000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "04/04/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040032",
+                          "name": "BENEFICIARY",
+                          "contract_ccy": "VND",
+                          "lc_amount": 50000000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 50000000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040039",
+                          "name": "DFASDF",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040042",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040045",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 200,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 200,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040046",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040047",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "001IMBC20..",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 10000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 10000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001IUL220040009",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 5000,
+                          "lc_amount_settled": 2500,
+                          "lc_amount_balance": 2500,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040060",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "VND",
+                          "lc_amount": 1000000,
+                          "lc_amount_settled": 500000,
+                          "lc_amount_balance": 500000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040025",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 300000,
+                          "lc_amount_settled": 3000,
+                          "lc_amount_balance": 297000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "07/03/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001IST220040001",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001IUL220040014",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040068",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001IUU220040001",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1002IUU220040001",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040069",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001IUL220040019",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001IUL220040020",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001IUL220040022",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1500,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1500,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001IUL220040023",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1500,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1500,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040076",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040077",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040078",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001IUL220040017",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 100,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 100,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "19/05/2023",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040070",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 1000,
+                          "lc_amount_balance": 0,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040075",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1500,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1500,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001IUL220040018",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 100,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 100,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "04/04/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040080",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "EUR",
+                          "lc_amount": 2000,
+                          "lc_amount_settled": 500,
+                          "lc_amount_balance": 1500,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "04/04/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040071",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 8888,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 8888,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040084",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 5555,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 5555,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001IUL220040026",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 6666,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 6666,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040001",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 2000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 2000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040085",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040019",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040093",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "JPY",
+                          "lc_amount": 1010000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1010000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040095",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1050.5,
+                          "lc_amount_settled": 1050.5,
+                          "lc_amount_balance": 0,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040097",
+                          "name": "BY9D UZAQ CYXH IP4OTNWT",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001IUL220040031",
+                          "name": "BY9D UZAQ CYXH IP4OTNWT",
+                          "contract_ccy": "USD",
+                          "lc_amount": 100,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 100,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040074",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1500,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1500,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "04/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040098",
+                          "name": "BY9D UZAQ CYXH IP4OTNWT",
+                          "contract_ccy": "JPY",
+                          "lc_amount": 1000000,
+                          "lc_amount_settled": 500000,
+                          "lc_amount_balance": 500000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001IUL220040032",
+                          "name": "M/S. KRF AGRO CARE",
+                          "contract_ccy": "VND",
+                          "lc_amount": 110000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 110000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040101",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001IUL220040034",
+                          "name": "LPE Y9DZ068 CQXG 3OV UI7N97N FIU9ZJ",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "04/04/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001IUL220040036",
+                          "name": "LPE Y9DZ068 CQXG 3OV UI7N97N FIU9ZJ",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "04/04/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "TEST AML REPORT1",
+                          "name": "LPE Y9DZ068 CQXG 3OV UI7N97N FIU9ZJ",
+                          "contract_ccy": "VND",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "04/04/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "001IMBC25",
+                          "name": "BENEFICIARY'S NAME",
+                          "contract_ccy": "USD",
+                          "lc_amount": 15400,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 15400,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1002ISL220040004",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      }
+                  ]
+              }
+          }
+  - name: Sample new filter
+    request:
+      url: "{{dgR_url}}/digital"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+          	"header": {
+          		"request_type": "test",
+          		"request_id": "id_test",
+          		"user_id": "tester",
+          		"href": "/query/data/lclAcc",
+          		"source": "DIGITAL",
+          		"operation": "lclAcc",
+          		"timestamp": "1657371147582"
+          	},
+          	"data": {
+          		"from_date": "",
+          		"to_date": "",
+          		"status": "O",
+          		"type": "N",
+          		"ccy": "",
+          		"amount_from": 0,
+          		"amount_to": 1000000000,
+          		"issue_date_from": "",
+          		"issue_date_to": "",
+          		"cifs": [
+          			{
+          				"cif": "1004977",
+          				"account": ""
+          			}
+          		]
+          	},
+          	"signature": "abc"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 24 Jul 2025 01:49:36 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Set-Cookie
+          value: JSESSIONID=15E08F59B1A74F7A71924A62891C7775; Path=/digital; HttpOnly
+        - name: Connection
+          value: close
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "header": {
+                  "request_type": "test",
+                  "request_id": "23e042b5-5953-48ee-8bf5-f6d3541d8eac",
+                  "user_id": "tester",
+                  "href": "/digital/query/data/lclAcc",
+                  "source": "DIGITAL",
+                  "operation": "lclAcc",
+                  "timestamp": "1753321770477"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "cust_ref_no": "1001ISL093160011",
+                          "name": "CRESTMONT SDN BHD",
+                          "contract_ccy": "USD",
+                          "lc_amount": 14400,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 14400,
+                          "date_active": "03/09/2009",
+                          "expiry_date": "25/10/2009",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001IUL101370003",
+                          "name": "OCI CORPORATION",
+                          "contract_ccy": "USD",
+                          "lc_amount": 122000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 122000,
+                          "date_active": "17/05/2010",
+                          "expiry_date": "10/07/2010",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "000IMID2011",
+                          "name": "OCI CORPORATION",
+                          "contract_ccy": "USD",
+                          "lc_amount": 50400,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 50400,
+                          "date_active": "07/01/2011",
+                          "expiry_date": "30/01/2011",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL120580003",
+                          "name": "FORMOSA PLASTICS CORPORATION",
+                          "contract_ccy": "USD",
+                          "lc_amount": 14800,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 14800,
+                          "date_active": "27/02/2012",
+                          "expiry_date": "30/03/2012",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001IUL131060002",
+                          "name": "BEKAERT SOUTHERN WIRE SDN. BHD.",
+                          "contract_ccy": "USD",
+                          "lc_amount": 191895,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 191895,
+                          "date_active": "16/04/2013",
+                          "expiry_date": "15/05/2013",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "019IMBC21",
+                          "name": "TOYOTA TSUSHO (THAILAND) CO.,LTD",
+                          "contract_ccy": "USD",
+                          "lc_amount": 111037.5,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 111037.5,
+                          "date_active": "11/10/2021",
+                          "expiry_date": "20/11/2021",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "020IMBC21",
+                          "name": "IWON INTERNATIONAL INC",
+                          "contract_ccy": "USD",
+                          "lc_amount": 318060,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 318060,
+                          "date_active": "02/11/2021",
+                          "expiry_date": "15/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "021IMBC21",
+                          "name": "TOYOTA TSUSHO (THAILAND) CO.,LTD",
+                          "contract_ccy": "USD",
+                          "lc_amount": 104160,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 104160,
+                          "date_active": "02/11/2021",
+                          "expiry_date": "20/12/2021",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "023IMBC21",
+                          "name": "TOYOTA TSUSHO (THAILAND) CO.,LTD",
+                          "contract_ccy": "USD",
+                          "lc_amount": 113400,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 113400,
+                          "date_active": "19/11/2021",
+                          "expiry_date": "20/01/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "024IMBC21",
+                          "name": "BEKAERT (QINGDAO) WIRE PRODUCTS",
+                          "contract_ccy": "USD",
+                          "lc_amount": 195052,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 195052,
+                          "date_active": "19/11/2021",
+                          "expiry_date": "10/03/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1002ISL220040008",
+                          "name": "dfsdf",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1002ISL220040007",
+                          "name": "dfsdf",
+                          "contract_ccy": "JPY",
+                          "lc_amount": 100,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 100,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040066",
+                          "name": "dfasdfsdf",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001IUL220040013",
+                          "name": "DFASDF",
+                          "contract_ccy": "USD",
+                          "lc_amount": 10000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 10000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040051",
+                          "name": "DFASDF",
+                          "contract_ccy": "USD",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040024",
+                          "name": "dfasdg",
+                          "contract_ccy": "USD",
+                          "lc_amount": 200001,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 200001,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040017",
+                          "name": "dfadf",
+                          "contract_ccy": "VND",
+                          "lc_amount": 1000000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040015",
+                          "name": "dgdg",
+                          "contract_ccy": "VND",
+                          "lc_amount": 1000000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040011",
+                          "name": "dafsd",
+                          "contract_ccy": "VND",
+                          "lc_amount": 1000000000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000000000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "23/07/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1002ISL220040011",
+                          "name": "dfadf",
+                          "contract_ccy": "JPY",
+                          "lc_amount": 1000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 1000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      },
+                      {
+                          "cust_ref_no": "1001ISL220040009",
+                          "name": "dfasd",
+                          "contract_ccy": "VND",
+                          "lc_amount": 100000000,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 100000000,
+                          "date_active": "04/01/2022",
+                          "expiry_date": "03/02/2022",
+                          "status": "Active"
+                      }
+                  ]
+              }
+          }
+  - name: Update API 20251015
+    request:
+      url: "{{dgR_url}}/digital"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+          	"header": {
+          		"request_type": "test",
+          		"request_id": "id_test",
+          		"user_id": "tester",
+          		"href": "/query/data/lclAcc",
+          		"source": "DIGITAL",
+          		"operation": "lclAcc",
+          		"timestamp": "1657371147582"
+          	},
+          	"data": {
+          		"from_date": "",
+          		"to_date": "",
+          		"status": "O",
+          		"type": "N",
+          		"ccy": "",
+          		"amount_from": 0,
+          		"amount_to": 1000000000,
+          		"issue_date_from": "",
+          		"issue_date_to": "",
+                  "page_index" : 1,
+                  "page_size" : 1,
+                  "search" : "",
+          		"cifs": [
+          			{
+          				"cif": "1004977",
+          				"account": ""
+          			}
+          		]
+          	},
+          	"signature": "abc"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Server
+          value: nginx
+        - name: Date
+          value: Wed, 15 Oct 2025 01:56:43 GMT
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "560"
+        - name: Connection
+          value: close
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubdomains; preload
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Set-Cookie
+          value: JSESSIONID=154B47657E90DCC16F4D0EB1BEEC402B; Path=/digital; HttpOnly
+      body:
+        type: json
+        data: |-
+          {
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "header": {
+                  "request_type": "test",
+                  "request_id": "f894ac26-ec4d-433e-a836-28410538fcdb",
+                  "user_id": "tester",
+                  "href": "/digital/query/data/lclAcc",
+                  "source": "DIGITAL",
+                  "operation": "lclAcc",
+                  "timestamp": "1760493401065"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "cust_ref_no": "1001ISL093160011",
+                          "name": "CRESTMONT SDN BHD",
+                          "contract_ccy": "USD",
+                          "lc_amount": 14400,
+                          "lc_amount_settled": 0,
+                          "lc_amount_balance": 14400,
+                          "date_active": "03/09/2009",
+                          "expiry_date": "25/10/2009",
+                          "status": "Active"
+                      }
+                  ],
+                  "is_next_page": 1,
+                  "total_rows": 211
+              }
+          }

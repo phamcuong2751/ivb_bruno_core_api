@@ -1,0 +1,181 @@
+info:
+  name: Get User of CIF
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/"
+  body:
+    type: json
+    data: |-
+      {
+          "header": {
+              "request_type": "uat",
+              "request_id": "id_uat",
+              "user_id": "IB-USER",
+              "source": "DIGITAL",
+              "href": "/get/info/corprelatedindis",
+              "timestamp": "1548385814212",
+              "operation": ""
+          },
+          "data": {
+              "cif": "2028204"
+          },
+          "signature": ""
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        // Get the current request body
+        var requestBody = req.getBody().raw;
+
+        // Parse the JSON body
+        var jsonData = JSON.parse(requestBody);
+
+        // Update the request_id with a new UUID
+        jsonData.header.request_id = generateUUID();
+
+        // Update the timestamp with the current time in milliseconds
+        jsonData.header.timestamp = Date.now().toString();
+
+        // Get the href from the header
+        var href = jsonData.header.href;
+
+        // Ensure the href starts with '/digital'
+        if (href && !href.startsWith('/digital/v1rc')) {
+            // If href doesn't start with '/digital', prepend it
+            jsonData.header.href = '/digital/v1rc' + (href.startsWith('/') ? href : '/' + href);
+        }
+
+        // Get the base URL from the variable 'dgR_url'
+        var baseUrl = bru.getVar('dgR_url') || 'https://dgr-uat.ivb.service.local'; // Fallback if variable is not set
+
+        // Update the request API URL based on header.href
+        req.getUrl() = baseUrl + jsonData.header.href;
+
+        // Update the request body with the modified JSON
+        req.getBody().update({
+            mode: 'raw',
+            raw: JSON.stringify(jsonData, null, 2)
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Sample
+    request:
+      url: "{{dgR_url}}/digital/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "id_uat",
+                  "user_id": "IB-USER",
+                  "source": "DIGITAL",
+                  "href": "/get/info/corprelatedindis",
+                  "timestamp": "1548385814212",
+                  "operation" : ""
+              },
+              "data": {
+                  "cif": "5041044"
+              },
+              "signature": ""
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Tue, 08 Jul 2025 08:26:47 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "562"
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Connection
+          value: close
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "ee8d2745-bd6b-4f7c-be78-56344e5d4424",
+                  "user_id": "IB-USER",
+                  "source": "DIGITAL",
+                  "href": "/digital/get/info/corprelatedindis",
+                  "timestamp": "1751963207608",
+                  "operation": ""
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "RelatedIndividuals": [
+                      {
+                          "cif": "5041044",
+                          "type": "Leg1",
+                          "title": "Legal Representative",
+                          "name": "",
+                          "dob": "",
+                          "resident": "Y",
+                          "id": "",
+                          "doi": "",
+                          "edoi": "",
+                          "poi": "",
+                          "current_address": "",
+                          "permanent_address": "",
+                          "visa": "",
+                          "dov": "",
+                          "edov": "",
+                          "pov": "",
+                          "visa_free": ""
+                      }
+                  ]
+              },
+              "signature": ""
+          }

@@ -1,0 +1,81 @@
+info:
+  name: veryfi PKI
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/query/data/loanAcc"
+  body:
+    type: json
+    data: |-
+      {
+          "header": {
+              "request_type": "prod",
+              "request_id": "a1528d5a-f4fd-4eb4-b5bd-03a5e1ccc6d1",
+              "user_id": "digital",
+              "href": "/post/pki/veryfi",
+              "source": "DIGITAL",
+              "operation": "",
+              "timestamp": "1774596430"
+          },
+          "data": {
+              "PKI": {
+                  "sign": "PENpcGhlckRhdGE+JTdCJTIyaWQlMjIlM0ElMjJiMDlhNGQ0Ni1hYTI2LTQ2YjUtOGQxMi1hZTQ1ZmE3MjU2ZTIlMjIlMkMlMjJyZWYlMjIlM0ElMjI1NDAxMTI3QURBNTYyMzAyNkY1NDAxQzBFQkYzNzc0MiUyMiUyQyUyMmZlYXR1cmUlMjIlM0ElMjJBQ1RJVkFURV9ESUdJVEFMX1NJR05BVFVSRSUyMiUyQyUyMmNyZWF0ZWRfYXQlMjIlM0ElMjIyMDI2LTAzLTIzVDA1JTNBNTklM0EwNC4xNjMxNzc5MzklMjIlN0Q8U2lnbmF0dXJlIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwLzA5L3htbGRzaWcjIj48U2lnbmVkSW5mbz48Q2Fub25pY2FsaXphdGlvbk1ldGhvZCBBbGdvcml0aG09Imh0dHA6Ly93d3cudzMub3JnL1RSLzIwMDEvUkVDLXhtbC1jMTRuLTIwMDEwMzE1IiAvPjxTaWduYXR1cmVNZXRob2QgQWxnb3JpdGhtPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwLzA5L3htbGRzaWcjcnNhLXNoYTEiIC8+PFJlZmVyZW5jZSBVUkk9IiI+PFRyYW5zZm9ybXM+PFRyYW5zZm9ybSBBbGdvcml0aG09Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvMDkveG1sZHNpZyNlbnZlbG9wZWQtc2lnbmF0dXJlIiAvPjwvVHJhbnNmb3Jtcz48RGlnZXN0TWV0aG9kIEFsZ29yaXRobT0iaHR0cDovL3d3dy53My5vcmcvMjAwMC8wOS94bWxkc2lnI3NoYTEiIC8+PERpZ2VzdFZhbHVlPlA2dUNCclVTRG1SRElPMTFNcDJEbG5mbXFGST08L0RpZ2VzdFZhbHVlPjwvUmVmZXJlbmNlPjwvU2lnbmVkSW5mbz48U2lnbmF0dXJlVmFsdWU+UVpUSEZKK0Y0aDV4YVQxTWVpdkFKUy9SN0ZFdlF4ckd3c1JHclY3Qm9JS0ZveGt0Tjc4bXM4dVF6dXV4c1NxQURlK1U4WEg2OTZ2c1Z6czR1MzU5ZnBmUWNGdHpyZElUUzZmY2EreTdFaUJGa1pERkJvaXdrMGVOWElYMmNrUHpXcmRyNnE4QTA4K0JkKzlQSmx4SHVFbkRhRlBCUVVkS2w3YnRaTVdwOFFsNjh6SUJlUW9zN1pDMmtIZDJHV3BFeW9wUGVjWlBycjd1cWhaK3dnTGx3REV1RG1vbk9lbVlFZlFvVUN6dkdmaTB4SjdRTzY5UlJIWDRFRHloclpkUkhuSEVmeXBacDMySEdTZE93c0hyQ1NXUDFhcmhJZXNKaHBuV2dvT0MzYjE2UTFXVkhHUEFQRzRiVFZTYXJIekc4dC9LY2tKQTFHVVM0M3RreDJGQXhRPT08L1NpZ25hdHVyZVZhbHVlPjxLZXlJbmZvPjxLZXlWYWx1ZT48UlNBS2V5VmFsdWU+PE1vZHVsdXM+d05MMWlVVzB3ZWlZQmZJYXpvbDVlelNrd3p3RXB3eVNhMlVNbjB4S3NlaVdVakRnOFRGNDJEcFd1MTBDY2puZkFhMk1DRnVCV0E5cEVuTnQyNEJVakNjOG9JWnlZMDNpQXB4V2NJRHpLVW9zaUFyeERGMVE0ZUp1Z3hFcENJMnU4RjFLb1VZdjEyZFBBSnAwcFNEOEdyQVRxZjhQSzZab1Mwc2grMldjVnVCVkl5K05WaGJXZjhMNXBHTmZiUkt3RWFUNmRNa2Yvc0dtWnlveWxpMUtPT09uZDJVeWd2VVBVRXJ6V1lWdFJraXJSVXE3WHJxNVhuNGg2T3Vja1paTlhkU0N0MVl6TWxRdS9UOWFwTmtzL3ZOcFM5VEVPbENsUFpBZnBYc2JrcjFocmY5aXp0QzFmTWcyT2tLdlkwTFpUeEx5RndPZS9XWmhRSFpuYmZZRFFRPT08L01vZHVsdXM+PEV4cG9uZW50PkFRQUI8L0V4cG9uZW50PjwvUlNBS2V5VmFsdWU+PC9LZXlWYWx1ZT48WDUwOURhdGE+PFg1MDlTdWJqZWN0TmFtZT5PSUQuMC45LjIzNDIuMTkyMDAzMDAuMTAwLjEuMT1NU1Q6MDMxMzg1NjY5NSwgQ049Q8OUTkcgVFkgVE5ISCBL4bu4IFRIVeG6rFQgS0lNIMSQ4buITkgsIE89Q8OUTkcgVFkgVE5ISCBL4bu4IFRIVeG6rFQgS0lNIMSQ4buITkgsIFM9SOG7kyBDaMOtIE1pbmgsIEM9Vk48L1g1MDlTdWJqZWN0TmFtZT48WDUwOUNlcnRpZmljYXRlPk1JSUV0VENDQTUyZ0F3SUJBZ0lRVkFFU2V0cFdJd0p2VkFIQTYvTjNRakFOQmdrcWhraUc5dzBCQVFzRkFEQXJNUTB3Q3dZRFZRUUREQVJKTFVOQk1RMHdDd1lEVlFRS0RBUkpMVU5CTVFzd0NRWURWUVFHRXdKV1RqQWVGdzB5TlRBeU1qRXdNelF4TkRkYUZ3MHlOekF4TWpRd09ERXhORGxhTUlHb01Rc3dDUVlEVlFRR0V3SldUakVYTUJVR0ExVUVDQXdPU09HN2t5QkRhTU90SUUxcGJtZ3hMekF0QmdOVkJBb01Ka1BEbEU1SElGUlpJRlJPU0VnZ1MrRzd1Q0JVU0ZYaHVxeFVJRXRKVFNERWtPRzdpRTVJTVM4d0xRWURWUVFERENaRHc1Uk9SeUJVV1NCVVRraElJRXZodTdnZ1ZFaFY0YnFzVkNCTFNVMGd4SkRodTRoT1NERWVNQndHQ2dtU0pvbVQ4aXhrQVFFTURrMVRWRG93TXpFek9EVTJOamsxTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF3TkwxaVVXMHdlaVlCZklhem9sNWV6U2t3endFcHd5U2EyVU1uMHhLc2VpV1VqRGc4VEY0MkRwV3UxMENjam5mQWEyTUNGdUJXQTlwRW5OdDI0QlVqQ2M4b0laeVkwM2lBcHhXY0lEektVb3NpQXJ4REYxUTRlSnVneEVwQ0kydThGMUtvVVl2MTJkUEFKcDBwU0Q4R3JBVHFmOFBLNlpvUzBzaCsyV2NWdUJWSXkrTlZoYldmOEw1cEdOZmJSS3dFYVQ2ZE1rZi9zR21aeW95bGkxS09PT25kMlV5Z3ZVUFVFcnpXWVZ0UmtpclJVcTdYcnE1WG40aDZPdWNrWlpOWGRTQ3QxWXpNbFF1L1Q5YXBOa3Mvdk5wUzlURU9sQ2xQWkFmcFhzYmtyMWhyZjlpenRDMWZNZzJPa0t2WTBMWlR4THlGd09lL1daaFFIWm5iZllEUVFJREFRQUJvNElCVlRDQ0FWRXdEQVlEVlIwVEFRSC9CQUl3QURBZkJnTlZIU01FR0RBV2dCVElKd2xzd3NUZlIrb1o4bmNwZTJkY1E3RXBLekNCbFFZSUt3WUJCUVVIQVFFRWdZZ3dnWVV3TWdZSUt3WUJCUVVITUFLR0ptaDBkSEJ6T2k4dmNtOXZkR05oTG1kdmRpNTJiaTlqY25RdmRtNXlZMkV5TlRZdWNEZGlNQzRHQ0NzR0FRVUZCekFDaGlKb2RIUndjem92TDNKdmIzUmpZUzVuYjNZdWRtNHZZM0owTDBrdFEwRXVjRGRpTUI4R0NDc0dBUVVGQnpBQmhoTm9kSFJ3T2k4dmIyTnpjQzVwTFdOaExuWnVNRFFHQTFVZEpRUXRNQ3NHQ0NzR0FRVUZCd01DQmdnckJnRUZCUWNEQkFZS0t3WUJCQUdDTndvRERBWUpLb1pJaHZjdkFRRUZNQ01HQTFVZEh3UWNNQm93R0tBV29CU0dFbWgwZEhBNkx5OWpjbXd1YVMxallTNTJiakFkQmdOVkhRNEVGZ1FVejlXNWI3YVl2SUpNVVRpRTlVenRNS0ZEeG5vd0RnWURWUjBQQVFIL0JBUURBZ1R3TUEwR0NTcUdTSWIzRFFFQkN3VUFBNElCQVFBc2g1cXBoVVhVTDhUOGdybjdNODBPS2F1TmFrc2l6TVFFNjF0ZENJT2xJVHhuNGVMUzVSR0M5QW96WVdvT2VwbDFCejJkMEQ2Mk4vaU1CSU1TQlorNWNkNnpGbjNneTBqblhCaVlwRVhZMHZRRUZVMHJHd1pLSm5zRFpZQ3F4TkpNcEhDNk9ReTh2RnFCdC9mTHhZdGFiSXNzT2Nua2ZKT1BJZUVMdW11TkQ5YzNTYmVoaG1tWkY4Uzd1MzQ3dXV5eWh0WmVCcjhnNlhBWjRhQnFUcWFneTFVYzFnTnJLNnpKdFg5UnJXTi90eWVVUHJPSm9VTnpDeU5iTlpVNW1SdUtlZGFvWnQvbDd1cWIvN1dXSmVYcHFVYmYwSlpyL2pPbDZXc29La3p2MFZhYWI2K2dwNDJud0VzS3hnN05UN0ZFdFNVeWZtMzVhbStjMmdiN0RuN2w8L1g1MDlDZXJ0aWZpY2F0ZT48L1g1MDlEYXRhPjwvS2V5SW5mbz48T2JqZWN0PjxTaWduYXR1cmVQcm9wZXJ0aWVzIHhtbG5zPSIiPjxTaWduYXR1cmVQcm9wZXJ0eSBJZD0iU2lnbmluZ1RpbWUiIFRhcmdldD0ic2lnbmF0dXJlUHJvcGVydGllcyI+PFNpZ25pbmdUaW1lPjIwMjYtMDMtMjdUMDc6MDM6NDJaPC9TaWduaW5nVGltZT48L1NpZ25hdHVyZVByb3BlcnR5PjwvU2lnbmF0dXJlUHJvcGVydGllcz48L09iamVjdD48L1NpZ25hdHVyZT48L0NpcGhlckRhdGE+"
+              }
+          },
+          "signature": "aaa"
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        // Get the current request body
+        var requestBody = req.getBody().raw;
+
+        // Parse the JSON body
+        var jsonData = JSON.parse(requestBody);
+
+        // Update the request_id with a new UUID
+        jsonData.header.request_id = generateUUID();
+
+        // Update the timestamp with the current time in milliseconds
+        jsonData.header.timestamp = Date.now().toString();
+
+        // Get the href from the header
+        var href = jsonData.header.href;
+
+        // Ensure the href starts with '/digital'
+        if (href && !href.startsWith('/digital/v1rc')) {
+            // If href doesn't start with '/digital', prepend it
+            jsonData.header.href = '/digital/v1rc' + (href.startsWith('/') ? href : '/' + href);
+        }
+
+        // Get the base URL from the variable 'dgR_url'
+        var baseUrl = bru.getVar('dgR_url') || 'https://dgr-uat.ivb.service.local'; // Fallback if variable is not set
+
+        // Update the request API URL based on header.href
+        req.getUrl() = baseUrl + jsonData.header.href;
+
+        // Update the request body with the modified JSON
+        req.getBody().update({
+            mode: 'raw',
+            raw: JSON.stringify(jsonData, null, 2)
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,214 @@
+info:
+  name: Update date batch deadline
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital"
+  body:
+    type: json
+    data: |-
+      {
+          "header": {
+              "request_type": "uat",
+              "request_id": "id_4u313at",
+              "user_id": "uat",
+              "href": "/query/data/swift_out_batch",
+              "source": "DIGITAL",
+              "operation": "swift_out_batch",
+              "timestamp": "123456"
+          },
+          "data": {
+              "batch": [
+                  {
+                      "request_id": "3",
+                      "batch_no": "3",
+                      "tkhq_latest_date": "11-Nov-2025 08:17:21"
+                  },
+                  {
+                      "request_id": "",
+                      "batch_no": "",
+                      "tkhq_latest_date": ""
+                  },
+                  {
+                      "request_id": "2",
+                      "batch_no": "1",
+                      "tkhq_latest_date": ""
+                  }
+              ]
+          }
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        // Get the current request body
+        var requestBody = req.getBody().raw;
+
+        // Parse the JSON body
+        var jsonData = JSON.parse(requestBody);
+
+        // Update the request_id with a new UUID
+        jsonData.header.request_id = generateUUID();
+
+        // Update the timestamp with the current time in milliseconds
+        jsonData.header.timestamp = Date.now().toString();
+
+        // Get the href from the header
+        var href = jsonData.header.href;
+
+        // Ensure the href starts with '/digital'
+        if (href && !href.startsWith('/digital')) {
+            // If href doesn't start with '/digital', prepend it
+            jsonData.header.href = '/digital' + (href.startsWith('/') ? href : '/' + href);
+        }
+
+        // Get the base URL from the variable 'dgR_url'
+        var baseUrl = bru.getVar('dgR_url') || 'https://dgr-uat.ivb.service.local'; // Fallback if variable is not set
+
+        // Update the request API URL based on header.href
+        req.getUrl() = baseUrl + jsonData.header.href;
+
+        // Update the request body with the modified JSON
+        req.getBody().update({
+            mode: 'raw',
+            raw: JSON.stringify(jsonData, null, 2)
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Test 251128
+    request:
+      url: "{{dgR_url}}/digital"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "id_4u313at",
+                  "user_id": "uat",
+                  "href": "/query/data/swift_out_batch",
+                  "source": "DIGITAL",
+                  "operation": "swift_out_batch",
+                  "timestamp": "123456"
+              },
+              "data": {
+                  "batch": [
+                      {
+                          "request_id": "3",
+                          "batch_no": "3",
+                          "tkhq_latest_date": "11-Nov-2025 08:17:21"
+                      },
+                      {
+                          "request_id": "",
+                          "batch_no": "",
+                          "tkhq_latest_date": ""
+                      },
+                      {
+                          "request_id": "2",
+                          "batch_no": "1",
+                          "tkhq_latest_date": ""
+                      }
+                  ]
+              }
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Server
+          value: nginx
+        - name: Date
+          value: Fri, 28 Nov 2025 15:08:59 GMT
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "572"
+        - name: Connection
+          value: close
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubdomains; preload
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Set-Cookie
+          value: JSESSIONID=D03C27A2DBFA1D7D9E28D96B0D43B352; Path=/digital; HttpOnly
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "699504b2-043c-4acc-ae67-219c8d55a392",
+                  "user_id": "uat",
+                  "href": "/digital/query/data/swift_out_batch",
+                  "source": "DIGITAL",
+                  "operation": "swift_out_batch",
+                  "timestamp": "1764342538959"
+              },
+              "result": {
+                  "code": "99",
+                  "message": "",
+                  "description": "Fail",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "total_success": 0,
+                  "batch": [
+                      {
+                          "request_id": "3",
+                          "batch_no": "3",
+                          "err_code": "02",
+                          "err_msg": "IS EXIST"
+                      },
+                      {
+                          "request_id": "NULL",
+                          "batch_no": "NULL",
+                          "err_code": "01",
+                          "err_msg": "INVALID REQUEST_ID OR BATCH_NO"
+                      },
+                      {
+                          "request_id": "2",
+                          "batch_no": "1",
+                          "err_code": "02",
+                          "err_msg": "IS EXIST"
+                      }
+                  ]
+              }
+          }

@@ -1,0 +1,7 @@
+info:
+  name: Overseas Transfer
+  type: folder
+  seq: 8
+
+request:
+  auth: inherit

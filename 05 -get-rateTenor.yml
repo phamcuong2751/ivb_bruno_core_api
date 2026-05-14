@@ -1,0 +1,41 @@
+info:
+  name: 05 /get/rateTenor
+  type: http
+  seq: 18
+
+http:
+  method: POST
+  url: "{{dgR_url}}/ibws/get/rateTenor"
+  body:
+    type: json
+    data: |-
+      {
+      	"header": {
+      		"request_type": "test",
+      		"request_id": "15556389065891",
+      		"user_id": "test1",
+      		"href": "/get/rateTenor",
+      		"source": "IBAPP",
+      		"operation": "rateTenor",
+      		"timestamp": "1555638906589"
+      	},
+      	"data": {
+      		"app_acc_txn": "1022774-002",
+      		"tenor": "TDLI1M",
+      		"product": "TKCV",
+      		"ccy": "VND",
+      		"amount": "30000000",
+      		"rate": "5",
+      		"reward_point": "0"
+      	},
+      	"signature": "aaa"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

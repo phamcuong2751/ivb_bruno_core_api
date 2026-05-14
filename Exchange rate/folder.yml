@@ -1,0 +1,7 @@
+info:
+  name: Exchange rate
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit

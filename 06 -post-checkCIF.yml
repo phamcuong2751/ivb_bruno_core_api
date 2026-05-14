@@ -1,0 +1,45 @@
+info:
+  name: 06 /post/checkCIF
+  type: http
+  seq: 19
+
+http:
+  method: POST
+  url: "{{dgR_url}}/ibws/post/checkCIF"
+  body:
+    type: json
+    data: |-
+      {
+      	"header": {
+      		"request_type": "test",
+      		"request_id": "id_testss2",
+      		"user_id": "test1",
+      		"href": "/post/checkCIF",
+      		"source": "IBAPP",
+      		"operation": "checkCIF",
+      		"timestamp": "1548226907147"
+      	},
+      	"data": {
+      		"ID_No": "269374072296",
+      		"Passport_No": "269374072291",
+      		"Cif": "1234567",
+      		"account": "1234567",
+      		"mobile": "0903909723",
+      		"email": "aa@aa.com",
+      		"type": "1",
+      		"language": "vn ",
+      		"resendOTP": "0",
+      		"name": "NGUYEN VAN A",
+      		"datofbirth": "20-01-2001"
+      	},
+      	"signature": ""
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,140 @@
+info:
+  name: exrate
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/get/exrate"
+  body:
+    type: json
+    data: |-
+      {
+          "header": {
+              "request_type": "uat",
+              "request_id": "id_uat",
+              "user_id": "uat1",
+              "href": "/get/exrate",
+              "source": "DIGITAL",
+              "operation": "exrate",
+              "timestamp": "1548226907147"
+          },
+          "data": {
+              "ccys": [
+                  "USD",
+                  "EUR",
+                  "AUD"
+              ]
+          },
+          "signature": "aaa"
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Sample
+    request:
+      url: "{{dgR_url}}/get/exrate"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "id_uat",
+                  "user_id": "uat1",
+                  "href": "/get/exrate",
+                  "source": "DIGITAL",
+                  "operation": "exrate",
+                  "timestamp": "1548226907147"
+              },
+              "data": {
+                  "ccys": [
+                      "USD",
+                      "EUR",
+                      "AUD"
+                  ]
+              },
+              "signature": "aaa"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Wed, 02 Jul 2025 09:37:08 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "431"
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Connection
+          value: close
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "12b83569-9883-40cd-a97a-46d0c4689a79",
+                  "user_id": "uat1",
+                  "href": "/digital/get/exrate",
+                  "source": "DIGITAL",
+                  "operation": "exrate",
+                  "timestamp": "1751449028352"
+              },
+              "data": {
+                  "ccys": [
+                      {
+                          "ccy": "USD",
+                          "buy_rate": 22600,
+                          "sale_rate": 23900
+                      },
+                      {
+                          "ccy": "EUR",
+                          "buy_rate": 27830,
+                          "sale_rate": 28068
+                      },
+                      {
+                          "ccy": "AUD",
+                          "buy_rate": 17333,
+                          "sale_rate": 18277
+                      }
+                  ]
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "",
+                  "zone": "ibws"
+              }
+          }

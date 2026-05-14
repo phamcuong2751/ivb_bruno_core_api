@@ -1,0 +1,1097 @@
+info:
+  name: Get Trade Documents
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/query/data/lcbc_voucher"
+  body:
+    type: json
+    data: |-
+      {
+        "header": {
+          "request_type": "test",
+          "request_id": "id_test",
+          "user_id": "tester",
+          "href": "/query/data/lcbc_voucher",
+          "source": "DIGITAL",
+          "operation": "lcbc_voucher",
+          "timestamp": "20250723161000"
+        },
+        "data": {
+          "flag" : "",
+          "from_date": "",
+          "to_date": "",
+          "txn_from_date": "",
+          "txn_to_date": "",
+          "amount_from": "1000",
+          "amount_to": "1000000",
+          "ccy": "",
+          "status": "L",
+          "type": "04",
+          "cifs": [
+            {
+              "cif": "1003306",
+              "account": ""
+            }
+          ],
+              "page_index" : "1",
+              "page_size" : "1",
+              "search" : ""
+        },
+        "signature": "test-signature"
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Sample
+    request:
+      url: "{{dgR_url}}/digital"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "1557371147582",
+                  "user_id": "uat1",
+                  "href": "/query/data/lcbc_voucher",
+                  "source": "DIGITAL",
+                  "operation": "lcbc_voucher",
+                  "timestamp": "1557371147582"
+              },
+              "data": {
+                  "from_date": "",
+                  "to_date": "",
+                  "status": "L",
+                  "type": "01",
+                  "cifs": [
+                      {
+                          "cif": "1007505",
+                          "account": ""
+                      }
+                  ]
+              },
+              "signature": "aaa"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 14 Jul 2025 08:56:11 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "627"
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Connection
+          value: close
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "f608df1b-72bc-4b25-aed9-c6a13f21456e",
+                  "user_id": "uat1",
+                  "href": "/digital/query/data/lcbc_voucher",
+                  "source": "DIGITAL",
+                  "operation": "lcbc_voucher",
+                  "timestamp": "1752483371105"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "user_ref_no": "010OCBC20",
+                          "lc_no": "",
+                          "voucher_no": "RC1904-028293031",
+                          "date_voucher": "15/06/2020",
+                          "bank_name": "CITIBANK, N.A",
+                          "name": "HYSTER-YALE ASIA-PACIFIC PTY LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 45242,
+                          "voucher_amt_liqd": 45242,
+                          "voucher_amt_due": 0,
+                          "due_date": "02/07/2020",
+                          "status": "Liquidated",
+                          "type": "01"
+                      }
+                  ]
+              }
+          }
+  - name: Sample list
+    request:
+      url: "{{dgR_url}}/digital"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+          	"header": {
+          		"request_type": "test",
+          		"request_id": "1555987464849111",
+          		"user_id": "test1",
+          		"href": "/query/data/lcbc_voucher",
+          		"source": "DIGITAL",
+          		"operation": "lcbc_voucher",
+          		"timestamp": "1555987464849"
+          	},
+          	"data": {
+          		"from_date": "",
+          		"to_date": "",
+          		"status": "L",
+          		"type": "04",
+          		"cifs": [
+          			{
+          				"cif": "1003306",
+          				"account": ""
+          			}
+          		]
+          	},
+          	"signature": "aaa"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 14 Jul 2025 09:45:54 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Connection
+          value: close
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "test",
+                  "request_id": "21e11b9f-f35e-47c5-a242-688b39fb98ba",
+                  "user_id": "test1",
+                  "href": "/digital/query/data/lcbc_voucher",
+                  "source": "DIGITAL",
+                  "operation": "lcbc_voucher",
+                  "timestamp": "1752486354086"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "user_ref_no": "0254IMID20061",
+                          "lc_no": "0254IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "11/07/2006",
+                          "bank_name": "HSBC SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE, LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 6588,
+                          "voucher_amt_liqd": 6588,
+                          "voucher_amt_due": 0,
+                          "due_date": "18/07/2006",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "0344IMID20061",
+                          "lc_no": "0344IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "15/08/2006",
+                          "bank_name": "ROYAL BANK OF CANADA",
+                          "name": "DEXTRAN PRODUCTS LIMITED",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 49500,
+                          "voucher_amt_liqd": 49500,
+                          "voucher_amt_due": 0,
+                          "due_date": "21/08/2006",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "0436IMID20061",
+                          "lc_no": "0436IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "06/10/2006",
+                          "bank_name": "HSBC SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE, LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 12636,
+                          "voucher_amt_liqd": 12636,
+                          "voucher_amt_due": 0,
+                          "due_date": "19/10/2006",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "0041IMID20071",
+                          "lc_no": "0041IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "02/05/2007",
+                          "bank_name": "HSBC SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE, LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 8752,
+                          "voucher_amt_liqd": 8752,
+                          "voucher_amt_due": 0,
+                          "due_date": "08/05/2007",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "0175IMID20071",
+                          "lc_no": "0175IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "26/06/2007",
+                          "bank_name": "HSBC SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE, LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 11430,
+                          "voucher_amt_liqd": 11430,
+                          "voucher_amt_due": 0,
+                          "due_date": "04/07/2007",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "0444IMID20071",
+                          "lc_no": "0444IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "23/10/2007",
+                          "bank_name": "STANDARD CHARTERED BANK",
+                          "name": "BIOCHEM-PACIFIC (CHINA) LIMITED",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 47500,
+                          "voucher_amt_liqd": 47500,
+                          "voucher_amt_due": 0,
+                          "due_date": "25/10/2007",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "0590IMID20071",
+                          "lc_no": "0590IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "19/12/2007",
+                          "bank_name": "STANDARD CHARTERED BANK",
+                          "name": "BIOCHEM-PACIFIC (CHINA) LIMITED",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 36000,
+                          "voucher_amt_liqd": 36000,
+                          "voucher_amt_due": 0,
+                          "due_date": "21/12/2007",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "0257IMID20081",
+                          "lc_no": "0257IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "17/06/2008",
+                          "bank_name": "STATE BANK OKF INDIA",
+                          "name": "SURYA PHARMACEUTICAL LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 22750,
+                          "voucher_amt_liqd": 22750,
+                          "voucher_amt_due": 0,
+                          "due_date": "20/06/2008",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "0376IMID20081",
+                          "lc_no": "0376IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "17/10/2008",
+                          "bank_name": "HSBC, SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 7668,
+                          "voucher_amt_liqd": 7668,
+                          "voucher_amt_due": 0,
+                          "due_date": "23/10/2008",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "0105IMID20091",
+                          "lc_no": "0105IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "09/04/2009",
+                          "bank_name": "HSBC, SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 6760.8,
+                          "voucher_amt_liqd": 6760.8,
+                          "voucher_amt_due": 0,
+                          "due_date": "15/04/2009",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "0167IMID20091",
+                          "lc_no": "0167IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "29/05/2009",
+                          "bank_name": "HSBC, SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 6760.8,
+                          "voucher_amt_liqd": 6760.8,
+                          "voucher_amt_due": 0,
+                          "due_date": "03/06/2009",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "0279IMID20091",
+                          "lc_no": "0279IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "05/08/2009",
+                          "bank_name": "HSBC, SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 6760.8,
+                          "voucher_amt_liqd": 6760.8,
+                          "voucher_amt_due": 0,
+                          "due_date": "11/08/2009",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "0386IMID20091",
+                          "lc_no": "0386IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "06/10/2009",
+                          "bank_name": "UNITED OVERSEAS BANK LIMITED",
+                          "name": "NISMIX MACHINERY AND DISTRIBUTION",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 119070,
+                          "voucher_amt_liqd": 119070,
+                          "voucher_amt_due": 0,
+                          "due_date": "07/10/2009",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "0405IMID20091",
+                          "lc_no": "0405IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "07/12/2009",
+                          "bank_name": "HSBC, SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 12744,
+                          "voucher_amt_liqd": 12744,
+                          "voucher_amt_due": 0,
+                          "due_date": "08/12/2009",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "0491IMID20091",
+                          "lc_no": "0491IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "05/01/2010",
+                          "bank_name": "HSBC, SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 12744,
+                          "voucher_amt_liqd": 12744,
+                          "voucher_amt_due": 0,
+                          "due_date": "11/01/2010",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "0027IMID20101",
+                          "lc_no": "0027IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "24/03/2010",
+                          "bank_name": "TAIWAN BUSINESS BANK",
+                          "name": "JIH SHIN MACHINERY MFG. CO., LTD.",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 47700,
+                          "voucher_amt_liqd": 47700,
+                          "voucher_amt_due": 0,
+                          "due_date": "25/03/2010",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "0073IMID20101",
+                          "lc_no": "0073IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "07/05/2010",
+                          "bank_name": "HSBC, SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 17595,
+                          "voucher_amt_liqd": 17595,
+                          "voucher_amt_due": 0,
+                          "due_date": "12/05/2010",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "1001MSC220040019",
+                          "lc_no": "1001MSC22",
+                          "voucher_no": "",
+                          "date_voucher": "04/01/2022",
+                          "bank_name": "HHGCS BCBJA 9F K9XN 8MCJXW06CVD",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 1000,
+                          "voucher_amt_liqd": 1000,
+                          "voucher_amt_due": 0,
+                          "due_date": "04/01/2022",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "1001MSC220040022",
+                          "lc_no": "1001MSC22",
+                          "voucher_no": "",
+                          "date_voucher": "04/01/2022",
+                          "bank_name": "HHGCS BCBJA 9F K9XN 8MCJXW06CVD",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 1050.5,
+                          "voucher_amt_liqd": 1050.5,
+                          "voucher_amt_due": 0,
+                          "due_date": "04/01/2022",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "BILL NHAP NOI BO",
+                          "lc_no": "BILL NHAP",
+                          "voucher_no": "",
+                          "date_voucher": "04/01/2022",
+                          "bank_name": "INDOVINA BANK LTD",
+                          "name": "XYZ CO LTD",
+                          "contract_ccy": "VND",
+                          "voucher_amt": 1000000,
+                          "voucher_amt_liqd": 1000000,
+                          "voucher_amt_due": 0,
+                          "due_date": "04/01/2022",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "1001MSC220040008",
+                          "lc_no": "1001MSC22",
+                          "voucher_no": "",
+                          "date_voucher": "04/01/2022",
+                          "bank_name": "HHGCS BCBJA 9F K9XN 8MCJXW06CVD",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 3000,
+                          "voucher_amt_liqd": 3000,
+                          "voucher_amt_due": 0,
+                          "due_date": "04/01/2022",
+                          "status": "Liquidated",
+                          "type": "04"
+                      },
+                      {
+                          "user_ref_no": "1003MSC220040001",
+                          "lc_no": "1003MSC22",
+                          "voucher_no": "",
+                          "date_voucher": "04/01/2022",
+                          "bank_name": "HHGCS BCBJA 9F K9XN 8MCJXW06CVD",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "VND",
+                          "voucher_amt": 500000,
+                          "voucher_amt_liqd": 500000,
+                          "voucher_amt_due": 0,
+                          "due_date": "04/01/2022",
+                          "status": "Liquidated",
+                          "type": "04"
+                      }
+                  ]
+              }
+          }
+  - name: Sample new filter
+    request:
+      url: "{{dgR_url}}/digital"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+          	"header": {
+          		"request_type": "test",
+          		"request_id": "id_test",
+          		"user_id": "tester",
+          		"href": "/query/data/lcbc_voucher",
+          		"source": "DIGITAL",
+          		"operation": "lcbc_voucher",
+          		"timestamp": "20250723161000"
+          	},
+          	"data": {
+          		"from_date": "",
+          		"to_date": "",
+          		"txn_from_date": "",
+          		"txn_to_date": "",
+          		"amount_from": "1000",
+          		"amount_to": "1000000",
+          		"ccy": "",
+          		"status": "L",
+          		"type": "04",
+          		"cifs": [
+          			{
+          				"cif": "1003306",
+          				"account": ""
+          			}
+          		]
+          	},
+          	"signature": "test-signature"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 24 Jul 2025 01:50:17 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Connection
+          value: close
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "test",
+                  "request_id": "a66aae74-9943-40b9-aef9-b340b5e04967",
+                  "user_id": "tester",
+                  "href": "/digital/query/data/lcbc_voucher",
+                  "source": "DIGITAL",
+                  "operation": "lcbc_voucher",
+                  "timestamp": "1753321815805"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "user_ref_no": "0254IMID20061",
+                          "lc_no": "0254IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "11/07/2006",
+                          "bank_name": "HSBC SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE, LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 6588,
+                          "voucher_amt_liqd": 6588,
+                          "voucher_amt_due": 0,
+                          "due_date": "18/07/2006",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "0344IMID20061",
+                          "lc_no": "0344IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "15/08/2006",
+                          "bank_name": "ROYAL BANK OF CANADA",
+                          "name": "DEXTRAN PRODUCTS LIMITED",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 49500,
+                          "voucher_amt_liqd": 49500,
+                          "voucher_amt_due": 0,
+                          "due_date": "21/08/2006",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "0436IMID20061",
+                          "lc_no": "0436IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "06/10/2006",
+                          "bank_name": "HSBC SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE, LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 12636,
+                          "voucher_amt_liqd": 12636,
+                          "voucher_amt_due": 0,
+                          "due_date": "19/10/2006",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "0041IMID20071",
+                          "lc_no": "0041IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "02/05/2007",
+                          "bank_name": "HSBC SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE, LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 8752,
+                          "voucher_amt_liqd": 8752,
+                          "voucher_amt_due": 0,
+                          "due_date": "08/05/2007",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "0175IMID20071",
+                          "lc_no": "0175IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "26/06/2007",
+                          "bank_name": "HSBC SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE, LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 11430,
+                          "voucher_amt_liqd": 11430,
+                          "voucher_amt_due": 0,
+                          "due_date": "04/07/2007",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "0444IMID20071",
+                          "lc_no": "0444IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "23/10/2007",
+                          "bank_name": "STANDARD CHARTERED BANK",
+                          "name": "BIOCHEM-PACIFIC (CHINA) LIMITED",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 47500,
+                          "voucher_amt_liqd": 47500,
+                          "voucher_amt_due": 0,
+                          "due_date": "25/10/2007",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "0590IMID20071",
+                          "lc_no": "0590IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "19/12/2007",
+                          "bank_name": "STANDARD CHARTERED BANK",
+                          "name": "BIOCHEM-PACIFIC (CHINA) LIMITED",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 36000,
+                          "voucher_amt_liqd": 36000,
+                          "voucher_amt_due": 0,
+                          "due_date": "21/12/2007",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "0257IMID20081",
+                          "lc_no": "0257IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "17/06/2008",
+                          "bank_name": "STATE BANK OKF INDIA",
+                          "name": "SURYA PHARMACEUTICAL LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 22750,
+                          "voucher_amt_liqd": 22750,
+                          "voucher_amt_due": 0,
+                          "due_date": "20/06/2008",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "0376IMID20081",
+                          "lc_no": "0376IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "17/10/2008",
+                          "bank_name": "HSBC, SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 7668,
+                          "voucher_amt_liqd": 7668,
+                          "voucher_amt_due": 0,
+                          "due_date": "23/10/2008",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "0105IMID20091",
+                          "lc_no": "0105IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "09/04/2009",
+                          "bank_name": "HSBC, SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 6760.8,
+                          "voucher_amt_liqd": 6760.8,
+                          "voucher_amt_due": 0,
+                          "due_date": "15/04/2009",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "0167IMID20091",
+                          "lc_no": "0167IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "29/05/2009",
+                          "bank_name": "HSBC, SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 6760.8,
+                          "voucher_amt_liqd": 6760.8,
+                          "voucher_amt_due": 0,
+                          "due_date": "03/06/2009",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "0279IMID20091",
+                          "lc_no": "0279IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "05/08/2009",
+                          "bank_name": "HSBC, SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 6760.8,
+                          "voucher_amt_liqd": 6760.8,
+                          "voucher_amt_due": 0,
+                          "due_date": "11/08/2009",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "0386IMID20091",
+                          "lc_no": "0386IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "06/10/2009",
+                          "bank_name": "UNITED OVERSEAS BANK LIMITED",
+                          "name": "NISMIX MACHINERY AND DISTRIBUTION",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 119070,
+                          "voucher_amt_liqd": 119070,
+                          "voucher_amt_due": 0,
+                          "due_date": "07/10/2009",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "0405IMID20091",
+                          "lc_no": "0405IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "07/12/2009",
+                          "bank_name": "HSBC, SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 12744,
+                          "voucher_amt_liqd": 12744,
+                          "voucher_amt_due": 0,
+                          "due_date": "08/12/2009",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "0491IMID20091",
+                          "lc_no": "0491IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "05/01/2010",
+                          "bank_name": "HSBC, SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 12744,
+                          "voucher_amt_liqd": 12744,
+                          "voucher_amt_due": 0,
+                          "due_date": "11/01/2010",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "0027IMID20101",
+                          "lc_no": "0027IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "24/03/2010",
+                          "bank_name": "TAIWAN BUSINESS BANK",
+                          "name": "JIH SHIN MACHINERY MFG. CO., LTD.",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 47700,
+                          "voucher_amt_liqd": 47700,
+                          "voucher_amt_due": 0,
+                          "due_date": "25/03/2010",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "0073IMID20101",
+                          "lc_no": "0073IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "07/05/2010",
+                          "bank_name": "HSBC, SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 17595,
+                          "voucher_amt_liqd": 17595,
+                          "voucher_amt_due": 0,
+                          "due_date": "12/05/2010",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "1001MSC220040019",
+                          "lc_no": "1001MSC22",
+                          "voucher_no": "",
+                          "date_voucher": "04/01/2022",
+                          "bank_name": "HHGCS BCBJA 9F K9XN 8MCJXW06CVD",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 1000,
+                          "voucher_amt_liqd": 1000,
+                          "voucher_amt_due": 0,
+                          "due_date": "04/01/2022",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "1001MSC220040022",
+                          "lc_no": "1001MSC22",
+                          "voucher_no": "",
+                          "date_voucher": "04/01/2022",
+                          "bank_name": "HHGCS BCBJA 9F K9XN 8MCJXW06CVD",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 1050.5,
+                          "voucher_amt_liqd": 1050.5,
+                          "voucher_amt_due": 0,
+                          "due_date": "04/01/2022",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "BILL NHAP NOI BO",
+                          "lc_no": "BILL NHAP",
+                          "voucher_no": "",
+                          "date_voucher": "04/01/2022",
+                          "bank_name": "INDOVINA BANK LTD",
+                          "name": "XYZ CO LTD",
+                          "contract_ccy": "VND",
+                          "voucher_amt": 1000000,
+                          "voucher_amt_liqd": 1000000,
+                          "voucher_amt_due": 0,
+                          "due_date": "04/01/2022",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "1001MSC220040008",
+                          "lc_no": "1001MSC22",
+                          "voucher_no": "",
+                          "date_voucher": "04/01/2022",
+                          "bank_name": "HHGCS BCBJA 9F K9XN 8MCJXW06CVD",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 3000,
+                          "voucher_amt_liqd": 3000,
+                          "voucher_amt_due": 0,
+                          "due_date": "04/01/2022",
+                          "status": "Liquidated"
+                      },
+                      {
+                          "user_ref_no": "1003MSC220040001",
+                          "lc_no": "1003MSC22",
+                          "voucher_no": "",
+                          "date_voucher": "04/01/2022",
+                          "bank_name": "HHGCS BCBJA 9F K9XN 8MCJXW06CVD",
+                          "name": "VKDE A1XW FSRZ HLABX9ML",
+                          "contract_ccy": "VND",
+                          "voucher_amt": 500000,
+                          "voucher_amt_liqd": 500000,
+                          "voucher_amt_due": 0,
+                          "due_date": "04/01/2022",
+                          "status": "Liquidated"
+                      }
+                  ]
+              }
+          }
+  - name: Filter 20251015
+    request:
+      url: "{{dgR_url}}/digital"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+          	"header": {
+          		"request_type": "test",
+          		"request_id": "id_test",
+          		"user_id": "tester",
+          		"href": "/query/data/lcbc_voucher",
+          		"source": "DIGITAL",
+          		"operation": "lcbc_voucher",
+          		"timestamp": "20250723161000"
+          	},
+          	"data": {
+          		"from_date": "",
+          		"to_date": "",
+          		"txn_from_date": "",
+          		"txn_to_date": "",
+          		"amount_from": "1000",
+          		"amount_to": "1000000",
+          		"ccy": "",
+          		"status": "L",
+          		"type": "04",
+          		"cifs": [
+          			{
+          				"cif": "1003306",
+          				"account": ""
+          			}
+          		],
+                  "page_index" : "1",
+                  "page_size" : "1",
+                  "search" : ""
+          	},
+          	"signature": "test-signature"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Server
+          value: nginx
+        - name: Date
+          value: Wed, 15 Oct 2025 03:47:52 GMT
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "638"
+        - name: Connection
+          value: close
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubdomains; preload
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Set-Cookie
+          value: JSESSIONID=0D2DF3D1CCAA93576F0A2C656E6FBE71; Path=/digital; HttpOnly
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "test",
+                  "request_id": "5ed5ab73-3a4c-4c4a-a3df-ad137dc96e9b",
+                  "user_id": "tester",
+                  "href": "/digital/query/data/lcbc_voucher",
+                  "source": "DIGITAL",
+                  "operation": "lcbc_voucher",
+                  "timestamp": "1760500072307"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "user_ref_no": "0254IMID20061",
+                          "lc_no": "0254IMID2",
+                          "voucher_no": "",
+                          "date_voucher": "11/07/2006",
+                          "bank_name": "HSBC SINGAPORE",
+                          "name": "CLEO SINGAPORE PTE, LTD",
+                          "contract_ccy": "USD",
+                          "voucher_amt": 6588,
+                          "voucher_amt_liqd": 6588,
+                          "voucher_amt_due": 0,
+                          "due_date": "18/07/2006",
+                          "status": "Liquidated"
+                      }
+                  ],
+                  "is_next_page": 1,
+                  "total_rows": 34
+              }
+          }

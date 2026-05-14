@@ -1,0 +1,342 @@
+info:
+  name: EntriesAcc
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/v1rc/query/data/EntriesAcc"
+  body:
+    type: json
+    data: |-
+      {
+          "header": {
+              "request_type": "uat",
+              "request_id": "1554615253487",
+              "user_id": "uat1",
+              "href": "/query/data/EntriesAcc",
+              "source": "DIGITAL",
+              "operation": "EntriesAcc",
+              "timestamp": "1554615253487"
+          },
+          "data": {
+              "accounts": [
+                  {
+                      "account": "6298396-004",
+                      "sub_account": "",
+                      "acc_type": "CA",
+                      "from_date": "01/03/2018",
+                      "to_date": "31/03/2018",
+                      "num_record": "",
+                      "page_size": "",
+                      "page_index": "",
+                      "chanel": "ALL"
+                  }
+              ]
+          },
+          "signature": "aaa"
+      }
+  auth:
+    type: bearer
+    token: eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJub2RlIjoiZXhlY3V0b3IxIiwiYXVkIjpbIllXUnRhVzVCVUVrIl0sInNjb3BlIjpbIjIwMDAwMDAwMDQiXSwic3RpbWUiOjE3NzU0NDQ1MTM0NzQsImV4cCI6MTc3NTQ0NDgxMywiaWF0IjoxNzc1NDQ0NTEzLCJhdXRob3JpdGllcyI6WyJjbGllbnQiXSwianRpIjoiZDNmOGNhYjUtMGIxMS00Mzc3LTk3ZmYtZTFhMGQwMDViMWU5IiwiY2xpZW50X2lkIjoiZGlnaXRhbCJ9.eEWZ5aIIuH_x26e9CB-Zug2iXt5tGJN4hEz3dnp-lupRNBZ-0WLYnoWUoTap6joq5B6r3a4wLb2lZQsGqM8F5hWUfWeWHm9PCyuSDT9eJmrMrsl8vKAkth_meNx02lu61y5vpsiX8KBqPRNKPVpxwHNDCGPzb0MA2Qpo-AYjo54SLPeEWv8N5BjD11gqLMlZheVAa3wAXqQpy6nhYKLsi9fXMKUnv9DA8TvDC93rKccgzDZxXeAeA2EtR_hgzUsgyNWkxbQzVLxUzkDNLZgjINL_CYGQseJOWJQbA0Lxym3Je5pFSBxW6_mFOKhcLcZKQaQ4KfF0cg69cfwv0t8iEQ
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Sample
+    request:
+      url: "{{dgR_url}}/digital/query/data/subacc"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "1554615253487",
+                  "user_id": "uat1",
+                  "href": "/query/data/EntriesAcc",
+                  "source": "DIGITAL",
+                  "operation": "EntriesAcc",
+                  "timestamp": "1554615253487"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "account": "1022774-001",
+                          "sub_account": "022FIA3537",
+                          "acc_type": "CA",
+                          "from_date": "01/01/2018",
+                          "to_date": "31/12/2018",
+                          "num_record": "",
+                          "page_size": "15",
+                          "page_index": "1",
+                          "chanel": "ALL"
+                      }
+                  ]
+              },
+              "signature": "aaa"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 10 Jul 2025 09:28:20 GMT
+        - name: Server
+          value: Apache-Coyote/1.1
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Set-Cookie
+          value: JSESSIONID=594A4E56CDAEE3BF1B6EC9336CA426F1; Path=/ibws/; HttpOnly
+        - name: Connection
+          value: close
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "d9275cfc-c0af-4583-8bda-c726a7dbc5b7",
+                  "user_id": "uat1",
+                  "href": "/digital/query/data/EntriesAcc",
+                  "source": "DIGITAL",
+                  "operation": "EntriesAcc",
+                  "timestamp": "1752139675574"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "Entries": [
+                      {
+                          "ac_entry_sr_no": 442698447,
+                          "trn_ref_no": "117TDRD180590002",
+                          "trn_dt": "10/08/2018",
+                          "ac_ccy": "VND",
+                          "dr_amount": 0,
+                          "cr_amount": 100424658,
+                          "close_bal": 100424658,
+                          "description": "RTSYSTEM - CLOSE TIME DEPOSIT A/C ",
+                          "chanel": "SYS",
+                          "is_next_page": "Y",
+                          "total_rows": 218
+                      },
+                      {
+                          "ac_entry_sr_no": 443272529,
+                          "trn_ref_no": "108ICAR180990002",
+                          "trn_dt": "10/08/2018",
+                          "ac_ccy": "VND",
+                          "dr_amount": 0,
+                          "cr_amount": 1000000,
+                          "close_bal": 101424658,
+                          "description": "LDFPHUONGDTN - EU8AVD YVX E/LOAN RELEASE-108ICAR180990002",
+                          "chanel": "ATC",
+                          "is_next_page": "Y",
+                          "total_rows": 218
+                      },
+                      {
+                          "ac_entry_sr_no": 443534243,
+                          "trn_ref_no": "108ICAR180990002",
+                          "trn_dt": "10/08/2018",
+                          "ac_ccy": "VND",
+                          "dr_amount": 166667,
+                          "cr_amount": 0,
+                          "close_bal": 101257991,
+                          "description": "LDSYSTEM - EU8AVD YVX E/LOAN PAYMENT-108ICAR180990002",
+                          "chanel": "SYS",
+                          "is_next_page": "Y",
+                          "total_rows": 218
+                      },
+                      {
+                          "ac_entry_sr_no": 443534250,
+                          "trn_ref_no": "108ICAR180990002",
+                          "trn_dt": "10/08/2018",
+                          "ac_ccy": "VND",
+                          "dr_amount": 986,
+                          "cr_amount": 0,
+                          "close_bal": 101257005,
+                          "description": "LDSYSTEM - EU8AVD YVX E/ OVERDUE LOAN INTEREST-108ICAR180990002",
+                          "chanel": "SYS",
+                          "is_next_page": "Y",
+                          "total_rows": 218
+                      },
+                      {
+                          "ac_entry_sr_no": 443768317,
+                          "trn_ref_no": "108ICAR180990002",
+                          "trn_dt": "10/08/2018",
+                          "ac_ccy": "VND",
+                          "dr_amount": 166667,
+                          "cr_amount": 0,
+                          "close_bal": 101090338,
+                          "description": "LDSYSTEM - EU8AVD YVX E/LOAN PAYMENT-108ICAR180990002",
+                          "chanel": "SYS",
+                          "is_next_page": "Y",
+                          "total_rows": 218
+                      },
+                      {
+                          "ac_entry_sr_no": 443768324,
+                          "trn_ref_no": "108ICAR180990002",
+                          "trn_dt": "10/08/2018",
+                          "ac_ccy": "VND",
+                          "dr_amount": 2466,
+                          "cr_amount": 0,
+                          "close_bal": 101087872,
+                          "description": "LDSYSTEM - EU8AVD YVX E/ OVERDUE LOAN INTEREST-108ICAR180990002",
+                          "chanel": "SYS",
+                          "is_next_page": "Y",
+                          "total_rows": 218
+                      },
+                      {
+                          "ac_entry_sr_no": 444116173,
+                          "trn_ref_no": "100BPIN18222000T",
+                          "trn_dt": "10/08/2018",
+                          "ac_ccy": "VND",
+                          "dr_amount": 0,
+                          "cr_amount": 100000,
+                          "close_bal": 101187872,
+                          "description": "IFIBSERVICES - REM A/c: 1022774-002 Trf 01013120002489 AAAAA - INTERNET BANKING FUND TRANSFER AC 1022774-002 XUZZ",
+                          "chanel": "IB",
+                          "is_next_page": "Y",
+                          "total_rows": 218
+                      },
+                      {
+                          "ac_entry_sr_no": 444116175,
+                          "trn_ref_no": "100BPIN18222000U",
+                          "trn_dt": "10/08/2018",
+                          "ac_ccy": "VND",
+                          "dr_amount": 0,
+                          "cr_amount": 120000,
+                          "close_bal": 101307872,
+                          "description": "IFIBSERVICES - REM A/c: 1022774-002 Trf 03013120000688 A - INTERNET BANKING FUND TRANSFER AC 1022774-002 XUZZ",
+                          "chanel": "IB",
+                          "is_next_page": "Y",
+                          "total_rows": 218
+                      },
+                      {
+                          "ac_entry_sr_no": 444116463,
+                          "trn_ref_no": "100BPIN18222000V",
+                          "trn_dt": "10/08/2018",
+                          "ac_ccy": "VND",
+                          "dr_amount": 0,
+                          "cr_amount": 100000,
+                          "close_bal": 101407872,
+                          "description": "IFIBSERVICES - REM A/c: 1022774-002 Trf 03013120000688 - INTERNET BANKING FUND TRANSFER AC 1022774-002 XUZZ",
+                          "chanel": "IB",
+                          "is_next_page": "Y",
+                          "total_rows": 218
+                      },
+                      {
+                          "ac_entry_sr_no": 444116659,
+                          "trn_ref_no": "100BPIN18222000W",
+                          "trn_dt": "10/08/2018",
+                          "ac_ccy": "VND",
+                          "dr_amount": 0,
+                          "cr_amount": 11111,
+                          "close_bal": 101418983,
+                          "description": "IFIBSERVICES - REM A/c: 1022774-002 Trf 01001120012490 - INTERNET BANKING FUND TRANSFER AC 1022774-002 XUZZ",
+                          "chanel": "IB",
+                          "is_next_page": "Y",
+                          "total_rows": 218
+                      },
+                      {
+                          "ac_entry_sr_no": 444116921,
+                          "trn_ref_no": "100BPIN18222000X",
+                          "trn_dt": "10/08/2018",
+                          "ac_ccy": "VND",
+                          "dr_amount": 0,
+                          "cr_amount": 12000,
+                          "close_bal": 101430983,
+                          "description": "IFIBSERVICES - REM A/c: 1022774-002 Trf 03013120000688 AAA - INTERNET BANKING FUND TRANSFER AC 1022774-002 XUZZ",
+                          "chanel": "IB",
+                          "is_next_page": "Y",
+                          "total_rows": 218
+                      },
+                      {
+                          "ac_entry_sr_no": 444116953,
+                          "trn_ref_no": "100BPIN18222000Y",
+                          "trn_dt": "10/08/2018",
+                          "ac_ccy": "VND",
+                          "dr_amount": 0,
+                          "cr_amount": 12,
+                          "close_bal": 101430995,
+                          "description": "IFIBSERVICES - REM A/c: 1022774-002 Trf 03013120000688 AAA - INTERNET BANKING FUND TRANSFER AC 1022774-002 XUZZ",
+                          "chanel": "IB",
+                          "is_next_page": "Y",
+                          "total_rows": 218
+                      },
+                      {
+                          "ac_entry_sr_no": 444125153,
+                          "trn_ref_no": "100BPIN18222000Z",
+                          "trn_dt": "10/08/2018",
+                          "ac_ccy": "VND",
+                          "dr_amount": 0,
+                          "cr_amount": 1212,
+                          "close_bal": 101432207,
+                          "description": "IFIBSERVICES - REM A/c: 1022774-002 Trf 03013120000688 WWQWQ111111111111111111111111111111111 - INTERNET BANKING FUND TRANSFER AC 1022774-002 XUZZ",
+                          "chanel": "IB",
+                          "is_next_page": "Y",
+                          "total_rows": 218
+                      },
+                      {
+                          "ac_entry_sr_no": 444125155,
+                          "trn_ref_no": "100BPIN182220010",
+                          "trn_dt": "10/08/2018",
+                          "ac_ccy": "VND",
+                          "dr_amount": 0,
+                          "cr_amount": 12121,
+                          "close_bal": 101444328,
+                          "description": "IFIBSERVICES - REM A/c: 1022774-002 Trf 03013120000688 11111111111 - INTERNET BANKING FUND TRANSFER AC 1022774-002 XUZZ",
+                          "chanel": "IB",
+                          "is_next_page": "Y",
+                          "total_rows": 218
+                      },
+                      {
+                          "ac_entry_sr_no": 444125157,
+                          "trn_ref_no": "100BPIN182220011",
+                          "trn_dt": "10/08/2018",
+                          "ac_ccy": "VND",
+                          "dr_amount": 0,
+                          "cr_amount": 12340,
+                          "close_bal": 101456668,
+                          "description": "IFIBSERVICES - REM A/c: 1022774-002 Trf 03013120000688 W - INTERNET BANKING FUND TRANSFER AC 1022774-002 XUZZ",
+                          "chanel": "IB",
+                          "is_next_page": "Y",
+                          "total_rows": 218
+                      }
+                  ],
+                  "Balance": {
+                      "open_bal": 0,
+                      "cr_bal": 208436092,
+                      "dr_bal": 118931610,
+                      "end_bal": 89504482
+                  }
+              }
+          }

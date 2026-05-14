@@ -1,0 +1,146 @@
+info:
+  name: Swift out V2 Overseas transfer
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital"
+  body:
+    type: json
+    data: |-
+      {
+          "header": {
+              "request_type": "uat",
+              "request_id": "id_ua2222t2212",
+              "user_id": "uat",
+              "href": "/query/data/swift_out_v2",
+              "source": "DIGITAL",
+              "operation": "swift_out_v2",
+              "timestamp": "1548226907147"
+          },
+          "data": {
+              "product": "SW08",
+              "fcc_ref": "SOR-251107-100",
+              "branch_ref": "100SW08220040077",
+              "trn_date": "10-JUN-25",
+              "debit_ccy": "VND",
+              "debit_amount": 150345645,
+              "debit_br_acc": "100",
+              "debit_acc": "1004977-003",
+              "debit_acc_name": "U3M R6OP 8IF CDD X48U4 R AKB JHZW",
+              "credit_ccy": "USD",
+              "credit_amount": 6192.16,
+              "credit_br_acc": "199",
+              "credit_acc": "1015517-003",
+              "credit_acc_name": "LNV6HQFQIJ3M555 YV NE4KY 93W EZXWMECL V003 YT VBT VGXG",
+              "ex_rate": 24280,
+              "internal_remark": "",
+              "charge_bear": "CRED",
+              "charge_acc": "1015517-003",
+              "charge_acc_name": "",
+              "br_txn": "100",
+              "input": "100INPUT",
+              "input_date": "10-JUN-25",
+              "process_date": "10-JUN-25",
+              "ciftype": "ACC",
+              "cif_type_value": "1004977",
+              "mx_type": "PACS.008",
+              "status": "",
+              "statment_description": "100SW08220040077",
+              "ex_rate_nego": null,
+              "channel": "COUNTER",
+              "instruct_ccy": "USD",
+              "instruct_amount": 6192.16,
+              "instruct_fx": "",
+              "type": "Single",
+              "cust_type": "CIF",
+              "reference_no": "",
+              "status_batch": "",
+              "reference_no_batch": "",
+              "request_id": "",
+              "debtor_name": "",
+              "debtor_street": "",
+              "debtor_town": "",
+              "debtor_country": "",
+              "creditor_type": "",
+              "creditor_id_passport": "",
+              "creditor_account_type": "",
+              "creditor_account_value": "",
+              "creditor_name": "",
+              "creditor_street": "",
+              "creditor_town": "",
+              "creditor_country": "",
+              "creditor_agent_type": "",
+              "creditor_agent_bic": "",
+              "creditor_agent_name": "",
+              "creditor_agent_street": "",
+              "creditor_agent_town": "",
+              "creditor_agent_country": "",
+              "creditor_agent_clearing_cd": "",
+              "creditor_agent_clearing_id": "",
+              "iremittance_information": "",
+              "instruction_creditor_agent": "",
+              "intermediary1_type": "",
+              "intermediary1_bic": "",
+              "intermediary1_name": "",
+              "intermediary1_street": "",
+              "intermediary1_town": "",
+              "intermediary1_country": "",
+              "intermediary_clearing_cd": "",
+              "intermediary1_clearing_id": ""
+          }
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        // Get the current request body
+        var requestBody = req.getBody().raw;
+
+        // Parse the JSON body
+        var jsonData = JSON.parse(requestBody);
+
+        // Update the request_id with a new UUID
+        jsonData.header.request_id = generateUUID();
+
+        // Update the timestamp with the current time in milliseconds
+        jsonData.header.timestamp = Date.now().toString();
+
+        // Get the href from the header
+        var href = jsonData.header.href;
+
+        // Ensure the href starts with '/digital'
+        if (href && !href.startsWith('/digital')) {
+            // If href doesn't start with '/digital', prepend it
+            jsonData.header.href = '/digital' + (href.startsWith('/') ? href : '/' + href);
+        }
+
+        // Get the base URL from the variable 'dgR_url'
+        var baseUrl = bru.getVar('dgR_url') || 'https://dgr-uat.ivb.service.local'; // Fallback if variable is not set
+
+        // Update the request API URL based on header.href
+        req.getUrl() = baseUrl + jsonData.header.href;
+
+        // Update the request body with the modified JSON
+        req.getBody().update({
+            mode: 'raw',
+            raw: JSON.stringify(jsonData, null, 2)
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

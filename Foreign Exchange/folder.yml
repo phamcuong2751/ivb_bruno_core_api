@@ -1,0 +1,11 @@
+info:
+  name: Foreign Exchange
+  type: folder
+  seq: 9
+
+request:
+  auth: inherit
+
+docs:
+  content: API **/get/info/changerate** can't convert VND to other foreign currencies and vice versa
+  type: text/markdown

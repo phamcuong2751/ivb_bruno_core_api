@@ -1,0 +1,42 @@
+info:
+  name: 02 /query/data/AllCifAccs
+  type: http
+  seq: 15
+
+http:
+  method: POST
+  url: "{{dgR_url}}/ibws/query/data/AllCifAccs"
+  body:
+    type: json
+    data: |-
+      {
+      	"header": {
+      		"request_type": "test",
+      		"request_id": "id_tes222t23",
+      		"user_id": "test1",
+      		"href": "/query/data/AllCifAccs",
+      		"source": "IBAPP",
+      		"operation": "AllCifAccs",
+      		"timestamp": "1548226907147"
+      	},
+      	"data": {
+      		"cifs": [
+      			{
+      				"cif": "1022774"
+      			},
+      			{
+      				"cif": "1028992"
+      			}
+      		]
+      	},
+      	"signature": ""
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

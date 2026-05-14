@@ -1,0 +1,41 @@
+info:
+  name: 01 /query/data/casaCif
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/query/data/casaCif"
+  body:
+    type: json
+    data: |-
+      {
+        "header": {
+          "request_type": "uat",
+          "request_id": "1752550097488",
+          "user_id": "1031239",
+          "source": "IBAPP",
+          "operation": "casaCif",
+          "href": "/query/data/casaCif",
+          "timestamp": "20230412163639"
+        },
+        "data": {
+          "cifs": [
+            {
+              "account": "",
+              "cif": "6322184"
+            }
+          ],
+          "operation": "inIVB_Cr"
+        },
+        "signature": ""
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,4738 @@
+info:
+  name: subacc
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/query/data/subacc"
+  body:
+    type: json
+    data: |-
+      {
+          "header": {
+              "request_type": "uat",
+              "request_id": "id_uat",
+              "user_id": "IB-USER",
+              "href": "/query/data/subacc",
+              "source": "DIGITAL",
+              "operation": "subAcc",
+              "timestamp": "1548226907147"
+          },
+          "data": {
+              "accounts": [
+                  {
+                      "acc": "1017816-066",
+                      "to_date": "",
+                      "subacc": ""
+                  }
+              ]
+          },
+          "signature": ""
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Sample
+    request:
+      url: "{{dgR_url}}/digital/query/data/subacc"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "id_uat",
+                  "user_id": "IB-USER",
+                  "href": "/query/data/subacc",
+                  "source": "DIGITAL",
+                  "operation": "subAcc",
+                  "timestamp": "1548226907147"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "acc": "1017816-066",
+                          "to_date": "01/03/2019",
+                          "subacc": ""
+                      }
+                  ]
+              },
+              "signature": ""
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 11 Jul 2025 01:56:03 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Set-Cookie
+          value: JSESSIONID=46265177808D4DDE2C247E6B0D59ECF7; Path=/digital; HttpOnly
+        - name: Connection
+          value: close
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "31fe6779-0de2-4c80-94cd-2182e3fb7a38",
+                  "user_id": "IB-USER",
+                  "href": "/digital/query/data/subacc",
+                  "source": "DIGITAL",
+                  "operation": "subAcc",
+                  "timestamp": "1752198961156"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "sub_acc": "022FCA5377",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 409721,
+                          "block_bal": 0,
+                          "avl_bal": 409721
+                      },
+                      {
+                          "sub_acc": "022FI00198",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 40053,
+                          "block_bal": 0,
+                          "avl_bal": 40053
+                      },
+                      {
+                          "sub_acc": "022FI00323",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 79404,
+                          "block_bal": 0,
+                          "avl_bal": 79404
+                      },
+                      {
+                          "sub_acc": "022FI00324",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 375477,
+                          "block_bal": 0,
+                          "avl_bal": 375477
+                      },
+                      {
+                          "sub_acc": "022FIA0073",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 398509,
+                          "block_bal": 0,
+                          "avl_bal": 398509
+                      },
+                      {
+                          "sub_acc": "022FIA0109",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 43921827,
+                          "block_bal": 0,
+                          "avl_bal": 43921827
+                      },
+                      {
+                          "sub_acc": "022FIA0169",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 18235751,
+                          "block_bal": 0,
+                          "avl_bal": 18235751
+                      },
+                      {
+                          "sub_acc": "022FIA0279",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 150525,
+                          "block_bal": 0,
+                          "avl_bal": 150525
+                      },
+                      {
+                          "sub_acc": "022FIA0597",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 3842009,
+                          "block_bal": 0,
+                          "avl_bal": 3842009
+                      },
+                      {
+                          "sub_acc": "022FIA0600",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 8315614,
+                          "block_bal": 0,
+                          "avl_bal": 8315614
+                      },
+                      {
+                          "sub_acc": "022FIA0602",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 2651811,
+                          "block_bal": 0,
+                          "avl_bal": 2651811
+                      },
+                      {
+                          "sub_acc": "022FIA0717",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 77875,
+                          "block_bal": 0,
+                          "avl_bal": 77875
+                      },
+                      {
+                          "sub_acc": "022FIA0721",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 15616,
+                          "block_bal": 0,
+                          "avl_bal": 15616
+                      },
+                      {
+                          "sub_acc": "022FIA0722",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 499051,
+                          "block_bal": 0,
+                          "avl_bal": 499051
+                      },
+                      {
+                          "sub_acc": "022FIA0956",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 141258,
+                          "block_bal": 0,
+                          "avl_bal": 141258
+                      },
+                      {
+                          "sub_acc": "022FIA0957",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 204265,
+                          "block_bal": 0,
+                          "avl_bal": 204265
+                      },
+                      {
+                          "sub_acc": "022FIA1096",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 70727,
+                          "block_bal": 0,
+                          "avl_bal": 70727
+                      },
+                      {
+                          "sub_acc": "022FIA1216",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 28912,
+                          "block_bal": 0,
+                          "avl_bal": 28912
+                      },
+                      {
+                          "sub_acc": "022FIA1266",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 4596133,
+                          "block_bal": 0,
+                          "avl_bal": 4596133
+                      },
+                      {
+                          "sub_acc": "022FIA1267",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1148988,
+                          "block_bal": 0,
+                          "avl_bal": 1148988
+                      },
+                      {
+                          "sub_acc": "022FIA1344",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 48550,
+                          "block_bal": 0,
+                          "avl_bal": 48550
+                      },
+                      {
+                          "sub_acc": "022FIA1870",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 175492,
+                          "block_bal": 0,
+                          "avl_bal": 175492
+                      },
+                      {
+                          "sub_acc": "022FIA1916",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 11092,
+                          "block_bal": 0,
+                          "avl_bal": 11092
+                      },
+                      {
+                          "sub_acc": "022FIA2332",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 25908,
+                          "block_bal": 0,
+                          "avl_bal": 25908
+                      },
+                      {
+                          "sub_acc": "022FIA2523",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 139002,
+                          "block_bal": 0,
+                          "avl_bal": 139002
+                      },
+                      {
+                          "sub_acc": "022FIA2532",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 19483956,
+                          "block_bal": 0,
+                          "avl_bal": 19483956
+                      },
+                      {
+                          "sub_acc": "022FIA2533",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 46761,
+                          "block_bal": 0,
+                          "avl_bal": 46761
+                      },
+                      {
+                          "sub_acc": "022FIA2582",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 18233792,
+                          "block_bal": 0,
+                          "avl_bal": 18233792
+                      },
+                      {
+                          "sub_acc": "022FIA2762",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 864722,
+                          "block_bal": 0,
+                          "avl_bal": 864722
+                      },
+                      {
+                          "sub_acc": "022FIA2764",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 120273,
+                          "block_bal": 0,
+                          "avl_bal": 120273
+                      },
+                      {
+                          "sub_acc": "022FIA2780",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 50367731,
+                          "block_bal": 0,
+                          "avl_bal": 50367731
+                      },
+                      {
+                          "sub_acc": "022FIA2801",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 2758541,
+                          "block_bal": 0,
+                          "avl_bal": 2758541
+                      },
+                      {
+                          "sub_acc": "022FIA2812",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 19014696,
+                          "block_bal": 0,
+                          "avl_bal": 19014696
+                      },
+                      {
+                          "sub_acc": "022FIA2824",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 3021085,
+                          "block_bal": 0,
+                          "avl_bal": 3021085
+                      },
+                      {
+                          "sub_acc": "022FIA2825",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 57519883,
+                          "block_bal": 0,
+                          "avl_bal": 57519883
+                      },
+                      {
+                          "sub_acc": "022FIA2868",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 18088502,
+                          "block_bal": 0,
+                          "avl_bal": 18088502
+                      },
+                      {
+                          "sub_acc": "022FIA2879",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 41347002,
+                          "block_bal": 0,
+                          "avl_bal": 41347002
+                      },
+                      {
+                          "sub_acc": "022FIA2880",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 33311,
+                          "block_bal": 0,
+                          "avl_bal": 33311
+                      },
+                      {
+                          "sub_acc": "022FIA2882",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 97380255,
+                          "block_bal": 0,
+                          "avl_bal": 97380255
+                      },
+                      {
+                          "sub_acc": "022FIA2965",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 21732570,
+                          "block_bal": 0,
+                          "avl_bal": 21732570
+                      },
+                      {
+                          "sub_acc": "022FIA2966",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 8683313,
+                          "block_bal": 0,
+                          "avl_bal": 8683313
+                      },
+                      {
+                          "sub_acc": "022FIA2967",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 8128747,
+                          "block_bal": 0,
+                          "avl_bal": 8128747
+                      },
+                      {
+                          "sub_acc": "022FIA2969",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 15482653,
+                          "block_bal": 0,
+                          "avl_bal": 15482653
+                      },
+                      {
+                          "sub_acc": "022FIA2993",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 34038,
+                          "block_bal": 0,
+                          "avl_bal": 34038
+                      },
+                      {
+                          "sub_acc": "022FIA3053",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 468602,
+                          "block_bal": 0,
+                          "avl_bal": 468602
+                      },
+                      {
+                          "sub_acc": "022FIA3055",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 11920,
+                          "block_bal": 0,
+                          "avl_bal": 11920
+                      },
+                      {
+                          "sub_acc": "022FIA3056",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 36909943,
+                          "block_bal": 0,
+                          "avl_bal": 36909943
+                      },
+                      {
+                          "sub_acc": "022FIA3057",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 7965,
+                          "block_bal": 0,
+                          "avl_bal": 7965
+                      },
+                      {
+                          "sub_acc": "022FIA3073",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 138955417,
+                          "block_bal": 0,
+                          "avl_bal": 138955417
+                      },
+                      {
+                          "sub_acc": "022FIA3088",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 3503405,
+                          "block_bal": 0,
+                          "avl_bal": 3503405
+                      },
+                      {
+                          "sub_acc": "022FIA3141",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 16987583,
+                          "block_bal": 0,
+                          "avl_bal": 16987583
+                      },
+                      {
+                          "sub_acc": "022FIA3142",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 760037,
+                          "block_bal": 0,
+                          "avl_bal": 760037
+                      },
+                      {
+                          "sub_acc": "022FIA3143",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 237636,
+                          "block_bal": 0,
+                          "avl_bal": 237636
+                      },
+                      {
+                          "sub_acc": "022FIA3146",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1274,
+                          "block_bal": 0,
+                          "avl_bal": 1274
+                      },
+                      {
+                          "sub_acc": "022FIA3236",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 137820,
+                          "block_bal": 0,
+                          "avl_bal": 137820
+                      },
+                      {
+                          "sub_acc": "022FIA3264",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 5737587,
+                          "block_bal": 0,
+                          "avl_bal": 5737587
+                      },
+                      {
+                          "sub_acc": "022FIA3308",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 16633833,
+                          "block_bal": 0,
+                          "avl_bal": 16633833
+                      },
+                      {
+                          "sub_acc": "022FIA3347",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 2134770,
+                          "block_bal": 0,
+                          "avl_bal": 2134770
+                      },
+                      {
+                          "sub_acc": "022FIA3348",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 109115,
+                          "block_bal": 0,
+                          "avl_bal": 109115
+                      },
+                      {
+                          "sub_acc": "022FIA3367",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 2246636,
+                          "block_bal": 0,
+                          "avl_bal": 2246636
+                      },
+                      {
+                          "sub_acc": "022FIA3381",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 5840907,
+                          "block_bal": 0,
+                          "avl_bal": 5840907
+                      },
+                      {
+                          "sub_acc": "022FIA3382",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 36032703,
+                          "block_bal": 0,
+                          "avl_bal": 36032703
+                      },
+                      {
+                          "sub_acc": "022FIA3384",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 23449,
+                          "block_bal": 0,
+                          "avl_bal": 23449
+                      },
+                      {
+                          "sub_acc": "022FIA3408",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 4287863,
+                          "block_bal": 0,
+                          "avl_bal": 4287863
+                      },
+                      {
+                          "sub_acc": "022FIA3409",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 23710958,
+                          "block_bal": 0,
+                          "avl_bal": 23710958
+                      },
+                      {
+                          "sub_acc": "022FIA3410",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 46252283,
+                          "block_bal": 0,
+                          "avl_bal": 46252283
+                      },
+                      {
+                          "sub_acc": "022FIA3411",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 35743691,
+                          "block_bal": 0,
+                          "avl_bal": 35743691
+                      },
+                      {
+                          "sub_acc": "022FIA3451",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 7410386,
+                          "block_bal": 0,
+                          "avl_bal": 7410386
+                      },
+                      {
+                          "sub_acc": "022FIA3460",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1420396,
+                          "block_bal": 0,
+                          "avl_bal": 1420396
+                      },
+                      {
+                          "sub_acc": "022FIA3461",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 10515418,
+                          "block_bal": 0,
+                          "avl_bal": 10515418
+                      },
+                      {
+                          "sub_acc": "022FIA3467",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 61927364,
+                          "block_bal": 0,
+                          "avl_bal": 61927364
+                      },
+                      {
+                          "sub_acc": "022FIA3497",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 3447490,
+                          "block_bal": 0,
+                          "avl_bal": 3447490
+                      },
+                      {
+                          "sub_acc": "022FIA3515",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 204043176,
+                          "block_bal": 0,
+                          "avl_bal": 204043176
+                      },
+                      {
+                          "sub_acc": "022FIA3565",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 435003,
+                          "block_bal": 0,
+                          "avl_bal": 435003
+                      },
+                      {
+                          "sub_acc": "022FIA3594",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 17428462,
+                          "block_bal": 0,
+                          "avl_bal": 17428462
+                      },
+                      {
+                          "sub_acc": "022FIA3597",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1357539,
+                          "block_bal": 0,
+                          "avl_bal": 1357539
+                      },
+                      {
+                          "sub_acc": "022FIA3603",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 4746,
+                          "block_bal": 0,
+                          "avl_bal": 4746
+                      },
+                      {
+                          "sub_acc": "022FIA3622",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 85819,
+                          "block_bal": 0,
+                          "avl_bal": 85819
+                      },
+                      {
+                          "sub_acc": "022FIA3624",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 721671,
+                          "block_bal": 0,
+                          "avl_bal": 721671
+                      },
+                      {
+                          "sub_acc": "022FIA3625",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 81223,
+                          "block_bal": 0,
+                          "avl_bal": 81223
+                      },
+                      {
+                          "sub_acc": "022FIA3628",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 202642863,
+                          "block_bal": 0,
+                          "avl_bal": 202642863
+                      },
+                      {
+                          "sub_acc": "022FIA3688",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 19791211,
+                          "block_bal": 0,
+                          "avl_bal": 19791211
+                      },
+                      {
+                          "sub_acc": "022FIA3689",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 2584649,
+                          "block_bal": 0,
+                          "avl_bal": 2584649
+                      },
+                      {
+                          "sub_acc": "022FIA3690",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 218087,
+                          "block_bal": 0,
+                          "avl_bal": 218087
+                      },
+                      {
+                          "sub_acc": "022FIA3691",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 7391,
+                          "block_bal": 0,
+                          "avl_bal": 7391
+                      },
+                      {
+                          "sub_acc": "022FIA3711",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 22290,
+                          "block_bal": 0,
+                          "avl_bal": 22290
+                      },
+                      {
+                          "sub_acc": "022FIA3712",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 133703,
+                          "block_bal": 0,
+                          "avl_bal": 133703
+                      },
+                      {
+                          "sub_acc": "022FIA3771",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 201377,
+                          "block_bal": 0,
+                          "avl_bal": 201377
+                      },
+                      {
+                          "sub_acc": "022FIA3838",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 245193,
+                          "block_bal": 0,
+                          "avl_bal": 245193
+                      },
+                      {
+                          "sub_acc": "022FIA3839",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 470216,
+                          "block_bal": 0,
+                          "avl_bal": 470216
+                      },
+                      {
+                          "sub_acc": "022FIA3855",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 329865,
+                          "block_bal": 0,
+                          "avl_bal": 329865
+                      },
+                      {
+                          "sub_acc": "022FIA3862",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 14603417,
+                          "block_bal": 0,
+                          "avl_bal": 14603417
+                      },
+                      {
+                          "sub_acc": "022FIA3916",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 3968451,
+                          "block_bal": 0,
+                          "avl_bal": 3968451
+                      },
+                      {
+                          "sub_acc": "022FIA3917",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 20571,
+                          "block_bal": 0,
+                          "avl_bal": 20571
+                      },
+                      {
+                          "sub_acc": "022FIA3920",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 6960859,
+                          "block_bal": 0,
+                          "avl_bal": 6960859
+                      },
+                      {
+                          "sub_acc": "022FIA3937",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 5581522,
+                          "block_bal": 0,
+                          "avl_bal": 5581522
+                      },
+                      {
+                          "sub_acc": "022FIA3938",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 184531,
+                          "block_bal": 0,
+                          "avl_bal": 184531
+                      },
+                      {
+                          "sub_acc": "022FIA3939",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 185436,
+                          "block_bal": 0,
+                          "avl_bal": 185436
+                      },
+                      {
+                          "sub_acc": "022FIA4016",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 28160560,
+                          "block_bal": 0,
+                          "avl_bal": 28160560
+                      },
+                      {
+                          "sub_acc": "022FIA4594",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 734906,
+                          "block_bal": 0,
+                          "avl_bal": 734906
+                      },
+                      {
+                          "sub_acc": "022FIA4595",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 6310216,
+                          "block_bal": 0,
+                          "avl_bal": 6310216
+                      },
+                      {
+                          "sub_acc": "022FIA4597",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 254071,
+                          "block_bal": 0,
+                          "avl_bal": 254071
+                      },
+                      {
+                          "sub_acc": "022FIA4606",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1239989,
+                          "block_bal": 0,
+                          "avl_bal": 1239989
+                      },
+                      {
+                          "sub_acc": "022FIA4607",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 3564663,
+                          "block_bal": 0,
+                          "avl_bal": 3564663
+                      },
+                      {
+                          "sub_acc": "022FIA4608",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 13669187,
+                          "block_bal": 0,
+                          "avl_bal": 13669187
+                      },
+                      {
+                          "sub_acc": "022FIA4707",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 407288,
+                          "block_bal": 0,
+                          "avl_bal": 407288
+                      },
+                      {
+                          "sub_acc": "022FIA4708",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 38113812,
+                          "block_bal": 0,
+                          "avl_bal": 38113812
+                      },
+                      {
+                          "sub_acc": "022FIA4709",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 13076013,
+                          "block_bal": 0,
+                          "avl_bal": 13076013
+                      },
+                      {
+                          "sub_acc": "022FIA4710",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 110836,
+                          "block_bal": 0,
+                          "avl_bal": 110836
+                      },
+                      {
+                          "sub_acc": "022FIA4712",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 5048483,
+                          "block_bal": 0,
+                          "avl_bal": 5048483
+                      },
+                      {
+                          "sub_acc": "022FIA4715",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 379834,
+                          "block_bal": 0,
+                          "avl_bal": 379834
+                      },
+                      {
+                          "sub_acc": "022FIA4716",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 284976,
+                          "block_bal": 0,
+                          "avl_bal": 284976
+                      },
+                      {
+                          "sub_acc": "022FIA4717",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 12421,
+                          "block_bal": 0,
+                          "avl_bal": 12421
+                      },
+                      {
+                          "sub_acc": "022FIA4718",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 10796,
+                          "block_bal": 0,
+                          "avl_bal": 10796
+                      },
+                      {
+                          "sub_acc": "022FIA4816",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 474813,
+                          "block_bal": 0,
+                          "avl_bal": 474813
+                      },
+                      {
+                          "sub_acc": "022FIA4825",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 7223410,
+                          "block_bal": 0,
+                          "avl_bal": 7223410
+                      },
+                      {
+                          "sub_acc": "022FIA4916",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 840551,
+                          "block_bal": 0,
+                          "avl_bal": 840551
+                      },
+                      {
+                          "sub_acc": "022FIA4917",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 18770568,
+                          "block_bal": 0,
+                          "avl_bal": 18770568
+                      },
+                      {
+                          "sub_acc": "022FIA4956",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 11538747,
+                          "block_bal": 0,
+                          "avl_bal": 11538747
+                      },
+                      {
+                          "sub_acc": "022FIA4963",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 126494109,
+                          "block_bal": 0,
+                          "avl_bal": 126494109
+                      },
+                      {
+                          "sub_acc": "022FIA4965",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 10937153,
+                          "block_bal": 0,
+                          "avl_bal": 10937153
+                      },
+                      {
+                          "sub_acc": "022FIA4966",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 59995693,
+                          "block_bal": 0,
+                          "avl_bal": 59995693
+                      },
+                      {
+                          "sub_acc": "022FIA4974",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 50009,
+                          "block_bal": 0,
+                          "avl_bal": 50009
+                      },
+                      {
+                          "sub_acc": "022FIA4978",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1304220,
+                          "block_bal": 0,
+                          "avl_bal": 1304220
+                      },
+                      {
+                          "sub_acc": "022FIA4979",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 388388,
+                          "block_bal": 0,
+                          "avl_bal": 388388
+                      },
+                      {
+                          "sub_acc": "022FIA5022",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 13634,
+                          "block_bal": 0,
+                          "avl_bal": 13634
+                      },
+                      {
+                          "sub_acc": "022FIA5026",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 19667,
+                          "block_bal": 0,
+                          "avl_bal": 19667
+                      },
+                      {
+                          "sub_acc": "022FIA5030",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 6278643,
+                          "block_bal": 0,
+                          "avl_bal": 6278643
+                      },
+                      {
+                          "sub_acc": "022FIA5049",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 32276,
+                          "block_bal": 0,
+                          "avl_bal": 32276
+                      },
+                      {
+                          "sub_acc": "022FIA5062",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 250200,
+                          "block_bal": 0,
+                          "avl_bal": 250200
+                      },
+                      {
+                          "sub_acc": "022FIA5063",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 19481521,
+                          "block_bal": 0,
+                          "avl_bal": 19481521
+                      },
+                      {
+                          "sub_acc": "022FIA5065",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 51013,
+                          "block_bal": 0,
+                          "avl_bal": 51013
+                      },
+                      {
+                          "sub_acc": "022FIA5077",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1264633,
+                          "block_bal": 0,
+                          "avl_bal": 1264633
+                      },
+                      {
+                          "sub_acc": "022FIA5121",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 5562673,
+                          "block_bal": 0,
+                          "avl_bal": 5562673
+                      },
+                      {
+                          "sub_acc": "022FIA5171",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 16894283,
+                          "block_bal": 0,
+                          "avl_bal": 16894283
+                      },
+                      {
+                          "sub_acc": "022FIA5262",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 5021422,
+                          "block_bal": 0,
+                          "avl_bal": 5021422
+                      },
+                      {
+                          "sub_acc": "022FIA5472",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 5421,
+                          "block_bal": 0,
+                          "avl_bal": 5421
+                      },
+                      {
+                          "sub_acc": "022FIA5485",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 6166786,
+                          "block_bal": 0,
+                          "avl_bal": 6166786
+                      },
+                      {
+                          "sub_acc": "022FIA6180",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1938212,
+                          "block_bal": 0,
+                          "avl_bal": 1938212
+                      },
+                      {
+                          "sub_acc": "022FIA6250",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1810490,
+                          "block_bal": 0,
+                          "avl_bal": 1810490
+                      },
+                      {
+                          "sub_acc": "022FIA6305",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 941,
+                          "block_bal": 0,
+                          "avl_bal": 941
+                      },
+                      {
+                          "sub_acc": "022FIS0648",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 60178,
+                          "block_bal": 0,
+                          "avl_bal": 60178
+                      },
+                      {
+                          "sub_acc": "022FIS2835",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 834859,
+                          "block_bal": 0,
+                          "avl_bal": 834859
+                      },
+                      {
+                          "sub_acc": "022FIS2936",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 30532421,
+                          "block_bal": 0,
+                          "avl_bal": 30532421
+                      },
+                      {
+                          "sub_acc": "022FIS3166",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1275989,
+                          "block_bal": 0,
+                          "avl_bal": 1275989
+                      },
+                      {
+                          "sub_acc": "022FIS3167",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 961714,
+                          "block_bal": 0,
+                          "avl_bal": 961714
+                      },
+                      {
+                          "sub_acc": "022FIS3168",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 4348988,
+                          "block_bal": 0,
+                          "avl_bal": 4348988
+                      },
+                      {
+                          "sub_acc": "022FIS3250",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 2346841,
+                          "block_bal": 0,
+                          "avl_bal": 2346841
+                      },
+                      {
+                          "sub_acc": "022FIS3647",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 225811,
+                          "block_bal": 0,
+                          "avl_bal": 225811
+                      },
+                      {
+                          "sub_acc": "022FIS3648",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 46789392,
+                          "block_bal": 0,
+                          "avl_bal": 46789392
+                      },
+                      {
+                          "sub_acc": "022FIS4145",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 18323828,
+                          "block_bal": 0,
+                          "avl_bal": 18323828
+                      },
+                      {
+                          "sub_acc": "022FIS4166",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 473914,
+                          "block_bal": 0,
+                          "avl_bal": 473914
+                      },
+                      {
+                          "sub_acc": "022FIS4168",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 281,
+                          "block_bal": 0,
+                          "avl_bal": 281
+                      },
+                      {
+                          "sub_acc": "022FIS4176",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 23423696,
+                          "block_bal": 0,
+                          "avl_bal": 23423696
+                      },
+                      {
+                          "sub_acc": "022FIS4181",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 47547414,
+                          "block_bal": 0,
+                          "avl_bal": 47547414
+                      },
+                      {
+                          "sub_acc": "022FIS4182",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 143652036,
+                          "block_bal": 0,
+                          "avl_bal": 143652036
+                      },
+                      {
+                          "sub_acc": "022FIS4190",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 699812,
+                          "block_bal": 0,
+                          "avl_bal": 699812
+                      },
+                      {
+                          "sub_acc": "022FIS4246",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 6037,
+                          "block_bal": 0,
+                          "avl_bal": 6037
+                      },
+                      {
+                          "sub_acc": "022FIS4286",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 362370,
+                          "block_bal": 0,
+                          "avl_bal": 362370
+                      },
+                      {
+                          "sub_acc": "022FIS4322",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 41722526,
+                          "block_bal": 0,
+                          "avl_bal": 41722526
+                      },
+                      {
+                          "sub_acc": "022FIS4781",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 799204,
+                          "block_bal": 0,
+                          "avl_bal": 799204
+                      },
+                      {
+                          "sub_acc": "022FIS4826",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 2714883,
+                          "block_bal": 0,
+                          "avl_bal": 2714883
+                      },
+                      {
+                          "sub_acc": "022FIS4832",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 73251542,
+                          "block_bal": 0,
+                          "avl_bal": 73251542
+                      },
+                      {
+                          "sub_acc": "022FIS4848",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1579390,
+                          "block_bal": 0,
+                          "avl_bal": 1579390
+                      },
+                      {
+                          "sub_acc": "022FIS4863",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 4164812,
+                          "block_bal": 0,
+                          "avl_bal": 4164812
+                      },
+                      {
+                          "sub_acc": "022FIS4866",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 900019,
+                          "block_bal": 0,
+                          "avl_bal": 900019
+                      },
+                      {
+                          "sub_acc": "022FIS4872",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1265792,
+                          "block_bal": 0,
+                          "avl_bal": 1265792
+                      },
+                      {
+                          "sub_acc": "022FIS4884",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 332028230,
+                          "block_bal": 0,
+                          "avl_bal": 332028230
+                      },
+                      {
+                          "sub_acc": "022FIS4885",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 51447,
+                          "block_bal": 0,
+                          "avl_bal": 51447
+                      },
+                      {
+                          "sub_acc": "022FIS5131",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 100,
+                          "block_bal": 0,
+                          "avl_bal": 100
+                      },
+                      {
+                          "sub_acc": "022FIS5204",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 15883535,
+                          "block_bal": 0,
+                          "avl_bal": 15883535
+                      },
+                      {
+                          "sub_acc": "022FIS5304",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1581287,
+                          "block_bal": 0,
+                          "avl_bal": 1581287
+                      },
+                      {
+                          "sub_acc": "022FIS5452",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 131113938,
+                          "block_bal": 0,
+                          "avl_bal": 131113938
+                      },
+                      {
+                          "sub_acc": "022FIS5495",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 26874360,
+                          "block_bal": 0,
+                          "avl_bal": 26874360
+                      },
+                      {
+                          "sub_acc": "022FIS5770",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 280044,
+                          "block_bal": 0,
+                          "avl_bal": 280044
+                      },
+                      {
+                          "sub_acc": "022FIS5964",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 117255,
+                          "block_bal": 0,
+                          "avl_bal": 117255
+                      },
+                      {
+                          "sub_acc": "022FIS6028",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 648568423,
+                          "block_bal": 0,
+                          "avl_bal": 648568423
+                      },
+                      {
+                          "sub_acc": "022FIS6029",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 66359276,
+                          "block_bal": 0,
+                          "avl_bal": 66359276
+                      },
+                      {
+                          "sub_acc": "022FIS6032",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 62577580,
+                          "block_bal": 0,
+                          "avl_bal": 62577580
+                      },
+                      {
+                          "sub_acc": "022FIS6288",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 280168,
+                          "block_bal": 0,
+                          "avl_bal": 280168
+                      },
+                      {
+                          "sub_acc": "022FIS6828",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 8520998,
+                          "block_bal": 0,
+                          "avl_bal": 8520998
+                      },
+                      {
+                          "sub_acc": "022FIS6829",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 12434873,
+                          "block_bal": 0,
+                          "avl_bal": 12434873
+                      },
+                      {
+                          "sub_acc": "022FIS6831",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 12794395,
+                          "block_bal": 0,
+                          "avl_bal": 12794395
+                      },
+                      {
+                          "sub_acc": "022FIS6985",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 207450,
+                          "block_bal": 0,
+                          "avl_bal": 207450
+                      },
+                      {
+                          "sub_acc": "022FIS7110",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 19302080,
+                          "block_bal": 0,
+                          "avl_bal": 19302080
+                      },
+                      {
+                          "sub_acc": "022FIS7198",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1121,
+                          "block_bal": 0,
+                          "avl_bal": 1121
+                      },
+                      {
+                          "sub_acc": "022FIS7247",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 2805,
+                          "block_bal": 0,
+                          "avl_bal": 2805
+                      },
+                      {
+                          "sub_acc": "022FIS7436",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 105435555,
+                          "block_bal": 0,
+                          "avl_bal": 105435555
+                      },
+                      {
+                          "sub_acc": "022FIS7437",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 49907715,
+                          "block_bal": 0,
+                          "avl_bal": 49907715
+                      },
+                      {
+                          "sub_acc": "022FIS7438",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1190042,
+                          "block_bal": 0,
+                          "avl_bal": 1190042
+                      },
+                      {
+                          "sub_acc": "022FIS7662",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 139655,
+                          "block_bal": 0,
+                          "avl_bal": 139655
+                      },
+                      {
+                          "sub_acc": "022FIS7663",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 388586,
+                          "block_bal": 0,
+                          "avl_bal": 388586
+                      },
+                      {
+                          "sub_acc": "022FIS7743",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 894131,
+                          "block_bal": 0,
+                          "avl_bal": 894131
+                      },
+                      {
+                          "sub_acc": "022FIS7997",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 94832,
+                          "block_bal": 0,
+                          "avl_bal": 94832
+                      },
+                      {
+                          "sub_acc": "022FIS7999",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1721555,
+                          "block_bal": 0,
+                          "avl_bal": 1721555
+                      },
+                      {
+                          "sub_acc": "022FIS8073",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 2141,
+                          "block_bal": 0,
+                          "avl_bal": 2141
+                      },
+                      {
+                          "sub_acc": "022FIS8074",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 39652,
+                          "block_bal": 0,
+                          "avl_bal": 39652
+                      },
+                      {
+                          "sub_acc": "022FIS8534",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 32392538,
+                          "block_bal": 0,
+                          "avl_bal": 32392538
+                      },
+                      {
+                          "sub_acc": "022FIS8566",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 110957,
+                          "block_bal": 0,
+                          "avl_bal": 110957
+                      },
+                      {
+                          "sub_acc": "022FIS8733",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 68008,
+                          "block_bal": 0,
+                          "avl_bal": 68008
+                      },
+                      {
+                          "sub_acc": "022FIS8734",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 12956906,
+                          "block_bal": 0,
+                          "avl_bal": 12956906
+                      },
+                      {
+                          "sub_acc": "022FIS9311",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 259189,
+                          "block_bal": 0,
+                          "avl_bal": 259189
+                      },
+                      {
+                          "sub_acc": "022FIS9312",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 163271,
+                          "block_bal": 0,
+                          "avl_bal": 163271
+                      },
+                      {
+                          "sub_acc": "022FIS9379",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 23460,
+                          "block_bal": 0,
+                          "avl_bal": 23460
+                      },
+                      {
+                          "sub_acc": "022FIS9460",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 18318,
+                          "block_bal": 0,
+                          "avl_bal": 18318
+                      },
+                      {
+                          "sub_acc": "022FIS9627",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 353903,
+                          "block_bal": 0,
+                          "avl_bal": 353903
+                      },
+                      {
+                          "sub_acc": "022FIS9757",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 53305870,
+                          "block_bal": 0,
+                          "avl_bal": 53305870
+                      },
+                      {
+                          "sub_acc": "022FIS9849",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 27000,
+                          "block_bal": 0,
+                          "avl_bal": 27000
+                      },
+                      {
+                          "sub_acc": "022FIS9946",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 430,
+                          "block_bal": 0,
+                          "avl_bal": 430
+                      },
+                      {
+                          "sub_acc": "AULAC",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 0,
+                          "block_bal": 0,
+                          "avl_bal": 0
+                      },
+                      {
+                          "sub_acc": "ALL",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 0,
+                          "block_bal": 0,
+                          "avl_bal": 0
+                      }
+                  ]
+              }
+          }
+  - name: Call Sub-Account
+    request:
+      url: "{{dgR_url}}/digital"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "id_uat",
+                  "user_id": "IB-USER",
+                  "href": "/query/data/subacc",
+                  "source": "DIGITAL",
+                  "operation": "subAcc",
+                  "timestamp": "1548226907147"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "acc": "1017816-066",
+                          "to_date": "",
+                          "subacc": ""
+                      }
+                  ]
+              },
+              "signature": ""
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 11 Jul 2025 08:16:33 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Connection
+          value: close
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "51e74668-2c72-414b-a445-68fc9ac9c313",
+                  "user_id": "IB-USER",
+                  "href": "/digital/query/data/subacc",
+                  "source": "DIGITAL",
+                  "operation": "subAcc",
+                  "timestamp": "1752221792623"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "sub_acc": "022FCA5377",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 409721,
+                          "block_bal": 0,
+                          "avl_bal": 409721
+                      },
+                      {
+                          "sub_acc": "022FI00198",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 40053,
+                          "block_bal": 0,
+                          "avl_bal": 40053
+                      },
+                      {
+                          "sub_acc": "022FI00323",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 79404,
+                          "block_bal": 0,
+                          "avl_bal": 79404
+                      },
+                      {
+                          "sub_acc": "022FI00324",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 375477,
+                          "block_bal": 0,
+                          "avl_bal": 375477
+                      },
+                      {
+                          "sub_acc": "022FIA0073",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 398509,
+                          "block_bal": 0,
+                          "avl_bal": 398509
+                      },
+                      {
+                          "sub_acc": "022FIA0109",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 43921827,
+                          "block_bal": 0,
+                          "avl_bal": 43921827
+                      },
+                      {
+                          "sub_acc": "022FIA0169",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 18235751,
+                          "block_bal": 0,
+                          "avl_bal": 18235751
+                      },
+                      {
+                          "sub_acc": "022FIA0279",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 150525,
+                          "block_bal": 0,
+                          "avl_bal": 150525
+                      },
+                      {
+                          "sub_acc": "022FIA0597",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 3842009,
+                          "block_bal": 0,
+                          "avl_bal": 3842009
+                      },
+                      {
+                          "sub_acc": "022FIA0600",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 8315614,
+                          "block_bal": 0,
+                          "avl_bal": 8315614
+                      },
+                      {
+                          "sub_acc": "022FIA0602",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 2651811,
+                          "block_bal": 0,
+                          "avl_bal": 2651811
+                      },
+                      {
+                          "sub_acc": "022FIA0717",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 77875,
+                          "block_bal": 0,
+                          "avl_bal": 77875
+                      },
+                      {
+                          "sub_acc": "022FIA0721",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 15616,
+                          "block_bal": 0,
+                          "avl_bal": 15616
+                      },
+                      {
+                          "sub_acc": "022FIA0722",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 499051,
+                          "block_bal": 0,
+                          "avl_bal": 499051
+                      },
+                      {
+                          "sub_acc": "022FIA0956",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 141258,
+                          "block_bal": 0,
+                          "avl_bal": 141258
+                      },
+                      {
+                          "sub_acc": "022FIA0957",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 204265,
+                          "block_bal": 0,
+                          "avl_bal": 204265
+                      },
+                      {
+                          "sub_acc": "022FIA1096",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 70727,
+                          "block_bal": 0,
+                          "avl_bal": 70727
+                      },
+                      {
+                          "sub_acc": "022FIA1216",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 28912,
+                          "block_bal": 0,
+                          "avl_bal": 28912
+                      },
+                      {
+                          "sub_acc": "022FIA1266",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 4596133,
+                          "block_bal": 0,
+                          "avl_bal": 4596133
+                      },
+                      {
+                          "sub_acc": "022FIA1267",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1148988,
+                          "block_bal": 0,
+                          "avl_bal": 1148988
+                      },
+                      {
+                          "sub_acc": "022FIA1344",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 48550,
+                          "block_bal": 0,
+                          "avl_bal": 48550
+                      },
+                      {
+                          "sub_acc": "022FIA1870",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 175492,
+                          "block_bal": 0,
+                          "avl_bal": 175492
+                      },
+                      {
+                          "sub_acc": "022FIA1916",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 11092,
+                          "block_bal": 0,
+                          "avl_bal": 11092
+                      },
+                      {
+                          "sub_acc": "022FIA2332",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 25908,
+                          "block_bal": 0,
+                          "avl_bal": 25908
+                      },
+                      {
+                          "sub_acc": "022FIA2523",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 139002,
+                          "block_bal": 0,
+                          "avl_bal": 139002
+                      },
+                      {
+                          "sub_acc": "022FIA2532",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 19483956,
+                          "block_bal": 0,
+                          "avl_bal": 19483956
+                      },
+                      {
+                          "sub_acc": "022FIA2533",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 46761,
+                          "block_bal": 0,
+                          "avl_bal": 46761
+                      },
+                      {
+                          "sub_acc": "022FIA2582",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 18233792,
+                          "block_bal": 0,
+                          "avl_bal": 18233792
+                      },
+                      {
+                          "sub_acc": "022FIA2762",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 864722,
+                          "block_bal": 0,
+                          "avl_bal": 864722
+                      },
+                      {
+                          "sub_acc": "022FIA2764",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 120273,
+                          "block_bal": 0,
+                          "avl_bal": 120273
+                      },
+                      {
+                          "sub_acc": "022FIA2780",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 50367731,
+                          "block_bal": 0,
+                          "avl_bal": 50367731
+                      },
+                      {
+                          "sub_acc": "022FIA2801",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 2758541,
+                          "block_bal": 0,
+                          "avl_bal": 2758541
+                      },
+                      {
+                          "sub_acc": "022FIA2812",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 19014696,
+                          "block_bal": 0,
+                          "avl_bal": 19014696
+                      },
+                      {
+                          "sub_acc": "022FIA2824",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 3021085,
+                          "block_bal": 0,
+                          "avl_bal": 3021085
+                      },
+                      {
+                          "sub_acc": "022FIA2825",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 57519883,
+                          "block_bal": 0,
+                          "avl_bal": 57519883
+                      },
+                      {
+                          "sub_acc": "022FIA2868",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 18088502,
+                          "block_bal": 0,
+                          "avl_bal": 18088502
+                      },
+                      {
+                          "sub_acc": "022FIA2879",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 41347002,
+                          "block_bal": 0,
+                          "avl_bal": 41347002
+                      },
+                      {
+                          "sub_acc": "022FIA2880",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 33311,
+                          "block_bal": 0,
+                          "avl_bal": 33311
+                      },
+                      {
+                          "sub_acc": "022FIA2882",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 97380255,
+                          "block_bal": 0,
+                          "avl_bal": 97380255
+                      },
+                      {
+                          "sub_acc": "022FIA2965",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 21732570,
+                          "block_bal": 0,
+                          "avl_bal": 21732570
+                      },
+                      {
+                          "sub_acc": "022FIA2966",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 8683313,
+                          "block_bal": 0,
+                          "avl_bal": 8683313
+                      },
+                      {
+                          "sub_acc": "022FIA2967",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 8128747,
+                          "block_bal": 0,
+                          "avl_bal": 8128747
+                      },
+                      {
+                          "sub_acc": "022FIA2969",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 15482653,
+                          "block_bal": 0,
+                          "avl_bal": 15482653
+                      },
+                      {
+                          "sub_acc": "022FIA2993",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 34038,
+                          "block_bal": 0,
+                          "avl_bal": 34038
+                      },
+                      {
+                          "sub_acc": "022FIA3053",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 468602,
+                          "block_bal": 0,
+                          "avl_bal": 468602
+                      },
+                      {
+                          "sub_acc": "022FIA3055",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 11920,
+                          "block_bal": 0,
+                          "avl_bal": 11920
+                      },
+                      {
+                          "sub_acc": "022FIA3056",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 36909943,
+                          "block_bal": 0,
+                          "avl_bal": 36909943
+                      },
+                      {
+                          "sub_acc": "022FIA3057",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 7965,
+                          "block_bal": 0,
+                          "avl_bal": 7965
+                      },
+                      {
+                          "sub_acc": "022FIA3088",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 3503405,
+                          "block_bal": 0,
+                          "avl_bal": 3503405
+                      },
+                      {
+                          "sub_acc": "022FIA3141",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 16987583,
+                          "block_bal": 0,
+                          "avl_bal": 16987583
+                      },
+                      {
+                          "sub_acc": "022FIA3142",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 760037,
+                          "block_bal": 0,
+                          "avl_bal": 760037
+                      },
+                      {
+                          "sub_acc": "022FIA3143",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 237636,
+                          "block_bal": 0,
+                          "avl_bal": 237636
+                      },
+                      {
+                          "sub_acc": "022FIA3146",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1274,
+                          "block_bal": 0,
+                          "avl_bal": 1274
+                      },
+                      {
+                          "sub_acc": "022FIA3236",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 137820,
+                          "block_bal": 0,
+                          "avl_bal": 137820
+                      },
+                      {
+                          "sub_acc": "022FIA3264",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 5737587,
+                          "block_bal": 0,
+                          "avl_bal": 5737587
+                      },
+                      {
+                          "sub_acc": "022FIA3347",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 2134770,
+                          "block_bal": 0,
+                          "avl_bal": 2134770
+                      },
+                      {
+                          "sub_acc": "022FIA3348",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 109115,
+                          "block_bal": 0,
+                          "avl_bal": 109115
+                      },
+                      {
+                          "sub_acc": "022FIA3367",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 2246636,
+                          "block_bal": 0,
+                          "avl_bal": 2246636
+                      },
+                      {
+                          "sub_acc": "022FIA3381",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 5840907,
+                          "block_bal": 0,
+                          "avl_bal": 5840907
+                      },
+                      {
+                          "sub_acc": "022FIA3382",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 36032703,
+                          "block_bal": 0,
+                          "avl_bal": 36032703
+                      },
+                      {
+                          "sub_acc": "022FIA3384",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 23449,
+                          "block_bal": 0,
+                          "avl_bal": 23449
+                      },
+                      {
+                          "sub_acc": "022FIA3408",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 4287863,
+                          "block_bal": 0,
+                          "avl_bal": 4287863
+                      },
+                      {
+                          "sub_acc": "022FIA3409",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 23710958,
+                          "block_bal": 0,
+                          "avl_bal": 23710958
+                      },
+                      {
+                          "sub_acc": "022FIA3410",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 46252283,
+                          "block_bal": 0,
+                          "avl_bal": 46252283
+                      },
+                      {
+                          "sub_acc": "022FIA3411",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 35743691,
+                          "block_bal": 0,
+                          "avl_bal": 35743691
+                      },
+                      {
+                          "sub_acc": "022FIA3451",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 7410386,
+                          "block_bal": 0,
+                          "avl_bal": 7410386
+                      },
+                      {
+                          "sub_acc": "022FIA3460",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1420396,
+                          "block_bal": 0,
+                          "avl_bal": 1420396
+                      },
+                      {
+                          "sub_acc": "022FIA3461",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 10515418,
+                          "block_bal": 0,
+                          "avl_bal": 10515418
+                      },
+                      {
+                          "sub_acc": "022FIA3467",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 61927364,
+                          "block_bal": 0,
+                          "avl_bal": 61927364
+                      },
+                      {
+                          "sub_acc": "022FIA3497",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 3447490,
+                          "block_bal": 0,
+                          "avl_bal": 3447490
+                      },
+                      {
+                          "sub_acc": "022FIA3515",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 204043176,
+                          "block_bal": 0,
+                          "avl_bal": 204043176
+                      },
+                      {
+                          "sub_acc": "022FIA3565",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 435003,
+                          "block_bal": 0,
+                          "avl_bal": 435003
+                      },
+                      {
+                          "sub_acc": "022FIA3594",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 17428462,
+                          "block_bal": 0,
+                          "avl_bal": 17428462
+                      },
+                      {
+                          "sub_acc": "022FIA3597",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1357539,
+                          "block_bal": 0,
+                          "avl_bal": 1357539
+                      },
+                      {
+                          "sub_acc": "022FIA3603",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 4746,
+                          "block_bal": 0,
+                          "avl_bal": 4746
+                      },
+                      {
+                          "sub_acc": "022FIA3622",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 85819,
+                          "block_bal": 0,
+                          "avl_bal": 85819
+                      },
+                      {
+                          "sub_acc": "022FIA3624",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 721671,
+                          "block_bal": 0,
+                          "avl_bal": 721671
+                      },
+                      {
+                          "sub_acc": "022FIA3625",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 81223,
+                          "block_bal": 0,
+                          "avl_bal": 81223
+                      },
+                      {
+                          "sub_acc": "022FIA3628",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 202642863,
+                          "block_bal": 0,
+                          "avl_bal": 202642863
+                      },
+                      {
+                          "sub_acc": "022FIA3688",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 19791211,
+                          "block_bal": 0,
+                          "avl_bal": 19791211
+                      },
+                      {
+                          "sub_acc": "022FIA3689",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 2584649,
+                          "block_bal": 0,
+                          "avl_bal": 2584649
+                      },
+                      {
+                          "sub_acc": "022FIA3690",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 218087,
+                          "block_bal": 0,
+                          "avl_bal": 218087
+                      },
+                      {
+                          "sub_acc": "022FIA3691",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 7391,
+                          "block_bal": 0,
+                          "avl_bal": 7391
+                      },
+                      {
+                          "sub_acc": "022FIA3711",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 22290,
+                          "block_bal": 0,
+                          "avl_bal": 22290
+                      },
+                      {
+                          "sub_acc": "022FIA3712",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 133703,
+                          "block_bal": 0,
+                          "avl_bal": 133703
+                      },
+                      {
+                          "sub_acc": "022FIA3771",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 201377,
+                          "block_bal": 0,
+                          "avl_bal": 201377
+                      },
+                      {
+                          "sub_acc": "022FIA3838",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 245193,
+                          "block_bal": 0,
+                          "avl_bal": 245193
+                      },
+                      {
+                          "sub_acc": "022FIA3839",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 470216,
+                          "block_bal": 0,
+                          "avl_bal": 470216
+                      },
+                      {
+                          "sub_acc": "022FIA3855",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 329865,
+                          "block_bal": 0,
+                          "avl_bal": 329865
+                      },
+                      {
+                          "sub_acc": "022FIA3862",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 14603417,
+                          "block_bal": 0,
+                          "avl_bal": 14603417
+                      },
+                      {
+                          "sub_acc": "022FIA3916",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 3968451,
+                          "block_bal": 0,
+                          "avl_bal": 3968451
+                      },
+                      {
+                          "sub_acc": "022FIA3917",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 20571,
+                          "block_bal": 0,
+                          "avl_bal": 20571
+                      },
+                      {
+                          "sub_acc": "022FIA3920",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 6960859,
+                          "block_bal": 0,
+                          "avl_bal": 6960859
+                      },
+                      {
+                          "sub_acc": "022FIA3937",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 5581522,
+                          "block_bal": 0,
+                          "avl_bal": 5581522
+                      },
+                      {
+                          "sub_acc": "022FIA3938",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 184531,
+                          "block_bal": 0,
+                          "avl_bal": 184531
+                      },
+                      {
+                          "sub_acc": "022FIA3939",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 185436,
+                          "block_bal": 0,
+                          "avl_bal": 185436
+                      },
+                      {
+                          "sub_acc": "022FIA4016",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 28160560,
+                          "block_bal": 0,
+                          "avl_bal": 28160560
+                      },
+                      {
+                          "sub_acc": "022FIA4594",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 734906,
+                          "block_bal": 0,
+                          "avl_bal": 734906
+                      },
+                      {
+                          "sub_acc": "022FIA4595",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 6310216,
+                          "block_bal": 0,
+                          "avl_bal": 6310216
+                      },
+                      {
+                          "sub_acc": "022FIA4597",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 254071,
+                          "block_bal": 0,
+                          "avl_bal": 254071
+                      },
+                      {
+                          "sub_acc": "022FIA4606",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1239989,
+                          "block_bal": 0,
+                          "avl_bal": 1239989
+                      },
+                      {
+                          "sub_acc": "022FIA4607",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 3564663,
+                          "block_bal": 0,
+                          "avl_bal": 3564663
+                      },
+                      {
+                          "sub_acc": "022FIA4608",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 13669187,
+                          "block_bal": 0,
+                          "avl_bal": 13669187
+                      },
+                      {
+                          "sub_acc": "022FIA4707",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 407288,
+                          "block_bal": 0,
+                          "avl_bal": 407288
+                      },
+                      {
+                          "sub_acc": "022FIA4708",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 38113812,
+                          "block_bal": 0,
+                          "avl_bal": 38113812
+                      },
+                      {
+                          "sub_acc": "022FIA4709",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 13076013,
+                          "block_bal": 0,
+                          "avl_bal": 13076013
+                      },
+                      {
+                          "sub_acc": "022FIA4710",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 110836,
+                          "block_bal": 0,
+                          "avl_bal": 110836
+                      },
+                      {
+                          "sub_acc": "022FIA4715",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 379834,
+                          "block_bal": 0,
+                          "avl_bal": 379834
+                      },
+                      {
+                          "sub_acc": "022FIA4716",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 284976,
+                          "block_bal": 0,
+                          "avl_bal": 284976
+                      },
+                      {
+                          "sub_acc": "022FIA4717",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 12421,
+                          "block_bal": 0,
+                          "avl_bal": 12421
+                      },
+                      {
+                          "sub_acc": "022FIA4718",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 10796,
+                          "block_bal": 0,
+                          "avl_bal": 10796
+                      },
+                      {
+                          "sub_acc": "022FIA4816",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 474813,
+                          "block_bal": 0,
+                          "avl_bal": 474813
+                      },
+                      {
+                          "sub_acc": "022FIA4916",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 840551,
+                          "block_bal": 0,
+                          "avl_bal": 840551
+                      },
+                      {
+                          "sub_acc": "022FIA4917",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 18770568,
+                          "block_bal": 0,
+                          "avl_bal": 18770568
+                      },
+                      {
+                          "sub_acc": "022FIA4963",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 126494109,
+                          "block_bal": 0,
+                          "avl_bal": 126494109
+                      },
+                      {
+                          "sub_acc": "022FIA4965",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 10937153,
+                          "block_bal": 0,
+                          "avl_bal": 10937153
+                      },
+                      {
+                          "sub_acc": "022FIA4966",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 59995693,
+                          "block_bal": 0,
+                          "avl_bal": 59995693
+                      },
+                      {
+                          "sub_acc": "022FIA4974",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 50009,
+                          "block_bal": 0,
+                          "avl_bal": 50009
+                      },
+                      {
+                          "sub_acc": "022FIA4978",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1304220,
+                          "block_bal": 0,
+                          "avl_bal": 1304220
+                      },
+                      {
+                          "sub_acc": "022FIA4979",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 388388,
+                          "block_bal": 0,
+                          "avl_bal": 388388
+                      },
+                      {
+                          "sub_acc": "022FIA5022",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 13634,
+                          "block_bal": 0,
+                          "avl_bal": 13634
+                      },
+                      {
+                          "sub_acc": "022FIA5026",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 19667,
+                          "block_bal": 0,
+                          "avl_bal": 19667
+                      },
+                      {
+                          "sub_acc": "022FIA5030",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 6278643,
+                          "block_bal": 0,
+                          "avl_bal": 6278643
+                      },
+                      {
+                          "sub_acc": "022FIA5049",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 32276,
+                          "block_bal": 0,
+                          "avl_bal": 32276
+                      },
+                      {
+                          "sub_acc": "022FIA5062",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 250200,
+                          "block_bal": 0,
+                          "avl_bal": 250200
+                      },
+                      {
+                          "sub_acc": "022FIA5063",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 19481521,
+                          "block_bal": 0,
+                          "avl_bal": 19481521
+                      },
+                      {
+                          "sub_acc": "022FIA5065",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 51013,
+                          "block_bal": 0,
+                          "avl_bal": 51013
+                      },
+                      {
+                          "sub_acc": "022FIA5077",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1264633,
+                          "block_bal": 0,
+                          "avl_bal": 1264633
+                      },
+                      {
+                          "sub_acc": "022FIA5171",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 16894283,
+                          "block_bal": 0,
+                          "avl_bal": 16894283
+                      },
+                      {
+                          "sub_acc": "022FIA5262",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 5021422,
+                          "block_bal": 0,
+                          "avl_bal": 5021422
+                      },
+                      {
+                          "sub_acc": "022FIA5472",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 5421,
+                          "block_bal": 0,
+                          "avl_bal": 5421
+                      },
+                      {
+                          "sub_acc": "022FIA5485",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 6166786,
+                          "block_bal": 0,
+                          "avl_bal": 6166786
+                      },
+                      {
+                          "sub_acc": "022FIA6180",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1938212,
+                          "block_bal": 0,
+                          "avl_bal": 1938212
+                      },
+                      {
+                          "sub_acc": "022FIA6250",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1810490,
+                          "block_bal": 0,
+                          "avl_bal": 1810490
+                      },
+                      {
+                          "sub_acc": "022FIA6305",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 941,
+                          "block_bal": 0,
+                          "avl_bal": 941
+                      },
+                      {
+                          "sub_acc": "022FIS0648",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 60178,
+                          "block_bal": 0,
+                          "avl_bal": 60178
+                      },
+                      {
+                          "sub_acc": "022FIS2835",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 834859,
+                          "block_bal": 0,
+                          "avl_bal": 834859
+                      },
+                      {
+                          "sub_acc": "022FIS2936",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 30532421,
+                          "block_bal": 0,
+                          "avl_bal": 30532421
+                      },
+                      {
+                          "sub_acc": "022FIS3166",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1275989,
+                          "block_bal": 0,
+                          "avl_bal": 1275989
+                      },
+                      {
+                          "sub_acc": "022FIS3167",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 961714,
+                          "block_bal": 0,
+                          "avl_bal": 961714
+                      },
+                      {
+                          "sub_acc": "022FIS3168",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 4348988,
+                          "block_bal": 0,
+                          "avl_bal": 4348988
+                      },
+                      {
+                          "sub_acc": "022FIS3647",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 225811,
+                          "block_bal": 0,
+                          "avl_bal": 225811
+                      },
+                      {
+                          "sub_acc": "022FIS3648",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 46789392,
+                          "block_bal": 0,
+                          "avl_bal": 46789392
+                      },
+                      {
+                          "sub_acc": "022FIS4145",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 18323828,
+                          "block_bal": 0,
+                          "avl_bal": 18323828
+                      },
+                      {
+                          "sub_acc": "022FIS4166",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 473914,
+                          "block_bal": 0,
+                          "avl_bal": 473914
+                      },
+                      {
+                          "sub_acc": "022FIS4168",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 281,
+                          "block_bal": 0,
+                          "avl_bal": 281
+                      },
+                      {
+                          "sub_acc": "022FIS4176",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 23423696,
+                          "block_bal": 0,
+                          "avl_bal": 23423696
+                      },
+                      {
+                          "sub_acc": "022FIS4181",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 47547414,
+                          "block_bal": 0,
+                          "avl_bal": 47547414
+                      },
+                      {
+                          "sub_acc": "022FIS4182",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 143652036,
+                          "block_bal": 0,
+                          "avl_bal": 143652036
+                      },
+                      {
+                          "sub_acc": "022FIS4190",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 699812,
+                          "block_bal": 0,
+                          "avl_bal": 699812
+                      },
+                      {
+                          "sub_acc": "022FIS4246",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 6037,
+                          "block_bal": 0,
+                          "avl_bal": 6037
+                      },
+                      {
+                          "sub_acc": "022FIS4286",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 362370,
+                          "block_bal": 0,
+                          "avl_bal": 362370
+                      },
+                      {
+                          "sub_acc": "022FIS4322",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 41722526,
+                          "block_bal": 0,
+                          "avl_bal": 41722526
+                      },
+                      {
+                          "sub_acc": "022FIS4781",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 799204,
+                          "block_bal": 0,
+                          "avl_bal": 799204
+                      },
+                      {
+                          "sub_acc": "022FIS4826",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 2714883,
+                          "block_bal": 0,
+                          "avl_bal": 2714883
+                      },
+                      {
+                          "sub_acc": "022FIS4832",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 73251542,
+                          "block_bal": 0,
+                          "avl_bal": 73251542
+                      },
+                      {
+                          "sub_acc": "022FIS4848",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1579390,
+                          "block_bal": 0,
+                          "avl_bal": 1579390
+                      },
+                      {
+                          "sub_acc": "022FIS4863",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 4164812,
+                          "block_bal": 0,
+                          "avl_bal": 4164812
+                      },
+                      {
+                          "sub_acc": "022FIS4866",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 900019,
+                          "block_bal": 0,
+                          "avl_bal": 900019
+                      },
+                      {
+                          "sub_acc": "022FIS4872",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1265792,
+                          "block_bal": 0,
+                          "avl_bal": 1265792
+                      },
+                      {
+                          "sub_acc": "022FIS4885",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 51447,
+                          "block_bal": 0,
+                          "avl_bal": 51447
+                      },
+                      {
+                          "sub_acc": "022FIS5131",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 100,
+                          "block_bal": 0,
+                          "avl_bal": 100
+                      },
+                      {
+                          "sub_acc": "022FIS5204",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 15883535,
+                          "block_bal": 0,
+                          "avl_bal": 15883535
+                      },
+                      {
+                          "sub_acc": "022FIS5304",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1581287,
+                          "block_bal": 0,
+                          "avl_bal": 1581287
+                      },
+                      {
+                          "sub_acc": "022FIS5452",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 131113938,
+                          "block_bal": 0,
+                          "avl_bal": 131113938
+                      },
+                      {
+                          "sub_acc": "022FIS5495",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 26874360,
+                          "block_bal": 0,
+                          "avl_bal": 26874360
+                      },
+                      {
+                          "sub_acc": "022FIS5770",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 280044,
+                          "block_bal": 0,
+                          "avl_bal": 280044
+                      },
+                      {
+                          "sub_acc": "022FIS5964",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 117255,
+                          "block_bal": 0,
+                          "avl_bal": 117255
+                      },
+                      {
+                          "sub_acc": "022FIS6028",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 648568423,
+                          "block_bal": 0,
+                          "avl_bal": 648568423
+                      },
+                      {
+                          "sub_acc": "022FIS6029",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 66359276,
+                          "block_bal": 0,
+                          "avl_bal": 66359276
+                      },
+                      {
+                          "sub_acc": "022FIS6032",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 62577580,
+                          "block_bal": 0,
+                          "avl_bal": 62577580
+                      },
+                      {
+                          "sub_acc": "022FIS6288",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 280168,
+                          "block_bal": 0,
+                          "avl_bal": 280168
+                      },
+                      {
+                          "sub_acc": "022FIS6829",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 12434873,
+                          "block_bal": 0,
+                          "avl_bal": 12434873
+                      },
+                      {
+                          "sub_acc": "022FIS6831",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 12794395,
+                          "block_bal": 0,
+                          "avl_bal": 12794395
+                      },
+                      {
+                          "sub_acc": "022FIS6985",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 207450,
+                          "block_bal": 0,
+                          "avl_bal": 207450
+                      },
+                      {
+                          "sub_acc": "022FIS7110",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 19302080,
+                          "block_bal": 0,
+                          "avl_bal": 19302080
+                      },
+                      {
+                          "sub_acc": "022FIS7198",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1121,
+                          "block_bal": 0,
+                          "avl_bal": 1121
+                      },
+                      {
+                          "sub_acc": "022FIS7247",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 2805,
+                          "block_bal": 0,
+                          "avl_bal": 2805
+                      },
+                      {
+                          "sub_acc": "022FIS7436",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 105435555,
+                          "block_bal": 0,
+                          "avl_bal": 105435555
+                      },
+                      {
+                          "sub_acc": "022FIS7438",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1190042,
+                          "block_bal": 0,
+                          "avl_bal": 1190042
+                      },
+                      {
+                          "sub_acc": "022FIS7662",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 139655,
+                          "block_bal": 0,
+                          "avl_bal": 139655
+                      },
+                      {
+                          "sub_acc": "022FIS7663",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 388586,
+                          "block_bal": 0,
+                          "avl_bal": 388586
+                      },
+                      {
+                          "sub_acc": "022FIS7743",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 894131,
+                          "block_bal": 0,
+                          "avl_bal": 894131
+                      },
+                      {
+                          "sub_acc": "022FIS7997",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 94832,
+                          "block_bal": 0,
+                          "avl_bal": 94832
+                      },
+                      {
+                          "sub_acc": "022FIS7999",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 1721555,
+                          "block_bal": 0,
+                          "avl_bal": 1721555
+                      },
+                      {
+                          "sub_acc": "022FIS8073",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 2141,
+                          "block_bal": 0,
+                          "avl_bal": 2141
+                      },
+                      {
+                          "sub_acc": "022FIS8074",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 39652,
+                          "block_bal": 0,
+                          "avl_bal": 39652
+                      },
+                      {
+                          "sub_acc": "022FIS8534",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 32392538,
+                          "block_bal": 0,
+                          "avl_bal": 32392538
+                      },
+                      {
+                          "sub_acc": "022FIS8566",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 110957,
+                          "block_bal": 0,
+                          "avl_bal": 110957
+                      },
+                      {
+                          "sub_acc": "022FIS8733",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 68008,
+                          "block_bal": 0,
+                          "avl_bal": 68008
+                      },
+                      {
+                          "sub_acc": "022FIS8734",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 12956906,
+                          "block_bal": 0,
+                          "avl_bal": 12956906
+                      },
+                      {
+                          "sub_acc": "022FIS9311",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 259189,
+                          "block_bal": 0,
+                          "avl_bal": 259189
+                      },
+                      {
+                          "sub_acc": "022FIS9312",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 163271,
+                          "block_bal": 0,
+                          "avl_bal": 163271
+                      },
+                      {
+                          "sub_acc": "022FIS9379",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 23460,
+                          "block_bal": 0,
+                          "avl_bal": 23460
+                      },
+                      {
+                          "sub_acc": "022FIS9460",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 18318,
+                          "block_bal": 0,
+                          "avl_bal": 18318
+                      },
+                      {
+                          "sub_acc": "022FIS9627",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 353903,
+                          "block_bal": 0,
+                          "avl_bal": 353903
+                      },
+                      {
+                          "sub_acc": "022FIS9757",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 53305870,
+                          "block_bal": 0,
+                          "avl_bal": 53305870
+                      },
+                      {
+                          "sub_acc": "022FIS9849",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 27000,
+                          "block_bal": 0,
+                          "avl_bal": 27000
+                      },
+                      {
+                          "sub_acc": "022FIS9946",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 430,
+                          "block_bal": 0,
+                          "avl_bal": 430
+                      },
+                      {
+                          "sub_acc": "ALL",
+                          "name": "",
+                          "branch": "104",
+                          "branch_name": "PHU MY HUNG BRANCH",
+                          "ccy": "VND",
+                          "acctype": "SA",
+                          "cur_bal": 0,
+                          "block_bal": 0,
+                          "avl_bal": 0
+                      }
+                  ]
+              }
+          }

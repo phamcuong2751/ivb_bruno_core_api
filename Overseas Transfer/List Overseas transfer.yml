@@ -1,0 +1,205 @@
+info:
+  name: List Overseas transfer
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/query/data/swift_out_info"
+  body:
+    type: json
+    data: |-
+      {
+          "header": {
+              "request_type": "uat",
+              "request_id": "id_uat1",
+              "user_id": "uat",
+              "href": "/query/data/swift_out_info_v2",
+              "source": "DIGITAL",
+              "operation": "swift_out_info",
+              "timestamp": "123456"
+          },
+          "data": {
+              "reference_no": "SOR-260114-003",
+              "from_date": "",
+              "to_date": "",
+              "ben_name": "",
+              "cif": ""
+          }
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        // Get the current request body
+        var requestBody = req.getBody().raw;
+
+        // Parse the JSON body
+        var jsonData = JSON.parse(requestBody);
+
+        // Update the request_id with a new UUID
+        jsonData.header.request_id = generateUUID();
+
+        // Update the timestamp with the current time in milliseconds
+        jsonData.header.timestamp = Date.now().toString();
+
+        // Get the href from the header
+        var href = jsonData.header.href;
+
+        // Ensure the href starts with '/digital'
+        if (href && !href.startsWith('/digital/v1rc')) {
+            // If href doesn't start with '/digital', prepend it
+            jsonData.header.href = '/digital/v1rc' + (href.startsWith('/') ? href : '/' + href);
+        }
+
+        // Get the base URL from the variable 'dgR_url'
+        var baseUrl = bru.getVar('dgR_url') || 'https://dgr-uat.ivb.service.local'; // Fallback if variable is not set
+
+        // Update the request API URL based on header.href
+        req.getUrl() = baseUrl + jsonData.header.href;
+
+        // Update the request body with the modified JSON
+        req.getBody().update({
+            mode: 'raw',
+            raw: JSON.stringify(jsonData, null, 2)
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Sample
+    request:
+      url: "{{dgR_url}}/digital"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "id_uat1",
+                  "user_id": "uat",
+                  "href": "/query/data/swift_out_info",
+                  "source": "DIGITAL",
+                  "operation": "swift_out_info",
+                  "timestamp": "123456"
+              },
+              "data": {
+                  "reference_no": "",
+                  "from_date": "2025-06-09",
+                  "to_date": "2025-06-09",
+                  "ben_name": "",
+                  "cif": "1004977"
+              }
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 08 Aug 2025 07:13:06 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "1159"
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Connection
+          value: close
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "a470ec64-0774-4b1b-9a59-e0c3a5512b8c",
+                  "user_id": "uat",
+                  "href": "/digital/query/data/swift_out_info",
+                  "source": "DIGITAL",
+                  "operation": "swift_out_info",
+                  "timestamp": "1754637198244"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "Success",
+                  "description": "Success",
+                  "zone": "txn"
+              },
+              "data": [
+                  {
+                      "ben_id": "SW08",
+                      "trn_ref_no": "104SW0822095000G",
+                      "bc_ref_no": "104SW0822095000G",
+                      "trn_dt": "09-JUN-25",
+                      "ccy": "VND",
+                      "dr_amount": 150345645,
+                      "app_acc_br": "100",
+                      "app_acc": "1004977-003",
+                      "app_name": "U3M R6OP 8IF CDD X48U4 R AKB JHZW",
+                      "bill_ccy": "USD",
+                      "cr_amount": 6192.16,
+                      "ben_adr": "199",
+                      "ben_acc": "1015517-003",
+                      "ben_name": "LNV6HQFQIJ3M555 YV NE4KY 93W EZXWMECL V003 YT VBT VGXG",
+                      "exc_rate": 24280,
+                      "trn_desc": "",
+                      "trn_type": "CRED",
+                      "receive_acc": "1015517-003",
+                      "receive_acc_name": "",
+                      "receive_addr": "104",
+                      "maker_id": "104INPUT",
+                      "maker_dt": "09-JUN-25",
+                      "checker_dt": "09-JUN-25",
+                      "receive_acc_type": "ACC",
+                      "acc_type": "1004977",
+                      "lc_type": "PACS.008",
+                      "status": "",
+                      "desc": "HANG TEST CASE TC03-CRED-1",
+                      "rate": null,
+                      "channel": "COUNTER",
+                      "contract_ccy": "USD",
+                      "amount": 6192.16,
+                      "ben_tel": "",
+                      "type": "Single",
+                      "customer_type": "CIF",
+                      "reference_no": "",
+                      "status_batch": "",
+                      "org_ref_no": ""
+                  }
+              ]
+          }

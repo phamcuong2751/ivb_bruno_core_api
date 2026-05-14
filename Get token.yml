@@ -1,0 +1,41 @@
+info:
+  name: Get token
+  type: http
+  seq: 13
+
+http:
+  method: POST
+  url: "{{dgR_url}}/oauth/token"
+  headers:
+    - name: Platform
+      value: WEB
+    - name: timestamp
+      value: ""
+    - name: Language
+      value: vi
+  body:
+    type: multipart-form
+    data:
+      - name: grant_type
+        type: text
+        value: client_credentials
+  auth:
+    type: basic
+    username: digital
+    password: ZGlnaXRhbDEyMw==
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const jsonData = res.getBody();
+
+        console.log(jsonData.access_token);
+
+        bru.setVar("ivb_token", jsonData.access_token);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

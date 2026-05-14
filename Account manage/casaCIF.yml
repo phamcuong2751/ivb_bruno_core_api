@@ -1,0 +1,171 @@
+info:
+  name: casaCIF
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/query/data/casaCIF"
+  body:
+    type: json
+    data: |-
+      {
+          "header": {
+              "request_type": "uat",
+              "request_id": "id_uat",
+              "user_id": "IB-USER",
+            
+              "source": "DIGITAL",
+            
+              "operation": "casacif",
+              "href": "/query/data/casaCif",
+              "timestamp": "1548385814212"
+          },
+          "data": {
+              "operation": "casacif",
+              "cifs": [
+                  {
+                      "cif": "1031757",
+                      "account": "1031757-001"
+                  }
+              ]
+          },
+          "signature": ""
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Sample
+    request:
+      url: "{{dgR_url}}/digital/query/data/casaCIF"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "id_uat",
+                  "user_id": "IB-USER",
+                  "source": "DIGITAL",
+                  "operation": "casaCIF",
+                  "href": "/query/data/casaCif",
+                  "timestamp": "1548385814212"
+              },
+              "data": {
+                  "operation": "",
+                  "cifs": [
+                      {
+                          "cif": "1002008",
+                          "account": ""
+                      }
+                  ]
+              },
+              "signature": ""
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 01 Aug 2025 07:00:05 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "1107"
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Set-Cookie
+          value: JSESSIONID=F0F5C676091A11EA1263C71C338732D9; Path=/digital; HttpOnly
+        - name: Connection
+          value: close
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "440fbfb1-e026-44d9-910e-d45afb4552aa",
+                  "user_id": "IB-USER",
+                  "source": "DIGITAL",
+                  "operation": "casaCIF",
+                  "href": "/digital/query/data/casaCif",
+                  "timestamp": "1754031609894"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "lcy_avl_bal": 62949763,
+                          "branch": "100",
+                          "branch_name": "BUSINESS CENTER",
+                          "acc": "1002008-001",
+                          "cif": "1002008",
+                          "ecom": "BI",
+                          "open_date": "05-APR-93",
+                          "ac_desc": "65MBS ZFK Q5J7U2P 6BB 3T31 X7IF NLKGK XG06WH 81R6JH 7O2T1H",
+                          "ccy": "USD",
+                          "cur_bal": 2620.94,
+                          "block_bal": 10,
+                          "avl_bal": 2610.94,
+                          "lcy_bal": 145956409,
+                          "waive_fee": "N",
+                          "waive_tax": "N",
+                          "customer_group": "",
+                          "account_class": "CURFCA"
+                      },
+                      {
+                          "lcy_avl_bal": 225999325228186,
+                          "branch": "100",
+                          "branch_name": "BUSINESS CENTER",
+                          "acc": "1002008-002",
+                          "cif": "1002008",
+                          "ecom": "BI",
+                          "open_date": "21-OCT-94",
+                          "ac_desc": "GFU L69FUT U3K GCO6U FRP3D8 95ABT GGOBHC 11V FB9QBE U4HTG1 1Z9 DMDMP 5EMQ45A",
+                          "ccy": "VND",
+                          "cur_bal": 225999325283186,
+                          "block_bal": 55000,
+                          "avl_bal": 225999325228186,
+                          "lcy_bal": 225999325283186,
+                          "waive_fee": "N",
+                          "waive_tax": "N",
+                          "customer_group": "",
+                          "account_class": "CURNLA"
+                      }
+                  ]
+              }
+          }

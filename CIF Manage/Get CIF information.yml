@@ -1,0 +1,143 @@
+info:
+  name: Get CIF information
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/query/data/custInfo"
+  body:
+    type: json
+    data: |-
+      {
+        "header": {
+          "request_type": "uat",
+          "request_id": "id_uat213123",
+          "user_id": "uat1",
+          "href": "/query/data/custInfo",
+          "source": "DIGITAL",
+          "operation": "custInfo",
+          "timestamp": "1548226907147"
+        },
+        "data": {
+          "cifs": [
+            {
+              "cif": "6298396"
+              
+            }
+          ]
+        },
+        "signature": "aaa"
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Sample
+    request:
+      url: "{{dgR_url}}/digital/query/data/custInfo"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "id_uat",
+                  "user_id": "uat1",
+                  "href": "/query/data/custInfo",
+                  "source": "DIGITAL",
+                  "operation": "custInfo",
+                  "timestamp": "1548226907147"
+              },
+              "data": {
+                  "cifs": [
+                      {
+                          "cif": "1025833"
+                      }
+                  ]
+              },
+              "signature": "aaa"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 04 Jul 2025 03:14:05 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "690"
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Connection
+          value: close
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "61e94939-9987-480f-a982-5b973a768b01",
+                  "user_id": "uat1",
+                  "href": "/digital/query/data/custInfo",
+                  "source": "DIGITAL",
+                  "operation": "custInfo",
+                  "timestamp": "1751598844983"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "CustInfoItm": [
+                      {
+                          "customer_no": "1025833",
+                          "customer_name": "8R 4945Y 6C2B 0CPM",
+                          "customer_type": "I",
+                          "branch_code": "100",
+                          "branch_name": "BUSINESS CENTER",
+                          "gender": "M",
+                          "pass_type": "CCCD",
+                          "pass_no": "X1VNU4QOIPTI",
+                          "place_id": "",
+                          "nationality": "VNM",
+                          "residence": "Y",
+                          "address": "DCXOI7 X596YP OEZO YVXN NH8 41Q GF577 4OE92 9Q6",
+                          "phone": "098*****35",
+                          "email": "cash.ho.cas*@*.com",
+                          "date_of_birth": "11/10/1985"
+                      }
+                  ]
+              }
+          }

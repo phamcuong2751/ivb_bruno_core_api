@@ -1,0 +1,283 @@
+info:
+  name: Get Status Batch out
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital"
+  body:
+    type: json
+    data: |-
+      {
+          "header": {
+              "request_type": "uat",
+              "request_id": "id_uat12421132",
+              "user_id": "uat1",
+              "href": "/query/data/status_batch_swift_v2",
+              "source": "DIGITAL",
+              "operation": "status_batch_swift_v2",
+              "timestamp": "1"
+          },
+          "data": {
+              "reference_no": "",
+              "org_ref_no": "",
+              "reference_no_batch" : "BOR-251216-001"
+          }
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        // Get the current request body
+        var requestBody = req.getBody().raw;
+
+        // Parse the JSON body
+        var jsonData = JSON.parse(requestBody);
+
+        // Update the request_id with a new UUID
+        jsonData.header.request_id = generateUUID();
+
+        // Update the timestamp with the current time in milliseconds
+        jsonData.header.timestamp = Date.now().toString();
+
+        // Get the href from the header
+        var href = jsonData.header.href;
+
+        // Ensure the href starts with '/digital'
+        if (href && !href.startsWith('/digital/v1rc')) {
+            // If href doesn't start with '/digital', prepend it
+            jsonData.header.href = '/digital/v1rc' + (href.startsWith('/') ? href : '/' + href);
+        }
+
+        // Get the base URL from the variable 'dgR_url'
+        var baseUrl = bru.getVar('dgR_url') || 'https://dgr-uat.ivb.service.local'; // Fallback if variable is not set
+
+        // Update the request API URL based on header.href
+        req.getUrl() = baseUrl + jsonData.header.href;
+
+        // Update the request body with the modified JSON
+        req.getBody().update({
+            mode: 'raw',
+            raw: JSON.stringify(jsonData, null, 2)
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Sample
+    request:
+      url: "{{dgR_url}}/digital"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "id_ua2222t2212",
+                  "user_id": "uat",
+                  "href": "/query/data/swift_out",
+                  "source": "DIGITAL",
+                  "operation": "swift_out",
+                  "timestamp": "1548226907147"
+              },
+              "data": {
+                  "ben_id": "sw08",
+                  "trn_ref_no": "140sw08222810006",
+                  "bc_ref_no": "140sw08222810006",
+                  "trn_dt": "2025-07-23",
+                  "ccy": "usd",
+                  "dr_amount": "2222",
+                  "app_acc_br": "100",
+                  "app_acc": "1003306-008",
+                  "app_name": "john doe",
+                  "bill_ccy": "eur",
+                  "cr_amount": "900",
+                  "ben_adr": "199",
+                  "ben_acc": "1015515-002",
+                  "ben_name": "jane smith",
+                  "exc_rate": "1.1",
+                  "trn_desc": "payment for services",
+                  "trn_type": "debt",
+                  "receive_acc": "1003306-008",
+                  "receive_acc_name": "pop outward remittance",
+                  "receive_addr": "140",
+                  "maker_id": "uat1",
+                  "maker_dt": "2025-07-23",
+                  "checker_dt": "2025-07-23",
+                  "receive_acc_type": "gl",
+                  "acc_type": "1003306",
+                  "lc_type": "pacs.008",
+                  "status": "pending",
+                  "desc": "monthly payment",
+                  "rate": "1.05",
+                  "channel": "digital",
+                  "contract_ccy": "usd",
+                  "amount": "1000",
+                  "ben_tel": "yes",
+                  "type": "batch",
+                  "customer_type": "other",
+                  "reference_no": " REFADF3AD1S1FASDF7",
+                  "regis_status": "pending",
+                  "org_ref_no": " REFADF3AD1S1FASDF7"
+              }
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 08 Aug 2025 07:23:12 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "372"
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Connection
+          value: close
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "f3b2fae9-7c7a-4397-a2ff-d86e0840e30f",
+                  "user_id": "uat",
+                  "href": "/digital/query/data/swift_out",
+                  "source": "DIGITAL",
+                  "operation": "swift_out",
+                  "timestamp": "1754637803689"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "Success",
+                  "description": "Success",
+                  "zone": "txn"
+              },
+              "data": {
+                  "reference_no": " REFADF3AD1S1FASDF7",
+                  "org_ref_no": " REFADF3AD1S1FASDF7"
+              }
+          }
+  - name: Sample
+    request:
+      url: "{{dgR_url}}/digital"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "id_uat12421132",
+                  "user_id": "uat1",
+                  "href": "/query/data/status_batch_swift",
+                  "source": "DIGITAL",
+                  "operation": "status_batch_swift",
+                  "timestamp": "1"
+              },
+              "data": {
+                  "reference_no": "",
+                  "org_ref_no": " REFADF3AD1S1FASDF7"
+              }
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 08 Aug 2025 07:36:28 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "474"
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Connection
+          value: close
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "1e145b41-51a4-4362-ac22-877c5a383d27",
+                  "user_id": "uat1",
+                  "href": "/digital/query/data/status_batch_swift",
+                  "source": "DIGITAL",
+                  "operation": "status_batch_swift",
+                  "timestamp": "1754638599672"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "Success",
+                  "description": "Success",
+                  "zone": "txn"
+              },
+              "data": [
+                  {
+                      "status_batch": "",
+                      "trn_ref_no": "140sw08222810006",
+                      "bc_ref_no": "140sw08222810006",
+                      "reference_no": " REFADF3AD1S1FASDF7",
+                      "org_ref_no": " REFADF3AD1S1FASDF7"
+                  }
+              ]
+          }

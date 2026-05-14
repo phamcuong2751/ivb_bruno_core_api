@@ -1,0 +1,194 @@
+info:
+  name: TransHistory
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/query/data/TransHistory"
+  body:
+    type: json
+    data: |-
+      {
+          "header": {
+              "request_type": "uat",
+              "request_id": "id_uat",
+              "user_id": "uat1",
+              "href": "/query/data/TransHistory",
+              "source": "DIGITAL",
+              "operation": "TransHistory",
+              "timestamp": "1554615253487"
+          },
+          "data": {
+              "accounts": [
+                  {
+                      "account": "6284515-075",
+                      "sub_account": "",
+                      "acc_type": "",
+                      "from_date": "01/01/2018",
+                      "to_date": "31/12/2018",
+                      "num_record": "",
+                      "page_size": "40",
+                      "page_index": "1",
+                      "chanel": "ALL"
+                  }
+              ]
+          },
+          "signature": "aaa"
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Test 20251114
+    request:
+      url: "{{dgR_url}}/digital/query/data/TransHistory"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "id_uat",
+                  "user_id": "uat1",
+                  "href": "/query/data/TransHistory",
+                  "source": "DIGITAL",
+                  "operation": "TransHistory",
+                  "timestamp": "1554615253487"
+              },
+              "data": {
+                  "accounts": [
+                      {
+                          "account": "6284515-006",
+                          "sub_account": "",
+                          "acc_type": "",
+                          "from_date": "01/01/2000",
+                          "to_date": "31/12/2026",
+                          "num_record": "",
+                          "page_size": "10",
+                          "page_index": "1",
+                          "chanel": "ALL"
+                      }
+                  ]
+              },
+              "signature": "aaa"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Server
+          value: nginx
+        - name: Date
+          value: Fri, 14 Nov 2025 06:24:09 GMT
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "1057"
+        - name: Connection
+          value: close
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubdomains; preload
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Set-Cookie
+          value: JSESSIONID=85079D4AB9AAD9F73BDEFD1FBA7CF358; Path=/digital; HttpOnly
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "c999557a-5e38-458e-96b6-e9a742924675",
+                  "user_id": "uat1",
+                  "href": "/digital/query/data/TransHistory",
+                  "source": "DIGITAL",
+                  "operation": "TransHistory",
+                  "timestamp": "1763101437218"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "History": [
+                      {
+                          "trn_ref_no": "161INOT180590014",
+                          "items": [
+                              {
+                                  "ac_entry_sr_no": 543644727,
+                                  "trn_dt": "28/02/2018 00:00:00",
+                                  "value_dt": "28/02/2018 00:00:00",
+                                  "ac_ccy": "VND",
+                                  "dr_amount": 0,
+                                  "cr_amount": 8000000,
+                                  "close_bal": 8000000,
+                                  "description": "DENGOCHTB01 - ",
+                                  "chanel": "ATC",
+                                  "fee_type": "AMOUNT",
+                                  "is_next_page": "Y",
+                                  "total_rows": 4
+                              }
+                          ]
+                      },
+                      {
+                          "trn_ref_no": "161TVLV180590002",
+                          "items": [
+                              {
+                                  "ac_entry_sr_no": 543656706,
+                                  "trn_dt": "28/02/2018 00:00:00",
+                                  "value_dt": "28/02/2018 00:00:00",
+                                  "ac_ccy": "VND",
+                                  "dr_amount": 5000000,
+                                  "cr_amount": 0,
+                                  "close_bal": 3000000,
+                                  "description": "DENGOCHTB02 - FT OUTWARD AMT",
+                                  "chanel": "ATC",
+                                  "fee_type": "AMOUNT",
+                                  "is_next_page": "Y",
+                                  "total_rows": 4
+                              }
+                          ],
+                          "fee_and_vat": [
+                              {
+                                  "fee_vat_amount": 16500
+                              }
+                          ]
+                      }
+                  ],
+                  "Balance": {
+                      "open_bal": 0,
+                      "cr_bal": 8000000,
+                      "dr_bal": 5016500,
+                      "end_bal": 2983500
+                  }
+              }
+          }

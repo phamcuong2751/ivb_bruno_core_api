@@ -1,0 +1,84 @@
+info:
+  name: Get Subscribe Debit/Credit
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/query/data/emailDebitCreditGet"
+  body:
+    type: json
+    data: |-
+      {
+          "header": {
+              "request_type": "test",
+              "request_id": "id_test",
+              "user_id": "6298396",
+              "href": "/query/data/emailDebitCreditGet",
+              "source": "DIGITAL",
+              "operation": "emailDebitCreditGet",
+              "timestamp": "1548226907147"
+          },
+          "data": {
+              "operation": "",
+              "cifs": [
+                  {
+                      "cif": "6298396"
+                  }
+              ]
+          },
+          "signature": "aaa"
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        // Get the current request body
+        var requestBody = req.getBody().raw;
+
+        // Parse the JSON body
+        var jsonData = JSON.parse(requestBody);
+
+        // Update the request_id with a new UUID
+        jsonData.header.request_id = generateUUID();
+
+        // Update the timestamp with the current time in milliseconds
+        jsonData.header.timestamp = Date.now().toString();
+
+        // Get the href from the header
+        var href = jsonData.header.href;
+
+        // Ensure the href starts with '/digital'
+        if (href && !href.startsWith('/digital')) {
+            // If href doesn't start with '/digital', prepend it
+            jsonData.header.href = '/digital' + (href.startsWith('/') ? href : '/' + href);
+        }
+
+        // Get the base URL from the variable 'dgR_url'
+        var baseUrl = bru.getVar('dgR_url') || 'https://dgr-uat.ivb.service.local'; // Fallback if variable is not set
+
+        // Update the request API URL based on header.href
+        req.getUrl() = baseUrl + jsonData.header.href;
+
+        // Update the request body with the modified JSON
+        req.getBody().update({
+            mode: 'raw',
+            raw: JSON.stringify(jsonData, null, 2)
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

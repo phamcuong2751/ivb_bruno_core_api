@@ -1,0 +1,301 @@
+info:
+  name: Email Subscribe Statement
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/post/emailSubAcc"
+  body:
+    type: json
+    data: |-
+      {
+          "authenticated_users": [
+              {
+                  "telno": "0939672190",
+                  "otp": "123123"
+              }
+          ],
+          "verify_type": "otp",
+          "reference_no": "20251021SEF111642594",
+          "cif": "6298396",
+          "acc": "6298396-002",
+          "email": "anhthu10496@gmail.com",
+          "telno": "0939672190",
+          "option": "MONTHLY",
+          "maker_id": "e880a6ee-2e7e-47af-902e-4fade0bc4b7d",
+          "maker_dt": "",
+          "active": "0"
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        // Get the current request body
+        var requestBody = req.getBody().raw;
+
+        // Parse the JSON body
+        var jsonData = JSON.parse(requestBody);
+
+        // Update the request_id with a new UUID
+        jsonData.header.request_id = generateUUID();
+
+        // Update the timestamp with the current time in milliseconds
+        jsonData.header.timestamp = Date.now().toString();
+
+        // Get the href from the header
+        var href = jsonData.header.href;
+
+        // Ensure the href starts with '/digital'
+        if (href && !href.startsWith('/digital')) {
+            // If href doesn't start with '/digital', prepend it
+            jsonData.header.href = '/digital' + (href.startsWith('/') ? href : '/' + href);
+        }
+
+        // Get the base URL from the variable 'dgR_url'
+        var baseUrl = bru.getVar('dgR_url') || 'https://dgr-uat.ivb.service.local'; // Fallback if variable is not set
+
+        // Update the request API URL based on header.href
+        req.getUrl() = baseUrl + jsonData.header.href;
+
+        // Update the request body with the modified JSON
+        req.getBody().update({
+            mode: 'raw',
+            raw: JSON.stringify(jsonData, null, 2)
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Test 20250905
+    request:
+      url: "{{dgR_url}}/digital/post/emailSubAcc"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "14",
+                  "user_id": "uat1",
+                  "href": "/post/emailSubAcc",
+                  "source": "DIGITAL",
+                  "timestamp": "1555056663168",
+                  "operation" : ""
+              },
+              "data": {
+                  "EmailSubAcc": {
+                      "authenticated_users": [
+                          {
+                              "telno": "",
+                              "otp": ""
+                          }
+                      ],
+                      "verify_type": "",
+                      "reference_no": "",
+                      "cif": "1007824",
+                      "acc": "",
+                      "email": "",
+                      "telno": "",
+                      "option": "",
+                      "maker_id": "",
+                      "maker_dt": "",
+                      "active": "2"
+                  }
+              },
+              "signature": ""
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Server
+          value: nginx
+        - name: Date
+          value: Fri, 05 Sep 2025 08:58:02 GMT
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "847"
+        - name: Connection
+          value: close
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubdomains; preload
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Set-Cookie
+          value: JSESSIONID=ACECF9176EF2F68CC933E3047FC2E3A7; Path=/digital; HttpOnly
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "4f862588-c3ad-49b9-8801-46bfa8316e8f",
+                  "user_id": "uat1",
+                  "href": "/digital/post/emailSubAcc",
+                  "source": "DIGITAL",
+                  "timestamp": "1757062682576",
+                  "operation": ""
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "EmailSubAcc": [
+                      {
+                          "id": "AAEgXUAAIAAMpcyAAJ",
+                          "cif": "1007824",
+                          "acc": "1007824-003",
+                          "maker_id": "FTAMNVT",
+                          "maker_dt": "10-AUG-18",
+                          "email": "hongnt1@seatechit.com.vn",
+                          "option": "MONTHLY",
+                          "regis_status": "Y"
+                      },
+                      {
+                          "id": "AAEgXUAAPAAMOHuAAM",
+                          "cif": "1007824",
+                          "acc": "1007824-002",
+                          "maker_id": "AHANGNTT",
+                          "maker_dt": "09-JAN-09",
+                          "email": "hongnt1@seatechit.com.vn",
+                          "option": "MONTHLY",
+                          "regis_status": "Y"
+                      },
+                      {
+                          "id": "AAEgXUAAaAALlg4AAF",
+                          "cif": "1007824",
+                          "acc": "1007824-001",
+                          "maker_id": "APHUONGLTB",
+                          "maker_dt": "17-MAR-14",
+                          "email": "hongnt1@seatechit.com.vn",
+                          "option": "QUARTERLY",
+                          "regis_status": "Y"
+                      }
+                  ]
+              }
+          }
+  - name: "1007824"
+    request:
+      url: "{{dgR_url}}/digital/post/emailSubAcc"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "14",
+                  "user_id": "uat1",
+                  "href": "/post/emailSubAcc",
+                  "source": "DIGITAL",
+                  "timestamp": "1555056663168",
+                  "operation" : ""
+              },
+              "data": {
+                  "EmailSubAcc": {
+                      "authenticated_users": [
+                          {
+                              "telno": "",
+                              "otp": ""
+                          }
+                      ],
+                      "verify_type": "",
+                      "reference_no": "",
+                      "cif": "1007824",
+                      "acc": "",
+                      "email": "",
+                      "telno": "",
+                      "option": "",
+                      "maker_id": "",
+                      "maker_dt": "",
+                      "active": "2"
+                  }
+              },
+              "signature": ""
+          }
+    response:
+      body:
+        type: text
+        data: ""
+  - name: "1001368"
+    request:
+      url: "{{dgR_url}}/digital/post/emailSubAcc"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "14",
+                  "user_id": "uat1",
+                  "href": "/post/emailSubAcc",
+                  "source": "DIGITAL",
+                  "timestamp": "1555056663168",
+                  "operation" : ""
+              },
+              "data": {
+                  "EmailSubAcc": {
+                      "authenticated_users": [
+                          {
+                              "telno": "",
+                              "otp": ""
+                          }
+                      ],
+                      "verify_type": "",
+                      "reference_no": "",
+                      "cif": "1001368",
+                      "acc": "",
+                      "email": "",
+                      "telno": "",
+                      "option": "",
+                      "maker_id": "",
+                      "maker_dt": "",
+                      "active": "2"
+                  }
+              },
+              "signature": ""
+          }
+    response:
+      body:
+        type: text
+        data: ""

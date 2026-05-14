@@ -1,0 +1,181 @@
+info:
+  name: portfoLKCK
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/query/data/EntriesAcc"
+  body:
+    type: json
+    data: |-
+      {
+          "header": {
+              "request_type": "uat",
+              "request_id": "id_uat",
+              "user_id": "uat1",
+              "href": "/query/data/portfoLKCK",
+              "source": "DIGITAL",
+              "operation": "portfoLKCK",
+              "timestamp": "1548226907147"
+          },
+          "data": {
+              "cifs": [
+                  {
+                      "cif": "002FCA1122",
+                      "to_date": "10/03/2024"
+                  }
+              ]
+          },
+          "signature": "aaa"
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Test 20260226
+    request:
+      url: "{{dgR_url}}/digital/query/data/EntriesAcc"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "id_uat",
+                  "user_id": "uat1",
+                  "href": "/query/data/portfoLKCK",
+                  "source": "DIGITAL",
+                  "operation": "portfoLKCK",
+                  "timestamp": "1548226907147"
+              },
+              "data": {
+                  "cifs": [
+                      {
+                          "cif": "002FCA1122",
+                          "to_date": "10/03/2024"
+                      }
+                  ]
+              },
+              "signature": "aaa"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Server
+          value: nginx
+        - name: Date
+          value: Thu, 26 Feb 2026 07:22:22 GMT
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "788"
+        - name: Connection
+          value: close
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: X-Frame-Options
+          value: SAMEORIGIN
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubdomains; preload
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: X-XSS-Protection
+          value: 1; mode=block
+        - name: Permissions-Policy
+          value: geolocation=(), microphone=()
+        - name: Set-Cookie
+          value: JSESSIONID=ED8AE6DDE05D0AB35CB1E1E23AF6865D; Path=/digital; HttpOnly
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "b6f6c07c-67a6-4518-98da-92c2cc2f4547",
+                  "user_id": "uat1",
+                  "href": "/digital/v1rc/query/data/portfoLKCK",
+                  "source": "DIGITAL",
+                  "operation": "portfoLKCK",
+                  "timestamp": "1772090542423"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "portfoLKCKItm": [
+                      {
+                          "ccy": "VND",
+                          "issuer": "ACB",
+                          "trad": 0,
+                          "retric": 0,
+                          "mort": 100000,
+                          "price": 30200,
+                          "total": 100000,
+                          "total_value": 3020000000
+                      },
+                      {
+                          "ccy": "VND",
+                          "issuer": "FPT",
+                          "trad": 100000,
+                          "retric": 0,
+                          "mort": 0,
+                          "price": 47800,
+                          "total": 100000,
+                          "total_value": 4780000000
+                      },
+                      {
+                          "ccy": "VND",
+                          "issuer": "GMD",
+                          "trad": 100000,
+                          "retric": 0,
+                          "mort": 0,
+                          "price": 27200,
+                          "total": 100000,
+                          "total_value": 2720000000
+                      },
+                      {
+                          "ccy": "VND",
+                          "issuer": "MBB",
+                          "trad": 100000,
+                          "retric": 0,
+                          "mort": 0,
+                          "price": 22650,
+                          "total": 100000,
+                          "total_value": 2265000000
+                      }
+                  ]
+              }
+          }

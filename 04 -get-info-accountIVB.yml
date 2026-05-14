@@ -1,0 +1,36 @@
+info:
+  name: 04 /get/info/accountIVB
+  type: http
+  seq: 17
+
+http:
+  method: POST
+  url: "{{dgR_url}}/ibws/get/info/accountIVB"
+  body:
+    type: json
+    data: |-
+      {
+      	"header": {
+      		"request_type": "test",
+      		"request_id": "id_test2342",
+      		"user_id": "test1",
+      		"href": "/get/info/accountIVB",
+      		"source": "IBAPP",
+      		"timestamp": "1548226907147"
+      	},
+      	"data": {
+      		"id_card_no": "631866645",
+      		"tax_code": "631866645",
+      		"passport_no": "passport_no"
+      	},
+      	"signature": ""
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

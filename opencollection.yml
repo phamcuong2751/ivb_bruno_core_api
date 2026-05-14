@@ -1,0 +1,80 @@
+opencollection: 1.0.0
+
+info:
+  name: IVB Core API
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+request:
+  variables:
+    - name: token
+      value: ""
+    - name: dgR_url
+      value: https://dgb-uat.indovinabank.com.vn/api/ws/digiRunner
+    - name: ivb_token
+      value: eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJub2RlIjoiZXhlY3V0b3IxIiwiYXVkIjpbIllXUnRhVzVCVUVrIl0sInNjb3BlIjpbIjIwMDAwMDAwMDQiXSwic3RpbWUiOjE3Nzc5NDY5MDE0OTgsImV4cCI6MTc3Nzk0NzIwMSwiaWF0IjoxNzc3OTQ2OTAxLCJhdXRob3JpdGllcyI6WyJjbGllbnQiXSwianRpIjoiZjFkNThlYTAtOTMxYi00ZGNjLWIxZTMtNWM1YTkwYTMxMzgwIiwiY2xpZW50X2lkIjoiZGlnaXRhbCJ9.hC-q5--1wHVgCZosFSJ1hbWRrzdxG4kTa-LYwCnruh5MgX924WEqczS09wiVQTbnN9VWkC6V1Bpq3ggJ4zpRE0F4Rf6-C7e7oY5saSUW-jeEpto61iAtOVqGukiY3I2PmOaHHozFCIEzFHP5EiNuz1G4cv6C8ynmjsVM0fb83dXpBASyu11ixW3V2fbe1ndb5z1VIHG0iyl9GxEwixOGtRkkp8Gfm5uE2mvQwvGxtHPclcIne308ykgPJc5RjcM1eCcBzu4L0uB2F2cS_9A4n1QkrEK0GmKhrTVqiKLZQJ-vpQmo0L19lYpoBPSYluFg1wZsKx6CQfwezZRhiIEpOA
+  scripts:
+    - type: before-request
+      code: |-
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0;
+                var v = c === 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        // ===== Skip cho oauth/token =====
+        const currentUrl = req.getUrl();
+
+        if (currentUrl.includes('/oauth/token')) {
+            console.log('Skip pre-request for /oauth/token');
+            return;
+        }
+
+        // ===== Call token request =====
+        const response = await bru.runRequest("Get token");
+
+        // ===== Update request body =====
+        let requestBody = req.getBody();
+
+        if (typeof requestBody === 'string') {
+            requestBody = JSON.parse(requestBody);
+        }
+
+        requestBody.header.request_id = generateUUID();
+
+        console.log("href: " + requestBody.header.href)
+
+        req.setBody(requestBody);
+
+        // ===== Update URL =====
+        let url = req.getUrl();
+
+        // Nếu có "/digital" nhưng chưa có "/digital/v1rc"
+        if (url.includes('/digital') && !url.includes('/digital/v1rc')) {
+            url = url.replace('/digital', '/digital/v1rc');
+            req.setUrl(url);
+        }
+
+        console.log("Updated URL:", url);
+        console.log("Generated request_id:", requestBody.header.request_id);
+
+docs:
+  content: "User: digital/ZGlnaXRhbDEyMw=="
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

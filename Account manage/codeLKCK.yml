@@ -1,0 +1,435 @@
+info:
+  name: codeLKCK
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/query/data/codeLKCK"
+  body:
+    type: json
+    data: |-
+      {
+          "header": {
+              "request_type": "uat",
+              "request_id": "id_uat",
+              "user_id": "uat1",
+              "href": "/query/data/codeLKCK",
+              "source": "DIGITAL",
+              "operation": "codeLKCK",
+              "timestamp": "1548226907147"
+          },
+          "data": {
+              "cifs": [
+                  {
+                      "cif": "1023108"
+                  }
+              ]
+          },
+          "signature": "aaa"
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "20260320"
+    request:
+      url: "{{dgR_url}}/digital/query/data/codeLKCK"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "id_uat",
+                  "user_id": "uat1",
+                  "href": "/query/data/codeLKCK",
+                  "source": "DIGITAL",
+                  "operation": "codeLKCK",
+                  "timestamp": "1548226907147"
+              },
+              "data": {
+                  "cifs": [
+                      {
+                          "cif": "1023108"
+                      }
+                  ]
+              },
+              "signature": "aaa"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Server
+          value: nginx
+        - name: Date
+          value: Fri, 20 Mar 2026 08:14:26 GMT
+        - name: Content-Type
+          value: application/json
+        - name: Connection
+          value: close
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: X-Frame-Options
+          value: SAMEORIGIN
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubdomains; preload
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: X-XSS-Protection
+          value: 1; mode=block
+        - name: Permissions-Policy
+          value: geolocation=(), microphone=()
+        - name: Set-Cookie
+          value: JSESSIONID=13CCC08EF1DF4F5CAD1422F43F19827A; Path=/digital; HttpOnly
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Iinfo
+          value: 16-11231446-11231457 NNYN CT(25 28 0) RT(1773994466928 29) q(0 0 1 -1) r(1 4) U6
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "0e6cfd1c-3a92-49d0-894d-a2d166ecb831",
+                  "user_id": "uat1",
+                  "href": "/digital/v1rc/query/data/codeLKCK",
+                  "source": "DIGITAL",
+                  "operation": "codeLKCK",
+                  "timestamp": "1773994466775"
+              },
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              },
+              "data": {
+                  "LKCKItm": [
+                      {
+                          "issuer": "ACB",
+                          "issuer_details": "yLch Bxvh mGN8U3 EgC l5 1 Pf02",
+                          "trad": 0,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 100000,
+                          "block": 0,
+                          "avail": 0
+                      },
+                      {
+                          "issuer": "ACB",
+                          "issuer_details": "yLch Bxvh mGN8U3 EgC l5 1 Pf02",
+                          "trad": 0,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 100000,
+                          "block": 0,
+                          "avail": 0
+                      },
+                      {
+                          "issuer": "ACB",
+                          "issuer_details": "yLch Bxvh mGN8U3 EgC l5 1 Pf02",
+                          "trad": 100000,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 100000,
+                          "block": 0,
+                          "avail": 100000
+                      },
+                      {
+                          "issuer": "ACB",
+                          "issuer_details": "yLch Bxvh mGN8U3 EgC l5 1 Pf02",
+                          "trad": 0,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 100000,
+                          "block": 0,
+                          "avail": 0
+                      },
+                      {
+                          "issuer": "ACB",
+                          "issuer_details": "yLch Bxvh mGN8U3 EgC l5 1 Pf02",
+                          "trad": 0,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 100000,
+                          "block": 0,
+                          "avail": 0
+                      },
+                      {
+                          "issuer": "ACB",
+                          "issuer_details": "yLch Bxvh mGN8U3 EgC l5 1 Pf02",
+                          "trad": 100000,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 100000,
+                          "block": 0,
+                          "avail": 100000
+                      },
+                      {
+                          "issuer": "FPT",
+                          "issuer_details": "bq8c 3F sr 9TfY ICj",
+                          "trad": 200000,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 0,
+                          "block": 0,
+                          "avail": 200000
+                      },
+                      {
+                          "issuer": "FPT",
+                          "issuer_details": "bq8c 3F sr 9TfY ICj",
+                          "trad": 200000,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 0,
+                          "block": 0,
+                          "avail": 200000
+                      },
+                      {
+                          "issuer": "FPT",
+                          "issuer_details": "bq8c 3F sr 9TfY ICj",
+                          "trad": 200000,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 0,
+                          "block": 0,
+                          "avail": 200000
+                      },
+                      {
+                          "issuer": "FPT",
+                          "issuer_details": "bq8c 3F sr 9TfY ICj",
+                          "trad": 200000,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 0,
+                          "block": 0,
+                          "avail": 200000
+                      },
+                      {
+                          "issuer": "FPT",
+                          "issuer_details": "bq8c 3F sr 9TfY ICj",
+                          "trad": 200000,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 0,
+                          "block": 0,
+                          "avail": 200000
+                      },
+                      {
+                          "issuer": "FPT",
+                          "issuer_details": "bq8c 3F sr 9TfY ICj",
+                          "trad": 200000,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 0,
+                          "block": 0,
+                          "avail": 200000
+                      },
+                      {
+                          "issuer": "GMD",
+                          "issuer_details": "CONG TY CO PHAN DAI LY LIEN HIEP VAN CHUYEN",
+                          "trad": 0,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 100000,
+                          "block": 0,
+                          "avail": 0
+                      },
+                      {
+                          "issuer": "GMD",
+                          "issuer_details": "CONG TY CO PHAN DAI LY LIEN HIEP VAN CHUYEN",
+                          "trad": 0,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 100000,
+                          "block": 0,
+                          "avail": 0
+                      },
+                      {
+                          "issuer": "GMD",
+                          "issuer_details": "CONG TY CO PHAN DAI LY LIEN HIEP VAN CHUYEN",
+                          "trad": 0,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 100000,
+                          "block": 0,
+                          "avail": 0
+                      },
+                      {
+                          "issuer": "GMD",
+                          "issuer_details": "CONG TY CO PHAN DAI LY LIEN HIEP VAN CHUYEN",
+                          "trad": 0,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 100000,
+                          "block": 0,
+                          "avail": 0
+                      },
+                      {
+                          "issuer": "GMD",
+                          "issuer_details": "CONG TY CO PHAN DAI LY LIEN HIEP VAN CHUYEN",
+                          "trad": 0,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 100000,
+                          "block": 0,
+                          "avail": 0
+                      },
+                      {
+                          "issuer": "GMD",
+                          "issuer_details": "CONG TY CO PHAN DAI LY LIEN HIEP VAN CHUYEN",
+                          "trad": 0,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 100000,
+                          "block": 0,
+                          "avail": 0
+                      },
+                      {
+                          "issuer": "MBB",
+                          "issuer_details": "Fj pv co b331 WW0",
+                          "trad": 100000,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 0,
+                          "block": 0,
+                          "avail": 100000
+                      },
+                      {
+                          "issuer": "MBB",
+                          "issuer_details": "Fj pv co b331 WW0",
+                          "trad": 200000,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 0,
+                          "block": 0,
+                          "avail": 200000
+                      },
+                      {
+                          "issuer": "MBB",
+                          "issuer_details": "Fj pv co b331 WW0",
+                          "trad": 200000,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 0,
+                          "block": 0,
+                          "avail": 200000
+                      },
+                      {
+                          "issuer": "MBB",
+                          "issuer_details": "Fj pv co b331 WW0",
+                          "trad": 100000,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 0,
+                          "block": 0,
+                          "avail": 100000
+                      },
+                      {
+                          "issuer": "MBB",
+                          "issuer_details": "Fj pv co b331 WW0",
+                          "trad": 200000,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 0,
+                          "block": 0,
+                          "avail": 200000
+                      },
+                      {
+                          "issuer": "MBB",
+                          "issuer_details": "Fj pv co b331 WW0",
+                          "trad": 200000,
+                          "retric": 0,
+                          "redep": 0,
+                          "mort": 0,
+                          "block": 0,
+                          "avail": 200000
+                      }
+                  ],
+                  "LKCKAcc": [
+                      {
+                          "acc": "1023108-055",
+                          "acc_lk": "IVBFCA1122",
+                          "ccy": "VND",
+                          "bal": 4893696
+                      },
+                      {
+                          "acc": "1023108-055001",
+                          "acc_lk": "001FCA1122",
+                          "ccy": "VND",
+                          "bal": 0
+                      },
+                      {
+                          "acc": "1023108-055002",
+                          "acc_lk": "002FCA1122",
+                          "ccy": "VND",
+                          "bal": 0
+                      },
+                      {
+                          "acc": "1023108-056",
+                          "acc_lk": "IVBB000001",
+                          "ccy": "VND",
+                          "bal": 110090499175
+                      },
+                      {
+                          "acc": "1023108-056001",
+                          "acc_lk": "001B000001",
+                          "ccy": "VND",
+                          "bal": 0
+                      },
+                      {
+                          "acc": "1023108-056002",
+                          "acc_lk": "002B000001",
+                          "ccy": "VND",
+                          "bal": 0
+                      },
+                      {
+                          "acc": "1023108-057",
+                          "acc_lk": "IVBFCA1122",
+                          "ccy": "USD",
+                          "bal": 39
+                      },
+                      {
+                          "acc": "1023108-058",
+                          "acc_lk": "IVBB000001",
+                          "ccy": "USD",
+                          "bal": 0
+                      }
+                  ]
+              }
+          }
