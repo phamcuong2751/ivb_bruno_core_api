@@ -1,44 +1,44 @@
 info:
   name: EntriesAcc
   type: http
-  seq: 3
+  seq: 2
 
 http:
   method: POST
-  url: "{{dgR_url}}/digital/v1rc/query/data/EntriesAcc"
+  url: "{{dgR_url}}/digital/retail/v1/query/data/EntriesAcc"
   body:
     type: json
     data: |-
       {
-          "header": {
-              "request_type": "uat",
-              "request_id": "1554615253487",
-              "user_id": "uat1",
-              "href": "/query/data/EntriesAcc",
-              "source": "DIGITAL",
-              "operation": "EntriesAcc",
-              "timestamp": "1554615253487"
-          },
-          "data": {
-              "accounts": [
-                  {
-                      "account": "6298396-004",
-                      "sub_account": "",
-                      "acc_type": "CA",
-                      "from_date": "01/03/2018",
-                      "to_date": "31/03/2018",
-                      "num_record": "",
-                      "page_size": "",
-                      "page_index": "",
-                      "chanel": "ALL"
-                  }
-              ]
-          },
-          "signature": "aaa"
+        "header" : {
+          "request_type" : "uat",
+          "request_id" : "e60d4f3e-0679-4297-b87e-275c99bb0c1a",
+          "user_id" : "uat1",
+          "href" : "/query/data/EntriesAcc",
+          "source" : "DIGITAL",
+          "operation" : "EntriesAcc",
+          "timestamp" : "1778752458483"
+        },
+        "signature" : "",
+        "data" : {
+          "accounts" : [ {
+            "account" : "1030775-001",
+            "sub_account" : "",
+            "acc_type" : "CA",
+            "from_date" : "02/06/2026",
+            "to_date" : "02/06/2026",
+            "num_record" : "",
+            "page_size" : "",
+            "page_index" : "",
+            "chanel" : "ALL"
+          } ]
+        },
+        "requestType" : "uat",
+        "statementTimeout" : "600000"
       }
   auth:
     type: bearer
-    token: eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJub2RlIjoiZXhlY3V0b3IxIiwiYXVkIjpbIllXUnRhVzVCVUVrIl0sInNjb3BlIjpbIjIwMDAwMDAwMDQiXSwic3RpbWUiOjE3NzU0NDQ1MTM0NzQsImV4cCI6MTc3NTQ0NDgxMywiaWF0IjoxNzc1NDQ0NTEzLCJhdXRob3JpdGllcyI6WyJjbGllbnQiXSwianRpIjoiZDNmOGNhYjUtMGIxMS00Mzc3LTk3ZmYtZTFhMGQwMDViMWU5IiwiY2xpZW50X2lkIjoiZGlnaXRhbCJ9.eEWZ5aIIuH_x26e9CB-Zug2iXt5tGJN4hEz3dnp-lupRNBZ-0WLYnoWUoTap6joq5B6r3a4wLb2lZQsGqM8F5hWUfWeWHm9PCyuSDT9eJmrMrsl8vKAkth_meNx02lu61y5vpsiX8KBqPRNKPVpxwHNDCGPzb0MA2Qpo-AYjo54SLPeEWv8N5BjD11gqLMlZheVAa3wAXqQpy6nhYKLsi9fXMKUnv9DA8TvDC93rKccgzDZxXeAeA2EtR_hgzUsgyNWkxbQzVLxUzkDNLZgjINL_CYGQseJOWJQbA0Lxym3Je5pFSBxW6_mFOKhcLcZKQaQ4KfF0cg69cfwv0t8iEQ
+    token: "{{ivb_token}}"
 
 settings:
   encodeUrl: true

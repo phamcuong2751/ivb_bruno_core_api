@@ -1,11 +1,11 @@
 info:
-  name: Account Balance End of Month
+  name: Get Individual Cif Info
   type: http
-  seq: 10
+  seq: 3
 
 http:
   method: POST
-  url: "{{dgR_url}}/digital/get/info/avg_bal"
+  url: "{{dgR_url}}/digital/retail/v1/query/data/getIndiCifInfo"
   body:
     type: json
     data: |-
@@ -15,13 +15,12 @@ http:
               "request_id": "id_uat",
               "user_id": "IB-USER",
               "source": "DIGITAL",
-              "href": "/get/info/avg_bal",
-              "timestamp": "1548385814212"
+              "href": "/query/data/getIndiCifInfo",
+              "timestamp": "1548385814212",
+              "operation": ""
           },
           "data": {
-              "account": "6284515-046",
-              "from_month": "01/2018",
-              "to_month": "12/2018"
+              "cif": "5026869"
           },
           "signature": ""
       }
@@ -38,7 +37,7 @@ settings:
 examples:
   - name: Sample
     request:
-      url: "{{dgR_url}}/digital"
+      url: "{{dgR_url}}/digital/"
       method: POST
       body:
         type: json
@@ -49,13 +48,12 @@ examples:
                   "request_id": "id_uat",
                   "user_id": "IB-USER",
                   "source": "DIGITAL",
-                  "href": "/get/info/avg_bal",
-                  "timestamp": "1548385814212"
+                  "href": "/get/info/corprelatedindis",
+                  "timestamp": "1548385814212",
+                  "operation" : ""
               },
               "data": {
-                  "account": "1032809-001",
-                  "from_month": "01/2024",
-                  "to_month": "12/2024"
+                  "cif": "5041044"
               },
               "signature": ""
           }
@@ -64,7 +62,7 @@ examples:
       statusText: OK
       headers:
         - name: Date
-          value: Mon, 04 Aug 2025 06:49:37 GMT
+          value: Tue, 08 Jul 2025 08:26:47 GMT
         - name: Server
           value: ""
         - name: Cache-Control
@@ -88,7 +86,7 @@ examples:
         - name: Content-Type
           value: application/json
         - name: Content-Length
-          value: "325"
+          value: "562"
         - name: Access-Control-Allow-Methods
           value: POST,GET,OPTIONS,PUT,PATCH,DELETE
         - name: Connection
@@ -99,23 +97,41 @@ examples:
           {
               "header": {
                   "request_type": "uat",
-                  "request_id": "271f3291-af41-4013-b3d3-4f9a361f9c23",
+                  "request_id": "ee8d2745-bd6b-4f7c-be78-56344e5d4424",
                   "user_id": "IB-USER",
                   "source": "DIGITAL",
-                  "href": "/digital/get/info/avg_bal",
-                  "timestamp": "1754290185784"
+                  "href": "/digital/get/info/corprelatedindis",
+                  "timestamp": "1751963207608",
+                  "operation": ""
               },
-              "data": [
-                  {
-                      "avg_bal": 73818,
-                      "ccy": "VND",
-                      "period_month": "06/2024"
-                  }
-              ],
               "result": {
                   "code": "00",
                   "message": "",
                   "description": "success",
                   "zone": "ibws"
-              }
+              },
+              "data": {
+                  "RelatedIndividuals": [
+                      {
+                          "cif": "5041044",
+                          "type": "Leg1",
+                          "title": "Legal Representative",
+                          "name": "",
+                          "dob": "",
+                          "resident": "Y",
+                          "id": "",
+                          "doi": "",
+                          "edoi": "",
+                          "poi": "",
+                          "current_address": "",
+                          "permanent_address": "",
+                          "visa": "",
+                          "dov": "",
+                          "edov": "",
+                          "pov": "",
+                          "visa_free": ""
+                      }
+                  ]
+              },
+              "signature": ""
           }

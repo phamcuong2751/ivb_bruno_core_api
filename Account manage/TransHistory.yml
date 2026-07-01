@@ -10,31 +10,32 @@ http:
     type: json
     data: |-
       {
-          "header": {
-              "request_type": "uat",
-              "request_id": "id_uat",
-              "user_id": "uat1",
-              "href": "/query/data/TransHistory",
-              "source": "DIGITAL",
-              "operation": "TransHistory",
-              "timestamp": "1554615253487"
-          },
-          "data": {
-              "accounts": [
-                  {
-                      "account": "6284515-075",
-                      "sub_account": "",
-                      "acc_type": "",
-                      "from_date": "01/01/2018",
-                      "to_date": "31/12/2018",
-                      "num_record": "",
-                      "page_size": "40",
-                      "page_index": "1",
-                      "chanel": "ALL"
-                  }
-              ]
-          },
-          "signature": "aaa"
+        "header": {
+          "request_type": "uat",
+          "request_id": "id_uat",
+          "user_id": "uat1",
+          "href": "/query/data/TransHistory",
+          "source": "DIGITAL",
+          "operation": "TransHistory",
+          "timestamp": "1554615253487"
+        },
+        "data": {
+          "accounts": [
+            {
+              "account": "6284515-075",
+              "sub_account": "",
+              "acc_type": "",
+              "from_date": "01/01/2018",
+              "to_date": "31/12/2018",
+              "num_record": "",
+              "page_size": "40",
+              "page_index": "1",
+              "chanel": "ALL",
+              "transaction_type": "Credit"
+            }
+          ]
+        },
+        "signature": "aaa"
       }
   auth:
     type: bearer

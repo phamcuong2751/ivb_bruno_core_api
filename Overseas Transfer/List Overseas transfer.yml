@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{dgR_url}}/digital/query/data/swift_out_info"
+  url: "{{dgR_url}}/digital/query/data/swift_out_info_v2"
   body:
     type: json
     data: |-

@@ -5,14 +5,14 @@ info:
 
 http:
   method: POST
-  url: "{{dgR_url}}/digital/query/data/custInfo"
+  url: "{{dgR_url}}/digital/retail/v1/query/data/custInfo"
   body:
     type: json
     data: |-
       {
         "header": {
           "request_type": "uat",
-          "request_id": "id_uat213123",
+          "request_id": "id_uat2131g223243",
           "user_id": "uat1",
           "href": "/query/data/custInfo",
           "source": "DIGITAL",
@@ -22,7 +22,7 @@ http:
         "data": {
           "cifs": [
             {
-              "cif": "6298396"
+              "cif": "5026869"
               
             }
           ]

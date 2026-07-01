@@ -1,7 +1,7 @@
 info:
-  name: Account Balance End of Day
+  name: bal_end_day (day)
   type: http
-  seq: 9
+  seq: 8
 
 http:
   method: POST

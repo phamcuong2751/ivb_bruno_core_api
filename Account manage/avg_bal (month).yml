@@ -1,0 +1,121 @@
+info:
+  name: avg_bal (month)
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/get/info/avg_bal"
+  body:
+    type: json
+    data: |-
+      {
+          "header": {
+              "request_type": "uat",
+              "request_id": "id_uat",
+              "user_id": "IB-USER",
+              "source": "DIGITAL",
+              "href": "/get/info/avg_bal",
+              "timestamp": "1548385814212"
+          },
+          "data": {
+              "account": "6284515-046",
+              "from_month": "01/2018",
+              "to_month": "12/2018"
+          },
+          "signature": ""
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Sample
+    request:
+      url: "{{dgR_url}}/digital"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "id_uat",
+                  "user_id": "IB-USER",
+                  "source": "DIGITAL",
+                  "href": "/get/info/avg_bal",
+                  "timestamp": "1548385814212"
+              },
+              "data": {
+                  "account": "1032809-001",
+                  "from_month": "01/2024",
+                  "to_month": "12/2024"
+              },
+              "signature": ""
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 04 Aug 2025 06:49:37 GMT
+        - name: Server
+          value: ""
+        - name: Cache-Control
+          value: no-cache
+        - name: Access-Control-Allow-Headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: Pragma
+          value: no-cache
+        - name: X-Frame-Options
+          value: sameorigin
+        - name: Referrer-Policy
+          value: strict-origin-when-cross-origin
+        - name: Access-Control-Allow-Origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains; preload
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "325"
+        - name: Access-Control-Allow-Methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: Connection
+          value: close
+      body:
+        type: json
+        data: |-
+          {
+              "header": {
+                  "request_type": "uat",
+                  "request_id": "271f3291-af41-4013-b3d3-4f9a361f9c23",
+                  "user_id": "IB-USER",
+                  "source": "DIGITAL",
+                  "href": "/digital/get/info/avg_bal",
+                  "timestamp": "1754290185784"
+              },
+              "data": [
+                  {
+                      "avg_bal": 73818,
+                      "ccy": "VND",
+                      "period_month": "06/2024"
+                  }
+              ],
+              "result": {
+                  "code": "00",
+                  "message": "",
+                  "description": "success",
+                  "zone": "ibws"
+              }
+          }
