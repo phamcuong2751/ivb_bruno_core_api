@@ -1,0 +1,130 @@
+info:
+  name: getIndiCifInfo
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/retail/v1/query/data/getIndiCifInfo"
+  body:
+    type: json
+    data: |-
+      {
+        "header": {
+          "request_type": "uat",
+          "request_id": "id_uat2131g223243",
+          "user_id": "uat1",
+          "href": "/query/data/getIndiCifInfo",
+          "source": "DIGITAL",
+          "operation": "custInfo",
+          "timestamp": "1548226907147"
+        },
+        "data": {
+          "cif": "5026869"
+        },
+        "signature": "aaa"
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: TST 20260715
+    request:
+      url: "{{dgR_url}}/digital/retail/v1/query/data/getIndiCifInfo"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "header": {
+              "request_type": "uat",
+              "request_id": "id_uat2131g223243",
+              "user_id": "uat1",
+              "href": "/query/data/getIndiCifInfo",
+              "source": "DIGITAL",
+              "operation": "custInfo",
+              "timestamp": "1548226907147"
+            },
+            "data": {
+              "cif": "5026869"
+            },
+            "signature": "aaa"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: server
+          value: nginx
+        - name: date
+          value: Wed, 15 Jul 2026 03:46:59 GMT
+        - name: content-type
+          value: application/json
+        - name: connection
+          value: close
+        - name: set-cookie
+          value: expries=1h=f1caf24226b4e9d8e425cf25e6e4beb4; path=/,JSESSIONID=D17B8DD8FB79D0CDFF8FBECB2B2C931D; Path=/digital; HttpOnly
+        - name: cache-control
+          value: no-cache
+        - name: access-control-allow-headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: pragma
+          value: no-cache
+        - name: x-frame-options
+          value: sameorigin, SAMEORIGIN
+        - name: referrer-policy
+          value: strict-origin-when-cross-origin, strict-origin-when-cross-origin
+        - name: access-control-allow-origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: x-content-type-options
+          value: nosniff, nosniff
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains; preload, max-age=31536000; includeSubdomains; preload
+        - name: access-control-allow-methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: permissions-policy
+          value: geolocation=(), microphone=()
+        - name: x-cdn
+          value: Imperva
+        - name: transfer-encoding
+          value: chunked
+        - name: x-iinfo
+          value: 14-6720506-6720524 NNYN CT(24 25 0) RT(1784087219341 157) q(0 0 0 -1) r(0 2) U6
+      body:
+        type: json
+        data: |-
+          {
+            "header": {
+              "request_type": "uat",
+              "request_id": "f10a0f68-d6e5-4def-b3ac-c1e83b40cda2",
+              "user_id": "uat1",
+              "href": "/query/data/getIndiCifInfo",
+              "source": "DIGITAL",
+              "operation": "custInfo",
+              "timestamp": "1548226907147"
+            },
+            "result": {
+              "code": "00",
+              "message": "success",
+              "description": "Get Cif Info successfully.",
+              "bio_status": "BIOMETRIC_NOT_COLLECTED",
+              "idcard_status": "EXPIRY_DATE_EXPIRED",
+              "idcard_type": "CMND",
+              "idcard_no": "051097011909",
+              "expiry_date": "01/01/2026",
+              "cif": "5026869",
+              "nationality": "VNM",
+              "zone": "cif"
+            }
+          }

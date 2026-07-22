@@ -1,5 +1,5 @@
 info:
-  name: Get CIF information
+  name: custInfo
   type: http
   seq: 1
 

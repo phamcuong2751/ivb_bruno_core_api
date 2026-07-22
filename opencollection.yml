@@ -26,61 +26,48 @@ request:
     - type: before-request
       code: |-
         function generateUUID() {
-            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-                const r = Math.random() * 16 | 0;
-                const v = c === 'x' ? r : (r & 0x3 | 0x8);
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0;
+                var v = c === 'x' ? r : (r & 0x3 | 0x8);
                 return v.toString(16);
             });
         }
 
-        // ===== Skip oauth/token =====
+        // ===== Skip cho oauth/token =====
         const currentUrl = req.getUrl();
 
-        if (currentUrl.includes("/oauth/token")) {
-            console.log("Skip pre-request for /oauth/token");
+        if (currentUrl.includes('/oauth/token')) {
+            console.log('Skip pre-request for /oauth/token');
             return;
         }
 
-        // ===== Get token =====
-        await bru.runRequest("Get token");
+        // ===== Call token request =====
+        const response = await bru.runRequest("Get token");
 
         // ===== Update request body =====
-        let body = req.getBody();
+        let requestBody = req.getBody();
 
-        if (!body) {
-            throw new Error("Request body is empty");
+        if (typeof requestBody === 'string') {
+            requestBody = JSON.parse(requestBody);
         }
 
-        // Bruno có thể trả về object hoặc string
-        if (typeof body === "object") {
+        requestBody.header.request_id = generateUUID();
 
-            body.header = body.header || {};
-            body.header.request_id = generateUUID();
+        console.log("href: " + requestBody.header.href)
 
-            req.setBody(body);
-
-        } else {
-
-            // Body là string -> thay request_id bằng regex
-            const requestId = generateUUID();
-
-            body = body.replace(
-                /("request_id"\s*:\s*")[^"]*(")/,
-                `$1${requestId}$2`
-            );
-
-            req.setBody(body);
-        }
+        req.setBody(requestBody);
 
         // ===== Update URL =====
         let url = req.getUrl();
 
-        if (url.includes("/digital") && !url.includes("/digital/retail/v1")) {
-            url = url.replace("/digital", "/digital/retail/v1");
+        // Nếu có "/digital" nhưng chưa có "/digital/v1rc"
+        if (url.includes('/digital') && !url.includes('/digital/retail/v1')) {
+            url = url.replace('/digital', '/digital/retail/v1');
             req.setUrl(url);
         }
 
-        console.log("Updated URL:", req.getUrl());
+        console.log("Updated URL:", url);
+        console.log("Generated request_id:", requestBody.header.request_id);
 
 docs:
   content: "User: digital/ZGlnaXRhbDEyMw=="

@@ -5,32 +5,30 @@ info:
 
 http:
   method: POST
-  url: "{{dgR_url}}/digital/query/data/casaCIF"
+  url: "{{dgR_url}}/digital/retail/v1/query/data/casaCif"
   body:
     type: json
     data: |-
       {
-          "header": {
-              "request_type": "uat",
-              "request_id": "id_uat",
-              "user_id": "IB-USER",
-            
-              "source": "DIGITAL",
-            
-              "operation": "casacif",
-              "href": "/query/data/casaCif",
-              "timestamp": "1548385814212"
-          },
-          "data": {
-              "operation": "casacif",
-              "cifs": [
-                  {
-                      "cif": "1031757",
-                      "account": "1031757-001"
-                  }
-              ]
-          },
-          "signature": ""
+        "header": {
+          "request_type": "uat",
+          "request_id": "id_uat",
+          "user_id": "IB-USER",
+          "source": "DIGITAL",
+          "operation": "casacif",
+          "href": "/query/data/casaCif",
+          "timestamp": "1548385814212"
+        },
+        "data": {
+          "operation": "casacif",
+          "cifs": [
+            {
+              "cif": "1032471",
+              "account": ""
+            }
+          ]
+        },
+        "signature": ""
       }
   auth:
     type: bearer

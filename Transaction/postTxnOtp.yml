@@ -1,0 +1,234 @@
+info:
+  name: postTxnOtp
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/retail/v1/post/txn/sms"
+  body:
+    type: json
+    data: |-
+      {
+        "header": {
+          "request_type": "test",
+          "request_id": "0fda464e-7825-479e-8a73-a5f7798870f5",
+          "user_id": "digital",
+          "href": "/post/txn/sms",
+          "source": "DIGITAL",
+          "operation": "/post/txn/sms",
+          "timestamp": "1783658489232"
+        },
+        "data": {
+          "Transaction": {
+            "reference_no": "20260715FEX134312627",
+            "org_ref_no": "",
+            "authenticated_users": [
+              {
+                "telno": "+84344135640",
+                "otp": "aXXPDU"
+              }
+            ],
+            "operation": "inIVB",
+            "verify_type": "sms",
+            "ccy": "USD",
+            "amount": "1.34",
+            "fee_amt": "0",
+            "tax_amt": "0",
+            "exc_rate": "24460.0",
+            "trn_desc": "Ban 1.34 USD",
+            "ivb_charge": "T",
+            "app_acc_txn": "1023909-082",
+            "app_acc_fee": "",
+            "app_acc_tax": "",
+            "app_acc_br": "",
+            "app_name": "NGUYEN THI KIM ANH",
+            "app_tel": "",
+            "app_id": "",
+            "app_adr": "",
+            "ben_acc": "1023909-021",
+            "ben_name": "NGUYEN THI KIM ANH",
+            "ben_tel": "",
+            "ben_id": "",
+            "ben_adr": "",
+            "ben_ref": "1023909-021",
+            "ben_bank_id": "",
+            "ben_bank_name": "IVB",
+            "ben_branch_id": "",
+            "ben_branch_name": "BUSINESS CENTER",
+            "ben_branch_adr": "",
+            "inv_no": "",
+            "inv_adr": "",
+            "maker_id": "e888286f-6cfa-47a6-9a2f-865d3395db6f",
+            "maker_dt": "15-jul-2026 13:43:18",
+            "checkers": [],
+            "href": "/post/txn/sms",
+            "telno": "",
+            "otp": "aXXPDU",
+            "open_rate": "",
+            "maturity_date": "",
+            "auto_period": "",
+            "acc_period": "",
+            "amount_period": "",
+            "period": "",
+            "beneficiaries": [],
+            "provider": "",
+            "service": ""
+          }
+        },
+        "signature": ""
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: TST FX 202060714
+    request:
+      url: "{{dgR_url}}/digital/retail/v1/post/txn/otp"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "header": {
+              "request_type": "test",
+              "request_id": "0fda464e-7825-479e-8a73-a5f7798870f5",
+              "user_id": "digital",
+              "href": "/post/txn/otp",
+              "source": "DIGITAL",
+              "operation": "/post/txn/otp",
+              "timestamp": "1783658489232"
+            },
+            "data": {
+              "Transaction": {
+                "reference_no": "20260710FEX114127507",
+                "org_ref_no": "",
+                "authenticated_users": [
+                  {
+                    "telno": "0939672190",
+                    "otp": "123456"
+                  }
+                ],
+                "operation": "inIVB",
+                "verify_type": "sms",
+                "ccy": "USD",
+                "amount": "100.0",
+                "fee_amt": "0",
+                "tax_amt": "0",
+                "exc_rate": "24460.0",
+                "trn_desc": "Ban 100.00 USD",
+                "ivb_charge": "T",
+                "app_acc_txn": "2021688-011",
+                "app_acc_fee": "",
+                "app_acc_tax": "2021688-011",
+                "app_acc_br": "",
+                "app_name": "PHAM XUAN HAU",
+                "app_tel": "",
+                "app_id": "",
+                "app_adr": "",
+                "ben_acc": "1015663-057",
+                "ben_name": "PHAM XUAN HAU",
+                "ben_tel": "",
+                "ben_id": "",
+                "ben_adr": "",
+                "ben_ref": "1015663-057",
+                "ben_bank_id": "",
+                "ben_bank_name": "IVB",
+                "ben_branch_id": "",
+                "ben_branch_name": "BUSINESS CENTER",
+                "ben_branch_adr": "",
+                "inv_no": "",
+                "inv_adr": "",
+                "maker_id": "03575791-e968-4a11-adf8-2ae110b12369",
+                "maker_dt": "10-jul-2026 11:41:28",
+                "checkers": [],
+                "href": "/post/txn/otp",
+                "telno": "",
+                "otp": "123456",
+                "open_rate": "",
+                "maturity_date": "",
+                "auto_period": "",
+                "acc_period": "",
+                "amount_period": "",
+                "period": "",
+                "beneficiaries": [],
+                "provider": "",
+                "service": ""
+              }
+            },
+            "signature": ""
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: server
+          value: nginx
+        - name: date
+          value: Tue, 14 Jul 2026 08:46:42 GMT
+        - name: content-type
+          value: application/json
+        - name: connection
+          value: close
+        - name: set-cookie
+          value: expries=1h=f1caf24226b4e9d8e425cf25e6e4beb4; path=/,JSESSIONID=2308A169BCC30EA9B424CC8EA6E31B56; Path=/digital; HttpOnly
+        - name: cache-control
+          value: no-cache
+        - name: access-control-allow-headers
+          value: YYY, Content-Type, Authorization, SignCode, Language, XXX
+        - name: pragma
+          value: no-cache
+        - name: x-frame-options
+          value: sameorigin, SAMEORIGIN
+        - name: referrer-policy
+          value: strict-origin-when-cross-origin, strict-origin-when-cross-origin
+        - name: access-control-allow-origin
+          value: "*"
+        - name: vary
+          value: Origin
+        - name: x-content-type-options
+          value: nosniff, nosniff
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains; preload, max-age=31536000; includeSubdomains; preload
+        - name: access-control-allow-methods
+          value: POST,GET,OPTIONS,PUT,PATCH,DELETE
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: permissions-policy
+          value: geolocation=(), microphone=()
+        - name: x-cdn
+          value: Imperva
+        - name: transfer-encoding
+          value: chunked
+        - name: x-iinfo
+          value: 17-5541724-5541746 NNYN CT(41 23 0) RT(1784018802748 105) q(0 0 1 10) r(1 5) U6
+      body:
+        type: json
+        data: |-
+          {
+            "header": {
+              "request_type": "test",
+              "request_id": "d9bf38d4-3bca-4bdb-a8b1-d7194241a033",
+              "user_id": "digital",
+              "href": "/post/txn/otp",
+              "source": "DIGITAL",
+              "operation": "/post/txn/otp",
+              "timestamp": "1783658489232"
+            },
+            "result": {
+              "code": "50",
+              "source": "ivb",
+              "message": "",
+              "description": "20260710FEX114127507~ref is allready proccessed",
+              "approval_code": "",
+              "zone": "txn"
+            },
+            "signature": "NdY4wqybo/YYfPE28wVclr+mcDefQUIAkIr6b7KRjYDW9XS1Ejml0HleHO23fdEqKxWezzDRXO8kWTFGQ/jVHjBB7KCysiPPBJp5mwXc8PdgS9lQ41sFQLiJm6LW+eMmDKkcAlyRLZYXiqPLXBTYdeWWaELUy9cIbHZ3RsS2844="
+          }

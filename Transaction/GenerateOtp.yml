@@ -1,0 +1,54 @@
+info:
+  name: GenerateOtp
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{dgR_url}}/digital/request/GenerateOtp"
+  body:
+    type: json
+    data: |-
+      {
+        "header": {
+          "request_type": "test",
+          "request_id": "0fda464e-7825-479e-8a73-a5f7798870f5",
+          "user_id": "digital",
+          "href": "/request/GenerateOtp",
+          "source": "GenerateOtp",
+          "timestamp": "1774333866",
+          "operation": ""
+        },
+        "data": {
+          "otp": {
+            "reference_no": "CCP087",
+            "target": [
+              "0939672190"
+            ],
+            "tokenLiveTimeInSec": 300,
+            "ccy": "USD",
+            "amount": 2000000,
+            "content": "{otp}",
+            "app_acc": "",
+            "ben_acc": "",
+            "ben_name": "",
+            "ben_bank_id": "",
+            "ben_branch_id": ""
+          }
+        },
+        "signature": "aaa"
+      }
+  auth:
+    type: bearer
+    token: "{{ivb_token}}"
+
+runtime:
+  variables:
+    - name: dgR_url
+      value: https://dgb-uat.indovinabank.com.vn/api/ws/digiRunner
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

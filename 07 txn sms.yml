@@ -8,7 +8,69 @@ http:
   url: "{{dgR_url}}/ibws/post/txn/sms"
   body:
     type: json
-    data: '{"header":{"request_type":"prod","request_id":"2024112214314889512965162","user_id":"1006719","source":"IBAPP","operation":"outIVB","href":"/post/txn/sms","timestamp":"20241122143639"},"data":{"Transaction":{"reference_no":"20241122143148895129","org_ref_no":"20241122143148895129","authenticated_users":[{"telno":"0344298885","otp":"123456"}],"operation":"outIVB","verify_type":"sms","ccy":"VND","amount":"45200000","fee_amt":"0","tax_amt":"0","exc_rate":"0","trn_desc":"TEST GIONG MAC DINH - HCM","ivb_charge":"T","app_acc_txn":"1006719-001","app_acc_fee":"1006719-001","app_acc_tax":"1006719-001","app_name":"","app_tel":"","app_id":"","app_adr":"","ben_acc":"12345678","ben_name":"MAI LE HUYEN","ben_adr":"","ben_tel":"","ben_id":"","ben_ref":"","ben_bank_id":"79612001","ben_bank_name":"Bangkok  Bank Ho Chi Minh","ben_branch_id":"79612001","ben_branch_name":"CN Ho Chi Minh","ben_branch_adr":"","maker_id":"453468","maker_dt":"2024-11-22 14:36:39.659","checkers":[{"checker_id":"453469","checker_dt":"2024-11-22 14:36:39.664"}],"inv_no":"","inv_adr":"","email":""}},"signature":""}'
+    data: |-
+      {
+        "header": {
+          "request_type": "prod",
+          "request_id": "2024112214314889512965162",
+          "user_id": "1006719",
+          "source": "IBAPP",
+          "operation": "outIVB",
+          "href": "/post/txn/sms",
+          "timestamp": "20241122143639"
+        },
+        "data": {
+          "Transaction": {
+            "reference_no": "20241122143148895129",
+            "org_ref_no": "20241122143148895129",
+            "authenticated_users": [
+              {
+                "telno": "0344298885",
+                "otp": "123456"
+              }
+            ],
+            "operation": "outIVB",
+            "verify_type": "sms",
+            "ccy": "VND",
+            "amount": "45200000",
+            "fee_amt": "0",
+            "tax_amt": "0",
+            "exc_rate": "0",
+            "trn_desc": "TEST GIONG MAC DINH - HCM",
+            "ivb_charge": "T",
+            "app_acc_txn": "1006719-001",
+            "app_acc_fee": "1006719-001",
+            "app_acc_tax": "1006719-001",
+            "app_name": "",
+            "app_tel": "",
+            "app_id": "",
+            "app_adr": "",
+            "ben_acc": "12345678",
+            "ben_name": "MAI LE HUYEN",
+            "ben_adr": "",
+            "ben_tel": "",
+            "ben_id": "",
+            "ben_ref": "",
+            "ben_bank_id": "79612001",
+            "ben_bank_name": "Bangkok  Bank Ho Chi Minh",
+            "ben_branch_id": "79612001",
+            "ben_branch_name": "CN Ho Chi Minh",
+            "ben_branch_adr": "",
+            "maker_id": "453468",
+            "maker_dt": "2024-11-22 14:36:39.659",
+            "checkers": [
+              {
+                "checker_id": "453469",
+                "checker_dt": "2024-11-22 14:36:39.664"
+              }
+            ],
+            "inv_no": "",
+            "inv_adr": "",
+            "email": ""
+          }
+        },
+        "signature": ""
+      }
   auth:
     type: bearer
     token: "{{token}}"
