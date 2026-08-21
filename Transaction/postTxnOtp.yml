@@ -5,66 +5,67 @@ info:
 
 http:
   method: POST
-  url: "{{dgR_url}}/digital/retail/v1/post/txn/sms"
+  url: "{{dgR_url}}/digital/retail/v1/post/txn/softotp"
   body:
     type: json
     data: |-
       {
         "header": {
-          "request_type": "test",
-          "request_id": "0fda464e-7825-479e-8a73-a5f7798870f5",
-          "user_id": "digital",
-          "href": "/post/txn/sms",
+          "request_type": "uat",
+          "request_id": "7ad1f70c-2589-47c0-8f6c-6d7575c9c003",
+          "user_id": "uat",
+          "href": "/post/txn/softotp",
           "source": "DIGITAL",
-          "operation": "/post/txn/sms",
-          "timestamp": "1783658489232"
+          "operation": "inIVB",
+          "timestamp": "1786517486386"
         },
         "data": {
           "Transaction": {
-            "reference_no": "20260715FEX134312627",
-            "org_ref_no": "",
-            "authenticated_users": [
-              {
-                "telno": "+84344135640",
-                "otp": "aXXPDU"
-              }
-            ],
+            "reference_no": "20260812FEX065117201",
+            "org_ref_no": "20260812FEX065117201",
+            "authenticated_users": [],
             "operation": "inIVB",
-            "verify_type": "sms",
+            "verify_type": "softotp",
             "ccy": "USD",
-            "amount": "1.34",
-            "fee_amt": "0",
-            "tax_amt": "0",
-            "exc_rate": "24460.0",
-            "trn_desc": "Ban 1.34 USD",
+            "amount": "15.0",
+            "goal_amount": "",
+            "referral_code": "",
+            "period_amount": "",
+            "auto_saving": "N",
+            "period_deduction_acc": "",
+            "deduction_name": "",
+            "fee_amt": "",
+            "tax_amt": "",
+            "exc_rate": "24165.0",
+            "trn_desc": "Ban 15 USD",
             "ivb_charge": "T",
-            "app_acc_txn": "1023909-082",
+            "app_acc_txn": "6262828-130",
             "app_acc_fee": "",
             "app_acc_tax": "",
             "app_acc_br": "",
-            "app_name": "NGUYEN THI KIM ANH",
+            "app_name": "NGUYEN QUOC ANH",
             "app_tel": "",
             "app_id": "",
             "app_adr": "",
-            "ben_acc": "1023909-021",
-            "ben_name": "NGUYEN THI KIM ANH",
+            "ben_acc": "6262828-128",
+            "ben_name": "NGUYEN QUOC ANH",
             "ben_tel": "",
             "ben_id": "",
             "ben_adr": "",
-            "ben_ref": "1023909-021",
+            "ben_ref": "6262828-128",
             "ben_bank_id": "",
             "ben_bank_name": "IVB",
             "ben_branch_id": "",
-            "ben_branch_name": "BUSINESS CENTER",
+            "ben_branch_name": "MY DINH BRANCH",
             "ben_branch_adr": "",
             "inv_no": "",
             "inv_adr": "",
-            "maker_id": "e888286f-6cfa-47a6-9a2f-865d3395db6f",
-            "maker_dt": "15-jul-2026 13:43:18",
+            "maker_id": "8f0a0295-6b66-4d23-b1af-38340bedb655",
+            "maker_dt": "12-aug-2026 06:51:24",
             "checkers": [],
-            "href": "/post/txn/sms",
+            "href": "/post/txn/softotp",
             "telno": "",
-            "otp": "aXXPDU",
+            "otp": "015507",
             "open_rate": "",
             "maturity_date": "",
             "auto_period": "",
